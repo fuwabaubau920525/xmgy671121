@@ -46,6 +46,19 @@
   .s5 { background: linear-gradient(150deg, #1e3c72, #2a5298); }
   .s6 { background: linear-gradient(150deg, #fc4a1a, #f7b733); }
   .s7 { background: linear-gradient(150deg, #11998e, #38ef7d); }
+  .circle-wrap { position: relative; width: 330px; height: 330px; margin: 22px auto 4px; }
+  .ring { position: absolute; border: 2px dashed rgba(255,255,255,.55); border-radius: 50%; }
+  .ring.r1 { width: 150px; height: 150px; left: 90px; top: 90px; }
+  .ring.r2 { width: 240px; height: 240px; left: 45px; top: 45px; }
+  .ring.r3 { width: 330px; height: 330px; left: 0; top: 0; }
+  .me { position: absolute; left: 50%; top: 50%; transform: translate(-50%,-50%); width: 76px; height: 76px; border-radius: 50%; background: #fff; color: #0a6b4f; display: flex; flex-direction: column; align-items: center; justify-content: center; font-weight: 900; font-size: 15px; box-shadow: 0 6px 20px rgba(0,0,0,.25); z-index: 3; }
+  .me small { font-size: 10px; font-weight: 700; opacity: .7; }
+  .pal { position: absolute; transform: translate(-50%,-50%); background: rgba(255,255,255,.95); color: #123; font-weight: 800; font-size: 12.5px; padding: 5px 10px; border-radius: 999px; white-space: nowrap; box-shadow: 0 3px 10px rgba(0,0,0,.2); z-index: 2; }
+  .pal.inner { background: #ffd93d; }
+  .pal.mid { background: #a8e6ff; }
+  .pal.outer { background: rgba(255,255,255,.8); font-size: 11.5px; }
+  .legend { display: flex; gap: 14px; justify-content: center; font-size: 12.5px; margin-top: 10px; opacity: .95; }
+  .legend i { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 5px; vertical-align: -1px; }
   .s8 { background: linear-gradient(150deg, #000428, #004e92); }
   .duck { font-size: 64px; }
   .rank { font-size: 15px; opacity: .85; }
@@ -128,16 +141,36 @@
   </section>
 
   <section class="slide s7">
-    <div class="kicker">年度社交之夜</div>
-    <h2>12 月 10 日<br>Muse 邀請之夜</h2>
-    <p class="sub">你把 AI 助理的邀請碼發給了朋友們，那晚的私訊像煙火一樣熱鬧：</p>
-    <div class="card">
-      <div class="row"><span>Juliet</span><b>「這什麼」</b></div>
-      <div class="row"><span>yue__0706_</span><b>「能吃嗎」</b></div>
-      <div class="row"><span>呂宥廷</span><b>「我早就在用了」</b></div>
-      <div class="row"><span>劉鎧賢</span><b>「666」</b></div>
+    <div class="kicker">你的朋友圈</div>
+    <h2>培鴨的朋友圈</h2>
+    <div class="circle-wrap">
+      <div class="ring r3"></div>
+      <div class="ring r2"></div>
+      <div class="ring r1"></div>
+      <div class="me">培鴨<small>@0226_bacon</small></div>
+      <span class="pal inner" style="left:50%;top:27%">小明</span>
+      <span class="pal inner" style="left:73%;top:50%">劉鎧賢</span>
+      <span class="pal inner" style="left:50%;top:73%">呂宥廷</span>
+      <span class="pal inner" style="left:27%;top:50%">霏</span>
+      <span class="pal mid" style="left:50%;top:13.5%">Juliet</span>
+      <span class="pal mid" style="left:86.5%;top:50%">Winston</span>
+      <span class="pal mid" style="left:50%;top:86.5%">yue</span>
+      <span class="pal mid" style="left:13.5%;top:50%">小胖人</span>
+      <span class="pal outer" style="left:50%;top:2%">張恩齊</span>
+      <span class="pal outer" style="left:84%;top:16%">郭兆宸</span>
+      <span class="pal outer" style="left:98%;top:50%">簡杕丞</span>
+      <span class="pal outer" style="left:84%;top:84%">博G</span>
+      <span class="pal outer" style="left:50%;top:98%">Andrew</span>
+      <span class="pal outer" style="left:16%;top:84%">Hutao</span>
+      <span class="pal outer" style="left:2%;top:50%">開餡</span>
+      <span class="pal outer" style="left:16%;top:16%">蘇紙虎</span>
     </div>
-    <p class="small">那一晚，培根正式從「一個人發文」升級成「帶著 AI 助理發文」。</p>
+    <div class="legend">
+      <span><i style="background:#ffd93d"></i>最常互動</span>
+      <span><i style="background:#a8e6ff"></i>常聊天的</span>
+      <span><i style="background:#fff"></i>朋友們</span>
+    </div>
+    <p class="small">2026 年，陪你吃晚餐、聊考試、回留言的，就是這一圈人。越靠近中心，互動越頻繁。</p>
   </section>
 
   <section class="slide s8">
