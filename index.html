@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>培根的 2026 Meta 總回顧</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+  body { font-family: "PingFang TC", "Microsoft JhengHei", "Noto Sans TC", sans-serif; background: #0b0b0f; }
+  .stage { position: relative; max-width: 430px; margin: 0 auto; height: 100dvh; max-height: 780px; overflow: hidden; border-radius: 0; }
+  .slide { position: absolute; inset: 0; padding: 56px 28px 90px; display: flex; flex-direction: column; justify-content: center; opacity: 0; transform: translateX(40px) scale(.98); transition: opacity .45s ease, transform .45s ease; pointer-events: none; color: #fff; }
+  .slide.active { opacity: 1; transform: none; pointer-events: auto; }
+  .slide > * { opacity: 0; transform: translateY(18px); }
+  .slide.active > * { animation: rise .55s ease forwards; }
+  .slide.active > *:nth-child(2) { animation-delay: .12s; }
+  .slide.active > *:nth-child(3) { animation-delay: .24s; }
+  .slide.active > *:nth-child(4) { animation-delay: .36s; }
+  .slide.active > *:nth-child(5) { animation-delay: .48s; }
+  @keyframes rise { to { opacity: 1; transform: none; } }
+  .kicker { font-size: 13px; letter-spacing: .35em; text-transform: uppercase; opacity: .85; margin-bottom: 14px; font-weight: 700; }
+  h1 { font-size: 52px; line-height: 1.12; font-weight: 900; letter-spacing: -.01em; }
+  h2 { font-size: 38px; line-height: 1.2; font-weight: 900; }
+  .big { font-size: 88px; font-weight: 900; line-height: 1; letter-spacing: -.02em; }
+  .sub { font-size: 18px; line-height: 1.65; margin-top: 16px; opacity: .95; }
+  .small { font-size: 14px; opacity: .8; margin-top: 10px; line-height: 1.6; }
+  .card { background: rgba(255,255,255,.14); border: 1px solid rgba(255,255,255,.25); border-radius: 18px; padding: 18px; margin-top: 18px; backdrop-filter: blur(4px); }
+  .row { display: flex; justify-content: space-between; align-items: baseline; padding: 9px 0; border-bottom: 1px dashed rgba(255,255,255,.3); }
+  .row:last-child { border-bottom: none; }
+  .row b { font-size: 22px; }
+  .tag { display: inline-block; background: #fff; color: #111; font-weight: 800; border-radius: 999px; padding: 6px 14px; font-size: 14px; margin: 4px 4px 0 0; }
+  .bars { position: absolute; top: 14px; left: 14px; right: 14px; display: flex; gap: 5px; z-index: 5; }
+  .bar { flex: 1; height: 4px; border-radius: 4px; background: rgba(255,255,255,.3); overflow: hidden; }
+  .bar i { display: block; height: 100%; width: 0; background: #fff; border-radius: 4px; }
+  .bar.done i { width: 100%; }
+  .bar.now i { animation: fill 6s linear forwards; }
+  @keyframes fill { from { width: 0; } to { width: 100%; } }
+  .nav { position: absolute; bottom: 22px; left: 0; right: 0; display: flex; justify-content: center; gap: 12px; z-index: 5; }
+  .nav button { border: 0; border-radius: 999px; padding: 12px 26px; font-size: 16px; font-weight: 800; cursor: pointer; background: rgba(255,255,255,.18); color: #fff; border: 1px solid rgba(255,255,255,.35); }
+  .nav button.main { background: #fff; color: #111; }
+  .tap { position: absolute; top: 0; bottom: 0; width: 32%; z-index: 4; }
+  .tap.l { left: 0; } .tap.r { right: 0; }
+  .s1 { background: linear-gradient(150deg, #7b2ff7, #f107a3 60%, #ff8a00); }
+  .s2 { background: linear-gradient(150deg, #0f9b8e, #1db954 55%, #b8e62e); }
+  .s3 { background: linear-gradient(150deg, #ff512f, #dd2476); }
+  .s4 { background: linear-gradient(150deg, #232526, #414345); }
+  .s5 { background: linear-gradient(150deg, #1e3c72, #2a5298); }
+  .s6 { background: linear-gradient(150deg, #fc4a1a, #f7b733); }
+  .s7 { background: linear-gradient(150deg, #11998e, #38ef7d); }
+  .s8 { background: linear-gradient(150deg, #000428, #004e92); }
+  .duck { font-size: 64px; }
+  .rank { font-size: 15px; opacity: .85; }
+  .share { margin-top: 22px; background: rgba(0,0,0,.25); border-radius: 18px; padding: 20px; }
+</style>
+</head>
+<body>
+<div class="stage" id="stage">
+  <div class="bars" id="bars"></div>
+  <div class="tap l" id="tapL"></div>
+  <div class="tap r" id="tapR"></div>
+
+  <section class="slide s1">
+    <div class="kicker">2026 Wrapped · Meta Edition</div>
+    <h1>培根的<br>2026<br>Meta 總回顧</h1>
+    <p class="sub">@0226_bacon · 培鴨⁽⁽◝( •w• )◜⁾⁾<br>這一年，你在 Threads 和 IG 上留下了什麼？</p>
+    <p class="small">點右邊或按「下一頁」開始回顧 →</p>
+  </section>
+
+  <section class="slide s2">
+    <div class="kicker">你的年度數字</div>
+    <div class="big">7,129</div>
+    <p class="sub">這是你的 Threads 累積貼文數。<br>2026 年，你幾乎把 Threads 當日記在寫。</p>
+    <div class="card">
+      <div class="row"><span>Threads 追蹤者</span><b>326</b></div>
+      <div class="row"><span>IG 追蹤者</span><b>184</b></div>
+      <div class="row"><span>IG 貼文</span><b>6</b></div>
+      <div class="row"><span>雙平台追蹤者合計</span><b>510</b></div>
+    </div>
+    <p class="small">IG 保持神秘感，Threads 火力全開。這很 ESFP。</p>
+  </section>
+
+  <section class="slide s3">
+    <div class="kicker">年度最高觀看</div>
+    <div class="big">24,681</div>
+    <p class="sub">次觀看，來自 4 月 11 日的那篇：<br>「各位，我搞了一個學習歷程壓縮器，可以壓到 4MB 以下」</p>
+    <div class="card">
+      <div class="row"><span>按讚</span><b>125</b></div>
+      <div class="row"><span>回覆</span><b>7</b></div>
+    </div>
+    <p class="small">你的年度代表作不是晚餐，是一個實用工具。學生們謝謝你。</p>
+  </section>
+
+  <section class="slide s4">
+    <div class="kicker">年度最受喜愛</div>
+    <div class="big">289</div>
+    <p class="sub">個讚，獻給 5 月 18 日的<br>「留小胖人吃椒鹽菲力雞排飯:D」</p>
+    <div class="card">
+      <div class="row"><span class="rank">#1</span><span>留小胖人吃椒鹽菲力雞排飯</span><b>289 讚</b></div>
+      <div class="row"><span class="rank">#2</span><span>小胖人先吃</span><b>179 讚</b></div>
+      <div class="row"><span class="rank">#3</span><span>我手機的容量被小胖人吃掉了</span><b>132 讚</b></div>
+    </div>
+    <p class="small">2026 年你的 Top 3 全被小胖人包辦。這不是巧合，這是宇宙。</p>
+  </section>
+
+  <section class="slide s5">
+    <div class="kicker">年度關鍵字</div>
+    <h2>「小胖人」</h2>
+    <p class="sub">從晚餐到手機容量，你的 2026 幾乎是小胖人的主場。你的手機有 90% 都是小胖人——你自己說的。</p>
+    <div>
+      <span class="tag">小胖人先吃</span>
+      <span class="tag">椒鹽菲力雞排飯</span>
+      <span class="tag">晚餐日記</span>
+      <span class="tag">今天沒有鴨</span>
+      <span class="tag">培鴨</span>
+    </div>
+    <p class="small">12 月，你開啟了「培根晚餐日記」連載：Day.2 今天沒有鴨，Day.3 偷吃完忘記拍照。鴨的下落，至今成謎。</p>
+  </section>
+
+  <section class="slide s6">
+    <div class="kicker">年度大事記 · 安全篇</div>
+    <h2>10 月中旬，<br>帳號被盜了一次。</h2>
+    <p class="sub">2026 年 10 月，你的帳號遭遇了一次盜用事件，留下了敏感設定變更與登入確認的紀錄。</p>
+    <div class="card">
+      <div class="row"><span>事件</span><b>帳號被盜 ×1</b></div>
+      <div class="row"><span>時間</span><b>2026 年 10 月中旬</b></div>
+      <div class="row"><span>結果</span><b>帳號仍在你手上</b></div>
+    </div>
+    <p class="small">培鴨還在，帳號也還在。2027 年記得把雙重驗證打開，別讓小偷再來吃晚餐。</p>
+  </section>
+
+  <section class="slide s7">
+    <div class="kicker">年度社交之夜</div>
+    <h2>12 月 10 日<br>Muse 邀請之夜</h2>
+    <p class="sub">你把 AI 助理的邀請碼發給了朋友們，那晚的私訊像煙火一樣熱鬧：</p>
+    <div class="card">
+      <div class="row"><span>Juliet</span><b>「這什麼」</b></div>
+      <div class="row"><span>yue__0706_</span><b>「能吃嗎」</b></div>
+      <div class="row"><span>呂宥廷</span><b>「我早就在用了」</b></div>
+      <div class="row"><span>劉鎧賢</span><b>「666」</b></div>
+    </div>
+    <p class="small">那一晚，培根正式從「一個人發文」升級成「帶著 AI 助理發文」。</p>
+  </section>
+
+  <section class="slide s8">
+    <div class="kicker">你的 2026 人格</div>
+    <div class="duck">🦆</div>
+    <h2>培鴨型創作者</h2>
+    <p class="sub">ESFP、晚餐日記連載中、工具做得出來、鴨常常不見。你的 2026 是：用食物和梗，把朋友們餵得飽飽的。</p>
+    <div class="share">
+      <div class="row"><span>Threads 貼文</span><b>7,129</b></div>
+      <div class="row"><span>最高觀看</span><b>24,681</b></div>
+      <div class="row"><span>最高按讚</span><b>289</b></div>
+      <div class="row"><span>帳號被盜</span><b>1 次（已奪回）</b></div>
+      <div class="row"><span>鴨</span><b>下落不明</b></div>
+    </div>
+    <p class="small">2027 年，願你的晚餐都有拍照，帳號都平安，鴨都回家。— Fuwawa 為你整理</p>
+  </section>
+
+  <div class="nav">
+    <button id="prev">上一頁</button>
+    <button id="next" class="main">下一頁</button>
+  </div>
+</div>
+<script>
+  const slides = [...document.querySelectorAll('.slide')];
+  const barsEl = document.getElementById('bars');
+  slides.forEach(() => { const b = document.createElement('div'); b.className = 'bar'; b.innerHTML = '<i></i>'; barsEl.appendChild(b); });
+  const bars = [...barsEl.children];
+  let i = 0, timer = null;
+  function show(n) {
+    i = Math.max(0, Math.min(slides.length - 1, n));
+    slides.forEach((s, k) => s.classList.toggle('active', k === i));
+    bars.forEach((b, k) => { b.className = 'bar' + (k < i ? ' done' : k === i ? ' now' : ''); });
+    document.getElementById('next').textContent = i === slides.length - 1 ? '再看一次' : '下一頁';
+    clearTimeout(timer);
+    timer = setTimeout(() => { if (i < slides.length - 1) show(i + 1); }, 6500);
+  }
+  document.getElementById('next').onclick = () => show(i === slides.length - 1 ? 0 : i + 1);
+  document.getElementById('prev').onclick = () => show(i - 1);
+  document.getElementById('tapR').onclick = () => show(i + 1);
+  document.getElementById('tapL').onclick = () => show(i - 1);
+  document.addEventListener('keydown', e => { if (e.key === 'ArrowRight') show(i + 1); if (e.key === 'ArrowLeft') show(i - 1); });
+  show(0);
+</script>
+</body>
+</html>
