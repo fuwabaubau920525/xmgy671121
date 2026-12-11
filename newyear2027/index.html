@@ -38,6 +38,7 @@
   <div id="fallback"></div>
 <script>
   const LIFF_ID = '2010770973-y2wdBNAW';
+  const BOT_API = 'https://bot.bctech.cc.cd';
   const ADD_FRIEND_URL = 'https://line.me/R/ti/p/@546fhcsu';
   const btn = document.getElementById('notifyBtn');
   const stateEl = document.getElementById('state');
@@ -90,6 +91,18 @@
     stateEl.textContent = '這個開啟方式沒辦法直接傳訊息，請用下面的按鈕傳送，官方帳號回覆確認後再按同步';
   }
 
+  async function apiOptin(turnOn) {
+    const idToken = liff.getIDToken();
+    if (!idToken) throw new Error('no id token');
+    const res = await fetch(BOT_API + '/api/optin', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + idToken },
+      body: JSON.stringify({ notify: turnOn }),
+    });
+    if (!res.ok) throw new Error('api ' + res.status);
+    return res.json();
+  }
+
   async function applyToggle(turnOn) {
     const keyword = turnOn ? '開啟跨年提醒' : '關閉跨年提醒';
     const commit = () => {
@@ -102,6 +115,11 @@
       const okFriend = await ensureFriend();
       if (!okFriend) return;
     }
+    try {
+      await apiOptin(turnOn);
+      commit();
+      return;
+    } catch(e) { /* fall through to message flow */ }
     try {
       await liff.sendMessages([{ type:'text', text: keyword }]);
       commit();
@@ -122,6 +140,18 @@
     try {
       await liff.init({ liffId: LIFF_ID });
       if (!liff.isLoggedIn()) { liff.login(); return; }
+      try {
+        const idToken = liff.getIDToken();
+        if (idToken) {
+          const res = await fetch(BOT_API + '/api/state', { headers: { Authorization: 'Bearer ' + idToken } });
+          if (res.ok) {
+            const data = await res.json();
+            optedIn = !!data.notify;
+            if (optedIn) localStorage.setItem('ny2027_notify_v2','1'); else localStorage.removeItem('ny2027_notify_v2');
+            renderBtn();
+          }
+        }
+      } catch(e) {}
       const profile = await liff.getProfile();
       const hr = new Date().getHours();
       let greet = '你好';
