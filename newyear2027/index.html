@@ -35,6 +35,7 @@
   <div class="note">12/31 晚上一起倒數迎接 2027<br>開啟提醒後，直播開始時<br>培根培根會用官方帳號通知你</div>
   <button class="btn" id="notifyBtn">開啟跨年提醒</button>
   <div class="state" id="state"></div>
+  <div id="fallback"></div>
 <script>
   const LIFF_ID = '2010770973-y2wdBNAW';
   const ADD_FRIEND_URL = 'https://line.me/R/ti/p/@546fhcsu';
@@ -76,27 +77,44 @@
     } catch(e) { return true; }
   }
 
-  async function sendKeyword(text) {
-    try { await liff.sendMessages([{ type:'text', text }]); return true; }
-    catch(e) { return false; }
+  const fallbackEl = document.getElementById('fallback');
+  function showFallback(keyword, onDone) {
+    const url = 'https://line.me/R/oaMessage/@546fhcsu/?' + encodeURIComponent(keyword);
+    fallbackEl.innerHTML = '';
+    const a = document.createElement('a');
+    a.className = 'btn'; a.href = url; a.textContent = '點此傳送「' + keyword + '」';
+    const b = document.createElement('button');
+    b.className = 'btn off'; b.textContent = '我已傳送，同步狀態';
+    b.addEventListener('click', () => { onDone(); fallbackEl.innerHTML=''; });
+    fallbackEl.appendChild(a); fallbackEl.appendChild(b);
+    stateEl.textContent = '這個開啟方式沒辦法直接傳訊息，請用下面的按鈕傳送，官方帳號回覆確認後再按同步';
+  }
+
+  async function applyToggle(turnOn) {
+    const keyword = turnOn ? '開啟跨年提醒' : '關閉跨年提醒';
+    const commit = () => {
+      optedIn = turnOn;
+      if (turnOn) localStorage.setItem('ny2027_notify_v2','1'); else localStorage.removeItem('ny2027_notify_v2');
+      renderBtn();
+      stateEl.textContent = turnOn ? '通知設定完成！想取消的話隨時進來這裡關閉就可以' : '已關閉提醒';
+    };
+    if (turnOn) {
+      const okFriend = await ensureFriend();
+      if (!okFriend) return;
+    }
+    try {
+      await liff.sendMessages([{ type:'text', text: keyword }]);
+      commit();
+    } catch(e) {
+      showFallback(keyword, commit);
+    }
   }
 
   btn.addEventListener('click', async () => {
     btn.disabled = true;
-    try {
-      if (!optedIn) {
-        stateEl.textContent = '設定中…';
-        const okFriend = await ensureFriend();
-        if (!okFriend) { btn.disabled = false; return; }
-        const sent = await sendKeyword('開啟跨年提醒');
-        optedIn = true; localStorage.setItem('ny2027_notify_v2','1'); renderBtn();
-        stateEl.textContent = sent ? '通知設定完成！想取消的話隨時進來這裡關閉就可以' : '通知設定完成！想取消的話隨時進來這裡關閉就可以';
-      } else {
-        const sent = await sendKeyword('關閉跨年提醒');
-        optedIn = false; localStorage.removeItem('ny2027_notify_v2'); renderBtn();
-        stateEl.textContent = sent ? '已關閉提醒' : '已關閉提醒（回到聊天室傳「關閉跨年提醒」確認）';
-      }
-    } catch(e) { stateEl.textContent = '設定失敗，請稍後再試一次'; }
+    stateEl.textContent = '傳送中…';
+    try { await applyToggle(!optedIn); }
+    catch(e) { stateEl.textContent = '設定失敗，請稍後再試一次'; }
     btn.disabled = false;
   });
 
