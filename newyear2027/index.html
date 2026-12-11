@@ -38,7 +38,13 @@
   <div id="fallback"></div>
 <script>
   const LIFF_ID = '2010770973-y2wdBNAW';
-  const BOT_API = 'https://bot.bctech.cc.cd';
+  let BOT_API = localStorage.getItem('ny2027_api_base') || '';
+  async function loadApiBase() {
+    try {
+      const res = await fetch('config.json?v=' + Date.now());
+      if (res.ok) { const c = await res.json(); if (c.apiBase) { BOT_API = c.apiBase; localStorage.setItem('ny2027_api_base', BOT_API); } }
+    } catch(e) {}
+  }
   const ADD_FRIEND_URL = 'https://line.me/R/ti/p/@546fhcsu';
   const btn = document.getElementById('notifyBtn');
   const stateEl = document.getElementById('state');
@@ -92,6 +98,8 @@
   }
 
   async function apiOptin(turnOn) {
+    if (!BOT_API) await loadApiBase();
+    if (!BOT_API) throw new Error('no api base');
     const idToken = liff.getIDToken();
     if (!idToken) throw new Error('no id token');
     const res = await fetch(BOT_API + '/api/optin', {
@@ -138,11 +146,12 @@
 
   (async () => {
     try {
+      await loadApiBase();
       await liff.init({ liffId: LIFF_ID });
       if (!liff.isLoggedIn()) { liff.login(); return; }
       try {
         const idToken = liff.getIDToken();
-        if (idToken) {
+        if (idToken && BOT_API) {
           const res = await fetch(BOT_API + '/api/state', { headers: { Authorization: 'Bearer ' + idToken } });
           if (res.ok) {
             const data = await res.json();
