@@ -4,29 +4,51 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>2027 跨年直播預備</title>
+<script src="https://static.line-scdn.net/liff/edge/2/sdk.js"></script>
 <style>
-  body { margin:0; font-family: -apple-system, "PingFang TC", "Microsoft JhengHei", sans-serif; background: linear-gradient(160deg,#fff7e8,#ffe3c2); color:#5b3a1e; text-align:center; padding: 40px 20px; }
+  body { margin:0; font-family: -apple-system, "PingFang TC", "Microsoft JhengHei", sans-serif; background: linear-gradient(160deg,#fff7e8,#ffe3c2); color:#5b3a1e; text-align:center; padding: 36px 20px 48px; }
   h1 { font-size: 28px; margin: 10px 0 4px; }
-  .sub { color:#9a6b3f; margin-bottom: 24px; }
-  .cd { display:flex; justify-content:center; gap:10px; margin: 20px 0; }
+  .sub { color:#9a6b3f; margin-bottom: 8px; }
+  .hello { color:#7a4a22; font-size:15px; min-height:22px; margin: 6px 0 14px; }
+  .cd { display:flex; justify-content:center; gap:10px; margin: 18px 0; }
   .box { background:#fff; border-radius:16px; padding:14px 10px; width:70px; box-shadow:0 4px 14px rgba(150,90,30,.15); }
   .num { font-size:30px; font-weight:800; color:#e07b2a; }
   .lab { font-size:12px; color:#9a6b3f; }
-  .note { background:#fff; border-radius:16px; padding:18px; max-width:420px; margin:24px auto; box-shadow:0 4px 14px rgba(150,90,30,.12); line-height:1.7; }
+  .note { background:#fff; border-radius:16px; padding:18px; max-width:420px; margin:20px auto; box-shadow:0 4px 14px rgba(150,90,30,.12); line-height:1.7; }
+  .btn { display:inline-block; border:none; cursor:pointer; font-size:17px; font-weight:700; padding:14px 28px; border-radius:999px; background:#06c755; color:#fff; box-shadow:0 6px 16px rgba(6,199,85,.35); margin: 10px 4px; }
+  .btn.off { background:#e8e0d4; color:#8a6b4a; box-shadow:none; }
+  .btn:disabled { opacity:.55; }
+  .state { font-size:14px; color:#7a4a22; margin-top:8px; min-height:20px; }
 </style>
 </head>
 <body>
   <div style="font-size:64px">🥥</div>
   <h1>2027 跨年直播預備</h1>
   <div class="sub">培根培根跨年倒數直播</div>
+  <div class="hello" id="hello"></div>
   <div class="cd">
     <div class="box"><div class="num" id="d">--</div><div class="lab">天</div></div>
     <div class="box"><div class="num" id="h">--</div><div class="lab">小時</div></div>
     <div class="box"><div class="num" id="m">--</div><div class="lab">分</div></div>
     <div class="box"><div class="num" id="s">--</div><div class="lab">秒</div></div>
   </div>
-  <div class="note">12/31 晚上一起倒數迎接 2027<br>直播連結之後公布，敬請期待<br>先把這頁加到書籤，跨年夜見</div>
+  <div class="note">12/31 晚上一起倒數迎接 2027<br>開啟提醒後，直播開始時<br>培根培根會用官方帳號通知你</div>
+  <button class="btn" id="notifyBtn">開啟跨年提醒</button>
+  <div class="state" id="state"></div>
 <script>
+  const LIFF_ID = '2010770973-y2wdBNAW';
+  const ADD_FRIEND_URL = 'https://line.me/R/ti/p/@546fhcsu';
+  const btn = document.getElementById('notifyBtn');
+  const stateEl = document.getElementById('state');
+  const helloEl = document.getElementById('hello');
+  let optedIn = localStorage.getItem('ny2027_notify') === '1';
+
+  function renderBtn() {
+    if (optedIn) { btn.textContent = '已開啟提醒（點此關閉）'; btn.classList.add('off'); }
+    else { btn.textContent = '開啟跨年提醒'; btn.classList.remove('off'); }
+  }
+  renderBtn();
+
   const target = new Date('2026-12-31T23:59:59+08:00').getTime();
   function tick(){
     let diff = Math.max(0, target - Date.now());
@@ -40,6 +62,54 @@
     document.getElementById('s').textContent=s;
   }
   tick(); setInterval(tick,1000);
+
+  async function ensureFriend() {
+    try {
+      const f = await liff.getFriendship();
+      if (!f.friendFlag) {
+        try { await liff.requestFriendship(); }
+        catch(e) { window.location.href = ADD_FRIEND_URL; return false; }
+        const f2 = await liff.getFriendship();
+        if (!f2.friendFlag) { stateEl.textContent = '先加入培根培根好友，才能收到通知喔'; return false; }
+      }
+      return true;
+    } catch(e) { return true; }
+  }
+
+  async function sendKeyword(text) {
+    try { await liff.sendMessages([{ type:'text', text }]); return true; }
+    catch(e) { return false; }
+  }
+
+  btn.addEventListener('click', async () => {
+    btn.disabled = true;
+    try {
+      if (!optedIn) {
+        stateEl.textContent = '設定中…';
+        const okFriend = await ensureFriend();
+        if (!okFriend) { btn.disabled = false; return; }
+        const sent = await sendKeyword('開啟跨年提醒');
+        optedIn = true; localStorage.setItem('ny2027_notify','1'); renderBtn();
+        stateEl.textContent = sent ? '完成！12/31 直播開始時會通知你' : '完成！回到聊天室傳「開啟跨年提醒」也可以';
+      } else {
+        const sent = await sendKeyword('關閉跨年提醒');
+        optedIn = false; localStorage.removeItem('ny2027_notify'); renderBtn();
+        stateEl.textContent = sent ? '已關閉提醒' : '已關閉提醒（回到聊天室傳「關閉跨年提醒」確認）';
+      }
+    } catch(e) { stateEl.textContent = '設定失敗，請稍後再試一次'; }
+    btn.disabled = false;
+  });
+
+  (async () => {
+    try {
+      await liff.init({ liffId: LIFF_ID });
+      if (!liff.isLoggedIn()) { liff.login(); return; }
+      const profile = await liff.getProfile();
+      helloEl.textContent = '嗨 ' + profile.displayName + '，一起跨年吧！';
+    } catch(e) {
+      helloEl.textContent = '在 LINE 裡打開可以登入設定提醒喔';
+    }
+  })();
 </script>
 </body>
 </html>
