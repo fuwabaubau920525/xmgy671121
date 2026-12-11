@@ -41,7 +41,7 @@
   const btn = document.getElementById('notifyBtn');
   const stateEl = document.getElementById('state');
   const helloEl = document.getElementById('hello');
-  let optedIn = localStorage.getItem('ny2027_notify') === '1';
+  let optedIn = localStorage.getItem('ny2027_notify_v2') === '1';
 
   function renderBtn() {
     if (optedIn) { btn.textContent = '已開啟提醒（點此關閉）'; btn.classList.add('off'); }
@@ -89,11 +89,11 @@
         const okFriend = await ensureFriend();
         if (!okFriend) { btn.disabled = false; return; }
         const sent = await sendKeyword('開啟跨年提醒');
-        optedIn = true; localStorage.setItem('ny2027_notify','1'); renderBtn();
-        stateEl.textContent = sent ? '完成！12/31 直播開始時會通知你' : '完成！回到聊天室傳「開啟跨年提醒」也可以';
+        optedIn = true; localStorage.setItem('ny2027_notify_v2','1'); renderBtn();
+        stateEl.textContent = sent ? '通知設定完成！想取消的話隨時進來這裡關閉就可以' : '通知設定完成！想取消的話隨時進來這裡關閉就可以';
       } else {
         const sent = await sendKeyword('關閉跨年提醒');
-        optedIn = false; localStorage.removeItem('ny2027_notify'); renderBtn();
+        optedIn = false; localStorage.removeItem('ny2027_notify_v2'); renderBtn();
         stateEl.textContent = sent ? '已關閉提醒' : '已關閉提醒（回到聊天室傳「關閉跨年提醒」確認）';
       }
     } catch(e) { stateEl.textContent = '設定失敗，請稍後再試一次'; }
@@ -105,7 +105,14 @@
       await liff.init({ liffId: LIFF_ID });
       if (!liff.isLoggedIn()) { liff.login(); return; }
       const profile = await liff.getProfile();
-      helloEl.textContent = '嗨 ' + profile.displayName + '，一起跨年吧！';
+      const hr = new Date().getHours();
+      let greet = '你好';
+      if (hr >= 5 && hr < 11) greet = '早安';
+      else if (hr >= 11 && hr < 14) greet = '午安';
+      else if (hr >= 14 && hr < 18) greet = '下午好';
+      else if (hr >= 18 && hr < 23) greet = '晚安';
+      else greet = '夜深了';
+      helloEl.textContent = greet + '，' + profile.displayName;
     } catch(e) {
       helloEl.textContent = '在 LINE 裡打開可以登入設定提醒喔';
     }
