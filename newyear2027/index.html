@@ -35,15 +35,46 @@
   <div class="note">12/31 晚上一起倒數迎接 2027<br>開啟提醒後，直播開始時<br>培根培根會用官方帳號通知你</div>
   <button class="btn" id="notifyBtn">開啟跨年提醒</button>
   <div class="state" id="state"></div>
+  <div class="state" id="syncState" style="font-size:12px;color:#b08a5e"></div>
   <div id="fallback"></div>
 <script>
   const LIFF_ID = '2010770973-y2wdBNAW';
+  const PAGE_VERSION = 3;
   let BOT_API = localStorage.getItem('ny2027_api_base') || '';
   async function loadApiBase() {
     try {
-      const res = await fetch('config.json?v=' + Date.now());
-      if (res.ok) { const c = await res.json(); if (c.apiBase) { BOT_API = c.apiBase; localStorage.setItem('ny2027_api_base', BOT_API); } }
+      const res = await fetch('config.json?v=' + Date.now(), { cache: 'no-store' });
+      if (res.ok) {
+        const c = await res.json();
+        if (c.pageVersion && c.pageVersion > PAGE_VERSION && !location.search.includes('v=' + c.pageVersion)) {
+          location.replace(location.pathname + '?v=' + c.pageVersion);
+          return;
+        }
+        if (c.apiBase) { BOT_API = c.apiBase; localStorage.setItem('ny2027_api_base', BOT_API); }
+      }
     } catch(e) {}
+  }
+
+  const syncEl = document.getElementById('syncState');
+  function nowTime() { const d = new Date(); return String(d.getHours()).padStart(2,'0') + ':' + String(d.getMinutes()).padStart(2,'0') + ':' + String(d.getSeconds()).padStart(2,'0'); }
+  async function syncState() {
+    try {
+      await loadApiBase();
+      const idToken = liff.getIDToken();
+      if (!idToken || !BOT_API) throw new Error('not ready');
+      let res = await fetch(BOT_API + '/api/state', { headers: { Authorization: 'Bearer ' + idToken }, cache: 'no-store' });
+      if (!res.ok) { await loadApiBase(); res = await fetch(BOT_API + '/api/state', { headers: { Authorization: 'Bearer ' + idToken }, cache: 'no-store' }); }
+      if (!res.ok) throw new Error('api ' + res.status);
+      const data = await res.json();
+      optedIn = !!data.notify;
+      if (optedIn) localStorage.setItem('ny2027_notify_v2','1'); else localStorage.removeItem('ny2027_notify_v2');
+      renderBtn();
+      if (syncEl) syncEl.textContent = '狀態已同步 ' + nowTime();
+      return true;
+    } catch(e) {
+      if (syncEl) syncEl.textContent = '同步失敗，顯示上次狀態';
+      return false;
+    }
   }
   const ADD_FRIEND_URL = 'https://line.me/R/ti/p/@546fhcsu';
   const btn = document.getElementById('notifyBtn');
@@ -131,6 +162,7 @@
     try {
       await liff.sendMessages([{ type:'text', text: keyword }]);
       commit();
+      setTimeout(syncState, 2000);
     } catch(e) {
       showFallback(keyword, commit);
     }
@@ -149,18 +181,11 @@
       await loadApiBase();
       await liff.init({ liffId: LIFF_ID });
       if (!liff.isLoggedIn()) { liff.login(); return; }
-      try {
-        const idToken = liff.getIDToken();
-        if (idToken && BOT_API) {
-          const res = await fetch(BOT_API + '/api/state', { headers: { Authorization: 'Bearer ' + idToken } });
-          if (res.ok) {
-            const data = await res.json();
-            optedIn = !!data.notify;
-            if (optedIn) localStorage.setItem('ny2027_notify_v2','1'); else localStorage.removeItem('ny2027_notify_v2');
-            renderBtn();
-          }
-        }
-      } catch(e) {}
+      await syncState();
+      document.addEventListener('visibilitychange', () => { if (!document.hidden) syncState(); });
+      window.addEventListener('focus', syncState);
+      window.addEventListener('pageshow', syncState);
+      setInterval(() => { if (!document.hidden) syncState(); }, 15000);
       const profile = await liff.getProfile();
       const hr = new Date().getHours();
       let greet = '你好';
