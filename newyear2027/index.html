@@ -39,7 +39,13 @@
   <div id="fallback"></div>
 <script>
   const LIFF_ID = '2010770973-y2wdBNAW';
-  const PAGE_VERSION = 3;
+  const PAGE_VERSION = 4;
+  // Cache-bust once per session: LINE's webview can serve a stale cached page,
+  // so reload with a version query to force a fresh HTML fetch.
+  if (!location.search.includes('v=' + PAGE_VERSION) && !sessionStorage.getItem('ny2027_busted')) {
+    sessionStorage.setItem('ny2027_busted', '1');
+    location.replace(location.pathname + '?v=' + PAGE_VERSION);
+  }
   let BOT_API = localStorage.getItem('ny2027_api_base') || '';
   async function loadApiBase() {
     try {
@@ -185,6 +191,7 @@
       document.addEventListener('visibilitychange', () => { if (!document.hidden) syncState(); });
       window.addEventListener('focus', syncState);
       window.addEventListener('pageshow', syncState);
+      window.addEventListener('online', syncState);
       setInterval(() => { if (!document.hidden) syncState(); }, 15000);
       const profile = await liff.getProfile();
       const hr = new Date().getHours();
