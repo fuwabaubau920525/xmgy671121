@@ -191,7 +191,7 @@ select,.textIn{background:#0a0e16;border:1px solid var(--line2);border-radius:8p
       <span id="trackName">尚未上傳音樂，先看示範燈光秀，或上傳一首歌讓 AI 配燈</span>
       <input type="range" id="progress" min="0" max="1000" value="0" aria-label="播放進度">
       <span id="timeLabel">0:00 / 0:00</span>
-      <label class="sensBox">靈敏度 <input type="range" id="sens" min="30" max="200" value="100"></label>
+      <label class="sensBox">AI 強度 <input type="range" id="sens" min="30" max="200" value="150"> <b id="sensVal" style="color:var(--acc2)">150%</b></label>
     </div>
   </footer>
 </div>
@@ -1285,6 +1285,10 @@ const state={
  led:{mode:"visual", size:"m", bright:.85, color:"#1d4ed8", text:"培根舞台 LIVE"},
  cueFade:1.2, cueAuto:false, cueIdx:-1,
 };
+/* live AI choreography state, recomputed every frame in animate() */
+const aiShow={active:false,mode:"concert",chorus:false,verse:false,energy:.5,beat:0,bar:0,phrase:0,
+  gobo:null,prism:false,zoomMul:1,paletteIdx:0,accent:0,flashK:0,strobe:false,ledMode:null,
+  bass:0,mid:0,treble:0,beatPulse:0,intensity:1.5};
 let fixtures=[];
 
 /* ================= fixture data ================= */
@@ -1460,13 +1464,15 @@ function buildLedWall(){
 }
 let ledTick=0;
 function drawLed(t,spectrum){
-  const x=ledCtx,W=768,H=384,mode=state.led.mode;
+  const x=ledCtx,W=768,H=384;
+  let mode=state.led.mode;
+  if(aiShow.active&&aiShow.ledMode&&["visual","spectrum","grid","marquee"].indexOf(mode)>=0) mode=aiShow.ledMode;
   if(mode==="off"){ x.fillStyle="#020306"; x.fillRect(0,0,W,H); }
   else if(mode==="solid"){ x.fillStyle=state.led.color; x.fillRect(0,0,W,H);
     const g=x.createRadialGradient(W/2,H/2,40,W/2,H/2,W*.62); g.addColorStop(0,"rgba(255,255,255,.34)"); g.addColorStop(1,"rgba(0,0,0,.42)");
     x.fillStyle=g; x.fillRect(0,0,W,H); }
   else if(mode==="grid"){ x.fillStyle="#0b1220"; x.fillRect(0,0,W,H);
-    for(let r=0;r<4;r++)for(let c=0;c<8;c++){ x.fillStyle=`hsl(${(c*28+r*40+t*24)%360} 72% ${26+((c+r)%3)*9}%)`;
+    for(let r=0;r<4;r++)for(let c=0;c<8;c++){ x.fillStyle=`hsl(${(c*28+r*40+t*(aiShow.active&&aiShow.chorus?90:24))%360} 78% ${26+((c+r)%3)*9+(aiShow.active?aiShow.beatPulse*18:0)}%)`;
       x.fillRect(c*96+3,r*96+3,90,90); } }
   else if(mode==="media"&&ledMedia.type){
     const src=ledMedia.type==="video"?ledMedia.video:ledMedia.img;
@@ -1482,7 +1488,7 @@ function drawLed(t,spectrum){
     for(let i=0;i<n;i++){
       const v=spectrum?spectrum[Math.floor(i/n*spectrum.length*.72)]/255
         : .35+.3*Math.sin(t*2.4+i*.55)*Math.sin(t*1.3+i*.21)+.18*Math.random();
-      const h=clamp(v,0,1)*(H-46);
+      const h=clamp(v,0,1)*(H-46)*(aiShow.active?.72+.5*aiShow.beatPulse:1);
       const g=x.createLinearGradient(0,H,0,H-h);
       g.addColorStop(0,"#2563eb"); g.addColorStop(.6,"#d946ef"); g.addColorStop(1,"#fbbf24");
       x.fillStyle=g; x.fillRect(i*bw+2,H-h,bw-4,h);
@@ -1491,7 +1497,7 @@ function drawLed(t,spectrum){
     x.fillText(state.led.text||"LIVE",W/2,44);
   }
   else { /* visual + marquee share animated backdrop */
-    const hue=(t*16)%360;
+    const hue=(t*(aiShow.active&&aiShow.chorus?48:16)+(aiShow.active?aiShow.paletteIdx*38:0))%360;
     const g=x.createLinearGradient(0,0,W,H);
     g.addColorStop(0,`hsl(${hue} 82% 17%)`); g.addColorStop(.55,`hsl(${(hue+70)%360} 85% 30%)`); g.addColorStop(1,`hsl(${(hue+150)%360} 82% 15%)`);
     x.fillStyle=g; x.fillRect(0,0,W,H);
@@ -1512,13 +1518,14 @@ function drawLed(t,spectrum){
       x.shadowBlur=0;
     } else {
       x.textAlign="center"; x.fillStyle="rgba(255,255,255,.96)";
-      x.font="800 74px 'Noto Sans TC',sans-serif";
+      x.font="800 "+Math.round(74*(aiShow.active?1+aiShow.bass*.16*aiShow.intensity:1))+"px 'Noto Sans TC',sans-serif";
       x.shadowColor="rgba(0,0,0,.55)"; x.shadowBlur=22;
       x.fillText(state.led.text||"LIVE",W/2,H/2+8);
       x.font="600 27px sans-serif"; x.fillStyle="rgba(255,255,255,.78)";
       x.fillText("S T A G E   L I G H T I N G",W/2,H/2+58); x.shadowBlur=0;
     }
   }
+  if(aiShow.active&&aiShow.flashK>0){ x.fillStyle="rgba(255,255,255,"+(aiShow.flashK*.88)+")"; x.fillRect(0,0,W,H); }
   /* cabinet seams */
   x.strokeStyle="rgba(0,0,0,.34)"; x.lineWidth=2;
   for(let c=1;c<8;c++){ x.beginPath();x.moveTo(c*96,0);x.lineTo(c*96,H);x.stroke(); }
@@ -1939,15 +1946,18 @@ renderer.domElement.addEventListener("pointerup",e=>{
 const audio={
   ctx:null,analyser:null,el:new Audio(),srcNode:null,playing:false,isDemo:false,
   freq:null,time:null,bass:0,mid:0,treble:0,rms:0,
-  bassAvg:.2,lastBeatAt:0,beatTimes:[],bpm:0,beatCount:0,barCount:0,
-  energyShort:0,energyLong:0,section:"—",paletteIdx:0,aiPattern:"circle",
-  strobeBurstUntil:0,sens:1,dropCooldown:0,
+  bassAvg:.2,onsetAvg:.2,trebleAvg:.15,lastBeatAt:0,beatTimes:[],bpm:0,beatCount:0,barCount:0,phraseCount:0,
+  energyShort:0,energyLong:0,energy01:.4,prevRel:1,section:"—",secCand:null,secCandAt:0,
+  paletteIdx:0,aiPattern:"circle",aiGobo:0,prismOn:false,zoomMul:1.25,ledCycle:0,accent:0,hueFlow:0,
+  strobeBurstUntil:0,prismFlashUntil:0,flashUntil:0,fanUntil:0,dropTagUntil:0,
+  intensity:1.5,dropCooldown:0,startedAt:0,lastAnalyzeAt:0,
 };
 audio.el.crossOrigin="anonymous";
 function ensureAudioCtx(){
   if(audio.ctx) { if(audio.ctx.state==="suspended") audio.ctx.resume(); return; }
   const AC=window.AudioContext||window.webkitAudioContext;
   audio.ctx=new AC();
+  if(audio.ctx.state==="suspended") audio.ctx.resume();
   audio.analyser=audio.ctx.createAnalyser();
   audio.analyser.fftSize=2048; audio.analyser.smoothingTimeConstant=.72;
   audio.freq=new Uint8Array(audio.analyser.frequencyBinCount);
@@ -1957,6 +1967,8 @@ function ensureAudioCtx(){
   audio.srcNode=audio.ctx.createMediaElementSource(audio.el);
   audio.srcNode.connect(audio.analyser);
   demoBus=audio.ctx.createGain(); demoBus.gain.value=.9; demoBus.connect(audio.analyser);
+  /* analyse on a timer too, so beat detection stays tight even if WebGL fps dips */
+  if(!audio.analyzeTimer) audio.analyzeTimer=setInterval(()=>analyzeAudio(performance.now()/1000),33);
 }
 function bandAvg(loHz,hiHz){
   if(!audio.freq) return 0;
@@ -1966,11 +1978,47 @@ function bandAvg(loHz,hiHz){
   return s/((b-a+1)*255);
 }
 function aiMode(){ return $("#aiMode").value; }
-function onBeat(now,strength){
+function nextPhrase(mode,chorus,quiet){
+  /* called every 2 bars in a chorus, every 4 bars otherwise:
+     new movement pattern + gobo + prism + beam width + LED visual */
+  audio.phraseCount++;
+  const pool=mode==="ballad"||quiet?["eight","circle","wave","fan"]
+    :chorus?(mode==="edm"?["cross","sweep","fan","wave","circle"]
+            :mode==="rock"?["cross","sweep","random","fan","wave"]
+            :["fan","cross","wave","circle","eight","sweep"])
+    :["circle","eight","wave","fan","sweep"];
+  let p=audio.aiPattern;
+  for(let k=0;k<6&&p===audio.aiPattern;k++) p=pool[Math.floor(Math.random()*pool.length)];
+  audio.aiPattern=p;
+  const gobos=chorus&&mode!=="ballad"?[2,3,6,7,5,3]:(mode==="ballad"||quiet?[0,1,2,1]:[0,2,6,1,5]);
+  audio.aiGobo=gobos[audio.phraseCount%gobos.length];
+  audio.prismOn=chorus&&mode!=="ballad"?(audio.phraseCount%3!==2):false;
+  audio.zoomMul=chorus?(audio.phraseCount%2?.6:1.32):(mode==="ballad"?1.55:1.3);
+  audio.ledCycle++;
+}
+function triggerDrop(now){
+  /* energy surge: white flash + fan-out + strobe burst + prism */
+  audio.flashUntil=now+.4;
+  audio.fanUntil=now+Math.max(1,2.2*60/(audio.bpm||120));
+  audio.strobeBurstUntil=now+.55;
+  audio.dropTagUntil=now+1.8;
+  audio.dropCooldown=now+7;
+  audio.prismOn=true; audio.paletteIdx++;
+}
+function resetAiShow(){
+  const now=performance.now()/1000;
+  Object.assign(audio,{beatCount:0,barCount:0,phraseCount:0,paletteIdx:0,aiPattern:"circle",aiGobo:0,
+    prismOn:false,zoomMul:1.25,ledCycle:0,accent:0,flashUntil:0,fanUntil:0,strobeBurstUntil:0,
+    prismFlashUntil:0,dropTagUntil:0,dropCooldown:now+4,startedAt:now,energyShort:0,energyLong:0,
+    energy01:.4,prevRel:1,section:"—",secCand:null,bassAvg:.2,onsetAvg:.2,trebleAvg:.15,
+    beatTimes:[],bpm:0,lastBeatAt:0});
+  $("#bpmVal").textContent="—";
+}
+function onBeat(now,strength,predicted){
   audio.beatCount++;
   const dot=$("#beatDot"); dot.classList.add("flash");
   setTimeout(()=>dot.classList.remove("flash"),90);
-  if(audio.lastBeatAt){
+  if(!predicted&&audio.lastBeatAt){
     const dt=now-audio.lastBeatAt;
     if(dt>.28&&dt<1.4){
       audio.beatTimes.push(dt);
@@ -1986,38 +2034,66 @@ function onBeat(now,strength){
   const mode=aiMode();
   if(mode==="off") return;
   const chorus=audio.section==="副歌高潮";
+  const quiet=audio.section==="間奏 / 安靜段";
+  audio.accent=audio.beatCount%4;
+  /* every bar: new colour combination */
   if(audio.beatCount%4===0){ audio.barCount++; audio.paletteIdx++; }
-  const switchEvery=mode==="ballad"?16:(chorus?8:16);
-  if(audio.beatCount%switchEvery===0){
-    const pool=mode==="edm"?["cross","sweep","wave","circle","fan"]
-      :mode==="ballad"?["eight","circle","wave","fan"]
-      :mode==="rock"?["cross","sweep","random","wave"]
-      :["circle","fan","wave","cross","eight","sweep"];
-    audio.aiPattern=pool[Math.floor(Math.random()*pool.length)];
-  }
-  if((mode==="edm"||mode==="rock")&&chorus&&strength>1.55&&now>audio.dropCooldown){
-    audio.strobeBurstUntil=now+(mode==="edm"?.85:.5);
-    audio.dropCooldown=now+6;
-  }
+  /* phrase-level choreography */
+  const phraseBeats=(mode==="ballad"||quiet||!chorus)?16:8;
+  if(audio.beatCount%phraseBeats===0) nextPhrase(mode,chorus,quiet);
+  /* fill strobe on the last beat of every 2-bar chorus phrase */
+  if(chorus&&mode!=="ballad"&&audio.intensity>.55&&audio.beatCount%8===7)
+    audio.strobeBurstUntil=now+.34;
+  /* huge transient = drop hit */
+  if(strength>2.05&&mode!=="ballad"&&now>audio.dropCooldown&&now-audio.startedAt>3)
+    triggerDrop(now);
 }
 function analyzeAudio(now){
   if(!audio.analyser||!audio.playing) return;
+  if(now-audio.lastAnalyzeAt<.024) return;
+  audio.lastAnalyzeAt=now;
   audio.analyser.getByteFrequencyData(audio.freq);
   audio.analyser.getByteTimeDomainData(audio.time);
   audio.bass=bandAvg(30,160); audio.mid=bandAvg(300,2400); audio.treble=bandAvg(5200,13000);
   let s=0; for(let i=0;i<audio.time.length;i+=4){ const v=(audio.time[i]-128)/128; s+=v*v; }
   audio.rms=Math.sqrt(s/(audio.time.length/4));
-  /* onset: bass flux over rolling average */
-  audio.bassAvg=lerp(audio.bassAvg,audio.bass,.045);
-  const ratio=audio.bass/Math.max(.06,audio.bassAvg);
-  const thresh=1.34/audio.sens;
-  if(ratio>thresh&&audio.bass>.16&&now-audio.lastBeatAt>.27) onBeat(now,ratio);
-  /* section energy */
-  audio.energyShort=lerp(audio.energyShort,audio.rms,.02);
-  audio.energyLong=lerp(audio.energyLong,audio.rms,.0016);
+  /* onset: kick-led transient (bass + a little snare/hat) over rolling average */
+  const onset=audio.bass+audio.treble*.25+audio.mid*.12;
+  audio.onsetAvg=lerp(audio.onsetAvg,onset,.035);
+  const ratio=onset/Math.max(.07,audio.onsetAvg);
+  const thresh=1.42-.18*audio.intensity;
+  const minGap=audio.bpm?clamp(60/audio.bpm*.55,.26,.55):.27;
+  if(ratio>thresh&&onset>.15&&now-audio.lastBeatAt>minGap) onBeat(now,ratio,false);
+  /* sustained chorus with no clear transient: keep the chase on the grid */
+  else if(audio.bpm&&audio.rms>.028&&now-audio.lastBeatAt>(60/audio.bpm)*1.8) onBeat(now,1,true);
+  /* hi-hat / cymbal spike flashes the prism */
+  if(audio.treble>.32&&audio.treble>audio.trebleAvg*1.55) audio.prismFlashUntil=now+.45;
+  audio.trebleAvg=lerp(audio.trebleAvg,audio.treble,.06);
+  /* section energy, with hold time so it does not flicker */
+  if(audio.energyLong===0){ audio.energyShort=audio.rms; audio.energyLong=audio.rms; }
+  audio.energyShort=lerp(audio.energyShort,audio.rms,.03);
+  audio.energyLong=lerp(audio.energyLong,audio.rms,.0035);
   const rel=audio.energyLong>0.01?audio.energyShort/audio.energyLong:1;
-  const sec=audio.rms<.015?"間奏 / 安靜段":rel>1.22?"副歌高潮":rel<.78?"主歌收斂":"主歌 / 橋段";
-  if(sec!==audio.section){ audio.section=sec; $("#sectionTag").textContent=sec; }
+  audio.energy01=lerp(audio.energy01,clamp((rel-.68)/.75,0,1),.04);
+  const cand=audio.rms<.015?"間奏 / 安靜段":rel>1.28?"副歌高潮":rel<.8?"主歌收斂":"主歌 / 橋段";
+  if(cand!==audio.section){
+    if(audio.secCand!==cand){ audio.secCand=cand; audio.secCandAt=now; }
+    else if(now-audio.secCandAt>.55){
+      const wasChorus=audio.section==="副歌高潮";
+      audio.section=cand; audio.secCand=null;
+      $("#sectionTag").textContent=cand;
+      const mode=aiMode();
+      if(mode!=="off"){
+        nextPhrase(mode,cand==="副歌高潮",cand==="間奏 / 安靜段");
+        if(cand==="副歌高潮"&&!wasChorus&&mode!=="ballad"&&now>audio.dropCooldown&&now-audio.startedAt>3)
+          triggerDrop(now);
+      }
+    }
+  } else audio.secCand=null;
+  /* sudden energy surge even inside a section = drop */
+  if(rel>1.45&&audio.prevRel<=1.45&&now>audio.dropCooldown&&now-audio.startedAt>3
+     &&aiMode()!=="off"&&aiMode()!=="ballad") triggerDrop(now);
+  audio.prevRel=rel;
 }
 /* spectrum canvas */
 const specCtx=$("#spec").getContext("2d");
@@ -2056,21 +2132,25 @@ function demoNoise(at,dur,gain,hi){
 const CHORDS=[[220,261.6,329.6],[174.6,220,261.6],[196,246.9,293.7],[164.8,196,246.9]];
 function scheduleDemo(){
   const spb=60/DEMO_BPM/2; /* 8th notes */
+  if(demoNextAt<audio.ctx.currentTime-.25) demoNextAt=audio.ctx.currentTime+.05;
   while(demoNextAt<audio.ctx.currentTime+.18){
     const step=demoStep, bar=Math.floor(step/8)%8, beat8=step%8;
-    const chorus=bar>=4, at=demoNextAt;
-    if(beat8%2===0) demoNote(150,at,.24,"sine",chorus?.95:.7,42);          /* kick */
-    if(beat8===2||beat8===6) demoNoise(at,.16,.34,false);                    /* snare */
-    demoNoise(at,beat8%2?.05:.09,chorus?.16:.09,true);                       /* hats */
+    const chorus=bar>=4, build=bar===3, at=demoNextAt;
+    if(beat8%2===0) demoNote(150,at,.24,"sine",chorus?.95:build?.8:.55,42);   /* kick */
+    if(beat8===2||beat8===6) demoNoise(at,.16,chorus?.36:.24,false);          /* snare */
+    if(build&&beat8>=4) demoNoise(at,.1,.1+.05*(beat8-4),false);              /* snare roll build */
+    if(build&&beat8===0) demoNote(220,at,spb*8,"sawtooth",.03,880);           /* riser */
+    if(bar===4&&beat8===0) demoNoise(at,.75,.3,true);                          /* chorus crash */
+    demoNoise(at,beat8%2?.05:.09,chorus?.16:.07,true);                         /* hats */
     const chord=CHORDS[Math.floor(bar/2)%4];
-    if(beat8%2===0) demoNote(chord[0]/2,at,.3,"triangle",.34);               /* bass */
-    if(chorus&&beat8%2===1) chord.forEach(fr=>demoNote(fr*2,at,.16,"sawtooth",.045));
-    if(beat8===0) chord.forEach(fr=>demoNote(fr,at,spb*8,"triangle",.06));   /* pad */
+    if(beat8%2===0) demoNote(chord[0]/2,at,.3,"triangle",chorus?.36:.25);      /* bass */
+    if(chorus&&beat8%2===1) chord.forEach(fr=>demoNote(fr*2,at,.16,"sawtooth",.05));
+    if(beat8===0) chord.forEach(fr=>demoNote(fr,at,spb*8,"triangle",.06));     /* pad */
     demoStep++; demoNextAt+=spb;
   }
 }
 function startDemoMusic(){
-  ensureAudioCtx(); stopFileMusic();
+  ensureAudioCtx(); stopFileMusic(); resetAiShow();
   audio.isDemo=true; audio.playing=true; demoStep=0;
   demoNextAt=audio.ctx.currentTime+.06;
   demoTimer=setInterval(scheduleDemo,40);
@@ -2093,7 +2173,7 @@ $("#musicFile").addEventListener("change",e=>{
   ensureAudioCtx(); stopDemoMusic();
   audio.el.src=URL.createObjectURL(file);
   audio.el.play().then(()=>{
-    audio.playing=true; audio.isDemo=false;
+    audio.playing=true; audio.isDemo=false; resetAiShow();
     $("#playBtn").disabled=false; $("#playBtn").textContent="暫停";
     $("#trackName").textContent=file.name;
     $("#aiState").textContent=aiMode()==="off"?"手動控制":"AI 配燈中";
@@ -2110,13 +2190,17 @@ const fmtT=s=>isFinite(s)?Math.floor(s/60)+":"+String(Math.floor(s%60)).padStart
 $("#progress").addEventListener("input",e=>{
   if(audio.el.duration) audio.el.currentTime=e.target.value/1000*audio.el.duration;
 });
-$("#sens").addEventListener("input",e=>audio.sens=e.target.value/100);
+$("#sens").addEventListener("input",e=>{
+  audio.intensity=e.target.value/100;
+  const v=$("#sensVal"); if(v) v.textContent=e.target.value+"%";
+});
 $("#aiMode").addEventListener("change",()=>{
   if(audio.playing) $("#aiState").textContent=aiMode()==="off"?"手動控制":"AI 配燈中";
+  if(aiMode()!=="off") nextPhrase(aiMode(),audio.section==="副歌高潮",audio.section==="間奏 / 安靜段");
 });
 
 /* ================= render loop ================= */
-const tmpColor=new THREE.Color(), tmpColor2=new THREE.Color();
+const tmpColor=new THREE.Color(), tmpColor2=new THREE.Color(), WHITE=new THREE.Color(0xffffff);
 const tmpDir=new THREE.Vector3(), tmpU=new THREE.Vector3(), tmpV=new THREE.Vector3(), tmpW=new THREE.Vector3();
 const GROUP_PHASE={back:0,mid:1.4,floor:2.8,side:.7};
 const GROUP_N={back:6,mid:6,floor:6,side:4};
@@ -2176,54 +2260,105 @@ function animate(){
   }
   if(state.cueAuto){ cueTimer+=dt; if(cueTimer>6){ cueTimer=0; applyCue((state.cueIdx+1)%CUES.length); } }
 
-  /* decide effective show parameters */
+  /* decide effective show parameters: AI music and the idle demo show
+     drive the same choreography engine; manual control is untouched */
   const aiActive=audio.playing&&aiMode()!=="off";
   const demoActive=state.demoShow&&!audio.playing;
+  const I=audio.intensity;
   let effPattern=state.pattern, effSpeed=state.patternSpeed, effAmp=state.patternAmp;
+  let beatPulse=0, bassP=0, midP=0, trebP=0;
+  Object.assign(aiShow,{active:aiActive||demoActive,mode:"concert",chorus:false,verse:false,energy:.5,
+    beat:0,bar:0,phrase:0,gobo:null,prism:false,zoomMul:1,paletteIdx:0,accent:0,flashK:0,
+    strobe:false,ledMode:null,bass:0,mid:0,treble:0,beatPulse:0,intensity:I});
   if(aiActive){
-    effPattern=audio.aiPattern;
+    const mode=aiMode(), chorus=audio.section==="副歌高潮";
+    const verse=audio.section==="主歌收斂"||audio.section==="間奏 / 安靜段";
     const bpmF=(audio.bpm||120)/120;
-    effSpeed=(aiMode()==="ballad"?.34:aiMode()==="edm"?.95:.68)*bpmF;
-    effAmp=audio.section==="副歌高潮"?1:audio.section==="主歌收斂"?.55:.8;
-    if(aiMode()==="ballad") effAmp*=.7;
+    effPattern=now<audio.fanUntil?"fan":audio.aiPattern;
+    const baseSpeed=mode==="ballad"?.36:mode==="edm"?1.0:mode==="rock"?.92:.74;
+    effSpeed=baseSpeed*bpmF*(0.72+0.34*I)*(chorus?1.3:verse?.7:1);
+    effAmp=clamp((chorus?1.05:verse?.48:.8)*(0.55+0.42*I)*(mode==="ballad"?.72:1),.16,1.65);
+    beatPulse=Math.exp(-Math.max(0,now-audio.lastBeatAt)*5.2);
+    bassP=audio.bass; midP=audio.mid; trebP=audio.treble;
+    audio.hueFlow+=dt*audio.mid*.22*I;   /* mids make colours flow */
+    Object.assign(aiShow,{mode,chorus,verse,energy:audio.energy01,beat:audio.beatCount,
+      bar:audio.barCount,phrase:audio.phraseCount,gobo:audio.aiGobo,
+      prism:audio.prismOn||now<audio.prismFlashUntil,zoomMul:audio.zoomMul,
+      paletteIdx:audio.paletteIdx,accent:audio.accent,
+      flashK:clamp((audio.flashUntil-now)/.4,0,1),strobe:now<audio.strobeBurstUntil,
+      ledMode:chorus?["spectrum","grid","visual"][audio.ledCycle%3]
+             :verse?(state.led.mode==="marquee"?"marquee":"visual")
+             :["visual","spectrum"][audio.ledCycle%2]});
   } else if(demoActive){
-    if(t>demoPatternAt){ demoPatternAt=t+7; demoPatternIdx=(demoPatternIdx+1)%DEMO_PATTERNS.length; }
-    effPattern=DEMO_PATTERNS[demoPatternIdx]; effSpeed=.62; effAmp=.85;
-    state.demoBeat=Math.floor(t/(60/122));
+    /* synthetic 122 BPM grid: 8-beat phrases alternate verse / chorus */
+    const beatFloat=t/(60/122), beat=Math.floor(beatFloat), phrase=Math.floor(beat/8);
+    const chorus=phrase%2===1;
+    state.demoBeat=beat;
+    effPattern=beat%32<2?"fan":DEMO_PATTERNS[phrase%DEMO_PATTERNS.length];
+    effSpeed=(chorus?.88:.56)*(0.72+0.34*I);
+    effAmp=clamp((chorus?1.08:.6)*(0.55+0.42*I),.2,1.6);
+    beatPulse=Math.pow(1-(beatFloat%1),2.2);
+    bassP=beatPulse*.85; midP=.45+.3*Math.sin(t*1.7); trebP=(beatFloat%1>.5?.6:.15);
+    audio.hueFlow+=dt*.06*I;
+    Object.assign(aiShow,{chorus,verse:!chorus,energy:chorus?.95:.35,beat,
+      bar:Math.floor(beat/4),phrase,gobo:[0,2,3,6,5,7][phrase%6],prism:chorus,
+      zoomMul:chorus?(phrase%4===1?.6:1.32):1.3,paletteIdx:Math.floor(beat/4),accent:beat%4,
+      flashK:beat%32===0?clamp(1-(beatFloat%1)*2.4,0,1):0,
+      strobe:chorus&&beat%8===7&&(beatFloat%1)<.55,
+      ledMode:chorus?["spectrum","grid","visual"][phrase%3]:"visual"});
   }
+  aiShow.bass=bassP; aiShow.mid=midP; aiShow.treble=trebP; aiShow.beatPulse=beatPulse;
   const masterEff=state.blackout?0:state.master;
-  const palette=AI_PALETTES[aiActive?aiMode():"concert"];
-  const beatPulse=audio.playing?clamp(1-(now-audio.lastBeatAt)*3.2,0,1)
-                                 :(demoActive?Math.pow(1-((t/(60/122))%1),2):0);
+  const palette=AI_PALETTES[aiShow.active?aiShow.mode:"concert"]||AI_PALETTES.concert;
+  const effHaze=aiShow.active
+    ? clamp(state.haze+(aiShow.chorus?.38:aiShow.verse?-.12:.12)*I*(0.4+aiShow.energy)+aiShow.flashK*.25,0,1)
+    : state.haze;
 
   let washSum=0,washN=0; tmpColor2.set(0,0,0);
   fixtures.forEach((f,i)=>{
     const pose=patternPose(f,t,effPattern,effAmp,effSpeed);
-    /* color */
+    /* colour: palette rotates every beat, combo changes every bar */
     tmpColor.set(f.color);
-    if(aiActive||demoActive){
-      const shift=aiActive?audio.paletteIdx:Math.floor(state.demoBeat/4);
-      const gOff={back:0,mid:1,floor:2,side:3}[f.group];
-      tmpColor.set(palette[(shift+gOff+(f.idx%2))%palette.length]);
+    if(aiShow.active){
+      const gOff={back:0,mid:2,floor:1,side:3}[f.group];
+      const step=aiShow.mode==="ballad"?Math.floor(aiShow.beat/4):aiShow.beat;
+      const chaseOff=(f.group==="floor"||f.group==="side")?(f.idx+step):(Math.floor(f.idx/2)+step);
+      tmpColor.set(palette[(aiShow.paletteIdx+gOff+chaseOff)%palette.length]);
+      tmpColor.offsetHSL((audio.hueFlow*(f.group==="mid"?1:.35)+f.idx*.008*midP*I)%1,0,0);
+      if(aiShow.flashK>0) tmpColor.lerp(WHITE,clamp(aiShow.flashK*I,0,1));
     } else if(state.chase==="rainbow"){
       tmpColor.set(f.color); tmpColor.offsetHSL((t*state.chaseSpeed*.14+i*.045)%1,0,0);
     } else if(state.chase==="palette"){
       const step=Math.floor(t*state.chaseSpeed*2.2)+i;
       tmpColor.set(SWATCHES[1+((step%12)+12)%12]);
     }
-    /* dimmer */
+    /* dimmer: beat chase per group + frequency-band drive */
     let dim=f.on?f.dimmer:0;
-    if(aiActive){
-      const chorus=audio.section==="副歌高潮"?1.18:audio.section==="主歌收斂"?.78:.95;
-      let m;
-      if(aiMode()==="ballad") m=.72+audio.rms*1.5+beatPulse*.12;
-      else if(f.group==="floor") m=.38+audio.bass*1.25+beatPulse*.28;
-      else if(f.group==="mid")   m=.42+audio.treble*1.5+audio.mid*.5;
-      else if(f.group==="side")  m=.45+audio.rms*1.9;
-      else m=.5+audio.mid*1.1+beatPulse*.22;
-      dim*=clamp(m*chorus,0,1.25);
-    } else if(demoActive){
-      dim*=.68+beatPulse*.42*(f.group==="floor"?1:.55);
+    if(aiShow.active){
+      const soft=aiShow.mode==="ballad"?.78:aiShow.verse?.45:0;
+      const low=clamp(.5-.26*I,.06,.42);
+      let chaseGate;
+      if(f.group==="floor"){
+        const head=aiShow.beat%6, dist=Math.min(Math.abs(f.idx-head),6-Math.abs(f.idx-head));
+        chaseGate=dist===0?1.4:dist===1?.82:low;
+      } else if(f.group==="side"){
+        chaseGate=((aiShow.beat%2)===0)===(f.idx<2)?1.32:low+.08;
+      } else if(f.group==="back"){
+        const dist=Math.abs(f.idx-(5-(aiShow.beat%6)));
+        chaseGate=dist===0?1.28:dist===1?.86:.45;
+      } else {
+        chaseGate=((f.idx+aiShow.beat)%2===0)?1.18:.5;
+      }
+      chaseGate=lerp(chaseGate,1,soft);
+      let band;
+      if(aiShow.mode==="ballad") band=.8+midP*.7+beatPulse*.08;
+      else if(f.group==="floor") band=.34+bassP*1.5*I+beatPulse*.45*I;      /* lows: floor bounce */
+      else if(f.group==="mid")   band=.4+trebP*1.7*I+midP*.6;              /* highs: beam flicker */
+      else if(f.group==="side")  band=.42+(bassP+midP)*.85*I+beatPulse*.3;
+      else                       band=.48+midP*1.25*I+beatPulse*.3*I;      /* mids: back wash */
+      const chorusMul=aiShow.chorus?1.22:aiShow.verse?.8:.98;
+      dim*=clamp(band*chaseGate*chorusMul,0,1.7);
+      if(aiShow.flashK>0) dim*=1+aiShow.flashK*1.1*I;
     } else if(state.chase==="pulse"){
       dim*=.55+.45*Math.sin(t*state.chaseSpeed*3.4+i*.5);
     } else if(state.chase==="waveDim"){
@@ -2234,16 +2369,18 @@ function animate(){
     /* strobe */
     let gate=1;
     if(f.strobe>0) gate=(t*f.strobe+i*.37)%1<.42?1:.04;
-    if(aiActive&&now<audio.strobeBurstUntil) gate=(t*15+i*.5)%1<.5?1:.03;
+    if(aiShow.active&&aiShow.strobe&&aiShow.mode!=="ballad")
+      gate=(t*(11+5*I)+i*.5)%1<.5?1:.02;
     dim*=gate*masterEff;
 
-    /* smooth current values */
-    const kp=1-Math.exp(-dt*(1.1+f.speed*5.2));
-    const kd=1-Math.exp(-dt*16);
+    /* smooth current values (AI snaps on the beat, ballad glides) */
+    const kp=1-Math.exp(-dt*(1.1+f.speed*5.2)*(aiShow.active&&aiShow.chorus?1.5:1));
+    const kd=1-Math.exp(-dt*(aiShow.active?26:16));
     f.cur.pan=lerp(f.cur.pan,pose.pan,kp);
     f.cur.tilt=lerp(f.cur.tilt,pose.tilt,kp);
     f.cur.dim=lerp(f.cur.dim,dim,kd);
-    f.cur.color.lerp(tmpColor,1-Math.exp(-dt*7));
+    const kCol=aiShow.active?(aiShow.mode==="ballad"?2.6:9+9*I):7;
+    f.cur.color.lerp(tmpColor,1-Math.exp(-dt*kCol));
     const d=f.cur.dim;
 
     /* direction */
@@ -2253,8 +2390,12 @@ function animate(){
                Math.sin(tiltR)*Math.cos(panR)).normalize();
     f.headG.quaternion.setFromUnitVectors(DOWN,tmpDir);
     const len=f.hang?clamp(f.pos.y/Math.max(.22,-tmpDir.y),6.5,15):11.5;
-    const radius=Math.tan(f.zoom*D2R/2)*len;
-    const beamOp=d*(0.13+0.52*state.haze)*clamp(10/f.zoom,.55,1.7)*(f.prism?.6:1);
+    const effZoom=aiShow.active
+      ? clamp(f.zoom*aiShow.zoomMul*(1+(f.group==="floor"?bassP*.85:bassP*.4)*I*.55),2.5,42)
+      : f.zoom;
+    const effPrism=aiShow.active?(aiShow.prism&&(f.group!=="floor"||trebP>.3)):f.prism;
+    const radius=Math.tan(effZoom*D2R/2)*len;
+    const beamOp=d*(0.13+0.52*effHaze)*clamp(10/effZoom,.55,1.7)*(effPrism?.6:1);
     f.beam.position.set(f.pos.x+tmpDir.x*.28,f.pos.y+tmpDir.y*.28,f.pos.z+tmpDir.z*.28);
     f.beam.quaternion.setFromUnitVectors(DOWN,tmpDir);
     f.beam.scale.set(radius,len,radius);
@@ -2266,9 +2407,9 @@ function animate(){
     tmpU.set(1,0,0); if(Math.abs(tmpDir.x)>.9) tmpU.set(0,0,1);
     tmpV.crossVectors(tmpDir,tmpU).normalize(); tmpU.crossVectors(tmpV,tmpDir).normalize();
     f.prismBeams.forEach((pb,j)=>{
-      pb.visible=f.prism&&beamOp>.004;
+      pb.visible=effPrism&&beamOp>.004;
       if(!pb.visible) return;
-      const a=t*1.6+j/5*Math.PI*2, spread=.135;
+      const a=t*(aiShow.active&&aiShow.chorus?2.6:1.6)+j/5*Math.PI*2, spread=.135*(aiShow.active?.75+trebP*I:1);
       tmpW.copy(tmpDir).addScaledVector(tmpU,Math.cos(a)*spread).addScaledVector(tmpV,Math.sin(a)*spread).normalize();
       pb.position.copy(f.beam.position);
       pb.quaternion.setFromUnitVectors(DOWN,tmpW);
@@ -2291,10 +2432,12 @@ function animate(){
         f.pool.position.set(hx,.03+(i%5)*.002,hz);
         const pr=Math.max(.3,radius*1.12);
         f.pool.scale.set(pr,pr*clamp(1/Math.max(.32,-tmpDir.y),1,2.6),1);
-        f.pool.rotation.z=t*.35*(f.gobo?1:0)+f.idx;
-        if(f.poolMat.map!==goboTex[f.gobo]){ f.poolMat.map=goboTex[f.gobo]; f.poolMat.needsUpdate=true; }
+        const effGobo=aiShow.active&&aiShow.gobo!=null
+          ? (f.group==="mid"?(aiShow.gobo+2)%8:aiShow.gobo) : f.gobo;
+        f.pool.rotation.z=t*(aiShow.active&&aiShow.chorus?.95:.35)*(effGobo?1:0)+f.idx;
+        if(f.poolMat.map!==goboTex[effGobo]){ f.poolMat.map=goboTex[effGobo]; f.poolMat.needsUpdate=true; }
         f.poolMat.color.copy(f.cur.color);
-        f.poolMat.opacity=d*.52;
+        f.poolMat.opacity=d*.6;
       } else f.pool.visible=false;
     } else f.pool.visible=false;
 
@@ -2305,11 +2448,12 @@ function animate(){
     L.intensity=washAvg*(i===2?.85:1.25);
     if(washSum>0) L.color.setRGB(tmpColor2.r/washSum,tmpColor2.g/washSum,tmpColor2.b/washSum);
   });
-  stripMat.color.setHSL((t*.05)%1,.85,.32+masterEff*.3);
-  hazeMat.opacity=.03+state.haze*.3;
+  stripMat.color.setHSL((t*.05+audio.hueFlow)%1,.9,clamp(.3+masterEff*.3+beatPulse*.25*I,0,.85));
+  hazeMat.opacity=.03+effHaze*.34;
   haze.rotation.y=t*.008;
-  scene.fog.density=.004+state.haze*.015;
-  perf.position.y=Math.abs(Math.sin(t*(audio.playing?2.6:.9)))*.045;
+  scene.fog.density=.004+effHaze*.016;
+  ledMat.color.setScalar(aiShow.active?clamp(1+bassP*.45*I+aiShow.flashK*.8,1,1.9):1);
+  perf.position.y=Math.abs(Math.sin(t*(audio.playing?2.6:.9)))*.045+(aiShow.active?beatPulse*.07:0);
   perf.rotation.y=Math.sin(t*.5)*.22;
 
   /* LED at ~24fps */
@@ -2334,9 +2478,12 @@ function animate(){
     hudAt=now;
     const patName=PATTERNS.find(p=>p.id===effPattern).n;
     $("#stageHud").innerHTML=
-      `<span class="hudTag${aiActive?" ai":""}">${aiActive?"AI 配燈":demoActive?"示範秀":"手動"} · <b>${patName}</b></span>`+
-      (audio.playing?`<span class="hudTag">${audio.section} · <b>${audio.bpm||"—"} BPM</b></span>`:"")+
+      `<span class="hudTag${aiActive?" ai":""}">${aiActive?"AI 配燈":demoActive?"示範秀":"手動"} · <b>${patName}</b>${aiShow.active&&aiShow.prism?" · Prism":""}${aiShow.active&&aiShow.gobo?" · Gobo "+GOBOS[aiShow.gobo].n:""}</span>`+
+      (audio.playing?`<span class="hudTag">${audio.section} · <b>${audio.bpm||"—"} BPM</b> · 第 ${audio.barCount+1} 小節</span>`:"")+
+      (now<audio.dropTagUntil?`<span class="hudTag" style="border-color:var(--amber);color:#fde68a"><b>DROP 爆點</b></span>`:"")+
       (state.blackout?`<span class="hudTag" style="border-color:var(--red);color:#fda4af"><b>BLACKOUT</b></span>`:"");
+    if(audio.playing&&now>=audio.dropTagUntil) $("#sectionTag").textContent=audio.section;
+    else if(audio.playing) $("#sectionTag").textContent="DROP 爆點";
     if(audio.el.duration&&!audio.isDemo){
       $("#progress").value=audio.el.currentTime/audio.el.duration*1000;
       paintRange($("#progress"));
