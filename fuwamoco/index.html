@@ -69,13 +69,18 @@
   #tv-overlay{position:fixed;left:0;top:0;width:640px;height:360px;z-index:4;transform-origin:0 0;background:#0b0b10;container-type:size;font-family:"PingFang TC","Microsoft JhengHei",system-ui,sans-serif}
   #tv-backdrop{position:fixed;inset:0;z-index:28;background:rgba(43,26,40,.72);backdrop-filter:blur(5px);display:none}
   #tv-backdrop.show{display:block}
-  #tv-overlay.zoom{left:calc(50% - 72px);top:46%;width:min(1080px,calc(100vw - 216px));height:auto;aspect-ratio:16/9;transform:translate(-50%,-50%)!important;z-index:30;border-radius:16px;box-shadow:0 30px 80px rgba(0,0,0,.55);border:5px solid #26222b}
+  #tv-overlay.zoom{left:calc(50% - 72px);top:44%;width:min(1080px,calc(100vw - 216px));height:auto;aspect-ratio:16/9;transform:translate(-50%,-50%)!important;z-index:30;border-radius:16px;box-shadow:0 30px 80px rgba(0,0,0,.55);border:5px solid #26222b}
   #tv-bar{display:none}
-  #tv-overlay.zoom #tv-bar{display:flex;gap:8px;justify-content:center;position:absolute;left:0;right:0;top:calc(100% + 14px)}
+  #tv-overlay.zoom #tv-bar{display:flex;gap:8px;justify-content:center;position:absolute;left:0;right:0;top:calc(100% + 60px)}
   #tv-bar button{background:rgba(255,255,255,.94);color:#7a5a72;border:2px solid #ffd3e4;box-shadow:0 6px 18px rgba(0,0,0,.3)}
+  /* RGB soundbar strip attached under the zoomed TV (mirrors the 3D one on the wall) */
+  #zoom-soundbar{display:none;position:absolute;left:3.5%;right:3.5%;top:calc(100% + 8px);height:clamp(26px,4.4cqw,42px);border-radius:999px;pointer-events:none}
+  #tv-overlay.zoom #zoom-soundbar{display:block}
+  #zoom-soundbar canvas{width:100%;height:100%;display:block;border-radius:999px}
   @media(max-width:700px){
     #tv-overlay.zoom{left:50%;top:12px;width:96vw;transform:translate(-50%,0)!important}
-    #tv-overlay.zoom #tv-bar{top:calc(100% + 8px)}
+    #tv-overlay.zoom #tv-bar{top:calc(100% + 48px)}
+    #zoom-soundbar{height:30px;top:calc(100% + 7px)}
     #tv-bar button{min-height:38px;padding:6px 12px;font-size:13px}
   }
   /* click shield: tapping the wall TV leans in (zoom) instead of poking tiny UI */
@@ -210,6 +215,7 @@
   .r-yt{background:#f1f1f1!important;color:#0f0f0f!important}.r-yt b{color:#ff0033}
   .r-nf{background:#141414!important;color:#e50914!important;letter-spacing:.12em!important}
   .r-upload{background:linear-gradient(135deg,#f79ec0,#ef7fae)!important;color:#fff!important}
+  .r-rgb{background:linear-gradient(90deg,#ff5c5c,#ffb84d,#f7e94d,#5ce88a,#4dc3ff,#b84dff)!important;color:#241a26!important}
   @media(max-width:700px){
     #remote{right:50%;top:auto;bottom:calc(122px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));transform:translateX(50%) scale(.82);transform-origin:bottom center}
     #remote{animation:remoteInM .35s cubic-bezier(.34,1.3,.64,1)}
@@ -364,6 +370,7 @@
     <a id="tv-yt-open" href="https://www.youtube.com/watch?v=66u8i0tIwX4" target="_blank" rel="noopener"
        style="background:#ff0033;color:#fff;border:2px solid #ff0033;text-decoration:none;display:inline-flex;align-items:center;min-height:44px;border-radius:14px;padding:9px 15px;font-size:14px;font-weight:700">在 YouTube 開啟 ↗</a>
   </div>
+  <div id="zoom-soundbar" aria-hidden="true"><canvas id="zoom-sb-canvas" width="1024" height="72"></canvas></div>
 </div>
 
 <!-- Xiaomi-style remote -->
@@ -397,6 +404,7 @@
     <button class="r-yt" data-remote="youtube"><b>▶</b> YouTube</button>
     <button class="r-nf" data-remote="netflix">NETFLIX</button>
     <button class="r-upload" data-remote="upload">上傳影片</button>
+    <button class="r-rgb" data-remote="rgb" id="remote-rgb" aria-label="切換聲霸 RGB 燈效模式">RGB 跟隨音訊</button>
   </div>
 </div>
 <input id="file-input" type="file" accept="video/*,.mkv,.mov" hidden>
@@ -416,6 +424,7 @@
       <button class="chip" id="panel-upload">上傳影片</button>
       <button class="chip" id="yt-home">回電視桌面</button>
       <button class="chip" id="yt-stop">關掉電視</button>
+      <button class="chip" id="rgb-chip">🌈 聲霸 RGB：跟隨音訊</button>
       <a class="chip" id="yt-open" href="https://www.youtube.com/watch?v=66u8i0tIwX4" target="_blank" rel="noopener" style="text-decoration:none;display:inline-flex;align-items:center">在 YouTube 開啟 ↗</a>
     </div>
     <p class="sub" id="yt-msg" style="margin-top:10px"></p>
@@ -743,6 +752,7 @@ else if(act==='tab-home'){focusDefault()}
 function remoteAction(action){
 if(action==='power'){tv.power?powerOff():powerOn();return}
 if(action==='upload'){pickFile();return}
+if(action==='rgb'){cycleRGBMode();return}
 if(!tv.power){
 if(action==='youtube'){powerOn(function(){openYouTube()});return}
 if(action==='netflix'){powerOn(function(){tvToast('小屋電視沒有裝 Netflix，Mococo 說看 YouTube 就好')});return}
@@ -831,7 +841,7 @@ document.getElementById('pc-mute').addEventListener('click',function(){remoteAct
 document.getElementById('play-back').addEventListener('click',goBack);
 localVideo.addEventListener('click',function(){toggleLocal();showPlayUI()});
 document.getElementById('tv-play').addEventListener('mousemove',showPlayUI);
-localVideo.addEventListener('play',function(){document.getElementById('pc-toggle').textContent='❚❚';showPlayUI()});
+localVideo.addEventListener('play',function(){document.getElementById('pc-toggle').textContent='❚❚';showPlayUI();ensureVideoTap()});
 localVideo.addEventListener('pause',function(){document.getElementById('pc-toggle').textContent='▶';showPlayUI()});
 localVideo.addEventListener('loadedmetadata',function(){
 document.getElementById('pc-dur').textContent=fmtTime(localVideo.duration);
@@ -887,12 +897,16 @@ var TRACKS=[
  {name:'看門犬的午後',desc:'暖暖的和弦墊底 · 適合發呆',tempo:60,wave:'sine',root:220,scale:[0,3,5,7,10,12,15],chords:[[0,3,7],[5,8,12],[3,7,10],[7,10,14]],mel:[3,2,3,5,4,-1,3,2,1,2,3,-1,2,1,0,-1]}
 ];
 var audioCtx=null,master=null,playing=-1,schedTimer=null,step=0,nextTime=0;
+var analyser=null; /* shared tap feeding the RGB soundbar */
 function ensureAudio(){
   if(!audioCtx){
     audioCtx=new (window.AudioContext||window.webkitAudioContext)();
     master=audioCtx.createGain();master.gain.value=0.5;
     var comp=audioCtx.createDynamicsCompressor();
     master.connect(comp);comp.connect(audioCtx.destination);
+    analyser=audioCtx.createAnalyser();
+    analyser.fftSize=2048;analyser.smoothingTimeConstant=0.55;
+    master.connect(analyser); /* vinyl -> analyser (tap only, audio path untouched) */
   }
   if(audioCtx.state==='suspended')audioCtx.resume();
 }
@@ -948,6 +962,228 @@ function playVinyl(i){
 function stopVinyl(){playing=-1;clearInterval(schedTimer);refreshTracks()}
 document.getElementById('vinyl-stop').addEventListener('click',stopVinyl);
 document.getElementById('open-vinyl').addEventListener('click',function(){openPanel('panel-vinyl')});
+
+/* ============================================================
+   RGB SOUNDBAR — LED strip under the TV, dancing with the audio.
+   Uploaded video + vinyl: real spectrum via AnalyserNode.
+   YouTube embed is cross-origin (no audio access), so it gets a
+   musical simulated spectrum (kick / snare / hats / wander).
+   Idle: faint breathing. Modes: audio / rainbow / off.
+============================================================ */
+var RGB_MODES=['audio','rainbow','off'];
+var RGB_LABELS={audio:'跟隨音訊',rainbow:'彩虹流動',off:'關閉'};
+var rgbMode='audio';
+var SEG_N=40,segVal=[],segHue=[],segWander=[];
+for(var si=0;si<SEG_N;si++){segVal.push(0);segHue.push(320);segWander.push(Math.random())}
+var sbCanvas=document.createElement('canvas');sbCanvas.width=1024;sbCanvas.height=128;
+var sbCtx=sbCanvas.getContext('2d');
+var zoomSb=document.getElementById('zoom-soundbar');
+var zoomSbCanvas=document.getElementById('zoom-sb-canvas');
+var zoomSbCtx=zoomSbCanvas.getContext('2d');
+var sbTexture=null,sbLight=null,sbGlowMat=null; /* assigned in the 3D section */
+var freqData=null,frameCount=0;
+
+function rrPath(c,x,y,w,h,r){
+  c.beginPath();
+  c.moveTo(x+r,y);c.lineTo(x+w-r,y);c.quadraticCurveTo(x+w,y,x+w,y+r);
+  c.lineTo(x+w,y+h-r);c.quadraticCurveTo(x+w,y+h,x+w-r,y+h);
+  c.lineTo(x+r,y+h);c.quadraticCurveTo(x,y+h,x,y+h-r);
+  c.lineTo(x,y+r);c.quadraticCurveTo(x,y,x+r,y);c.closePath();
+}
+/* static soundbar face: dark body, speaker grille, drivers, branding */
+function makeBarBG(W,H,full){
+  var cv=document.createElement('canvas');cv.width=W;cv.height=H;
+  var c=cv.getContext('2d');
+  var g=c.createLinearGradient(0,0,0,H);
+  g.addColorStop(0,'#2e2a33');g.addColorStop(0.45,'#1b1820');g.addColorStop(1,'#121017');
+  c.fillStyle=g;c.fillRect(0,0,W,H);
+  c.fillStyle='rgba(255,255,255,0.10)';c.fillRect(0,0,W,2);
+  /* grille dots */
+  c.fillStyle='rgba(255,255,255,0.13)';
+  var gy0=full?12:H*0.16,gy1=full?56:H*0.30;
+  for(var gx=26;gx<W-20;gx+=13)for(var gy=gy0;gy<gy1;gy+=11){
+    c.beginPath();c.arc(gx+((gy/11)%2?6:0),gy,2.1,0,7);c.fill();
+  }
+  if(full){
+    /* driver cones at both ends */
+    [64,W-64].forEach(function(cx){
+      var rg=c.createRadialGradient(cx-6,28,4,cx,34,27);
+      rg.addColorStop(0,'#4a4454');rg.addColorStop(0.7,'#241f2b');rg.addColorStop(1,'#17141d');
+      c.fillStyle=rg;c.beginPath();c.arc(cx,34,26,0,7);c.fill();
+      c.strokeStyle='rgba(255,183,209,0.5)';c.lineWidth=2.5;
+      c.beginPath();c.arc(cx,34,26,0,7);c.stroke();
+      c.fillStyle='#0f0d13';c.beginPath();c.arc(cx,34,10,0,7);c.fill();
+      c.fillStyle='rgba(255,255,255,0.18)';c.beginPath();c.arc(cx-3,30,3.4,0,7);c.fill();
+    });
+    c.fillStyle='rgba(255,217,232,0.75)';
+    c.font='700 21px sans-serif';c.textAlign='center';
+    c.fillText('B A U   S O U N D',W/2,42);
+    /* standby dot */
+    c.fillStyle='#ff8fab';c.beginPath();c.arc(W-30,H-16,4,0,7);c.fill();
+  }
+  return cv;
+}
+var sbBG=makeBarBG(1024,128,true);
+var zoomSbBG=makeBarBG(1024,72,false);
+function drawBar(c,bg,W,H,stripY,stripH,inset){
+  c.drawImage(bg,0,0);
+  var segW=(W-inset*2)/SEG_N;
+  for(var i=0;i<SEG_N;i++){
+    var v=segVal[i],hue=segHue[i];
+    var x=inset+i*segW+1.5,w=segW-3;
+    if(v>0.04){ /* soft halo behind the segment */
+      c.fillStyle='hsla('+hue+',100%,62%,'+(0.30*v)+')';
+      rrPath(c,x-4,stripY-7,w+8,stripH+14,9);c.fill();
+    }
+    var sat=rgbMode==='off'?12:96;
+    var light=6+v*56;
+    c.fillStyle='hsl('+hue+','+sat+'%,'+light+'%)';
+    rrPath(c,x,stripY,w,stripH,5);c.fill();
+    if(v>0.12){
+      c.fillStyle='rgba(255,255,255,'+(0.45*v)+')';
+      c.fillRect(x+2,stripY+2,w-4,2.5);
+    }
+  }
+}
+
+/* --- tap the uploaded video's audio without touching its output path --- */
+var videoTapOk=false,videoTapFailed=false,videoStream=null,tapRetryAt=0;
+function ensureVideoTap(){
+  if(videoTapOk){if(audioCtx&&audioCtx.state==='suspended')audioCtx.resume();return}
+  if(videoTapFailed)return;
+  try{
+    ensureAudio();
+    var cap=localVideo.captureStream||localVideo.mozCaptureStream;
+    if(!cap){videoTapFailed=true;return} /* no capture support -> simulated spectrum */
+    videoStream=cap.call(localVideo);
+    if(!videoStream||!videoStream.getAudioTracks().length){videoStream=null;return} /* retry later */
+    var src=audioCtx.createMediaStreamSource(videoStream);
+    src.connect(analyser);
+    videoTapOk=true;
+  }catch(e){videoTapFailed=true}
+}
+document.addEventListener('pointerdown',function(){
+  if(audioCtx&&audioCtx.state==='suspended')audioCtx.resume();
+},true);
+
+/* --- spectrum sources --- */
+function realBands(out){
+  if(!freqData)freqData=new Uint8Array(analyser.frequencyBinCount);
+  analyser.getByteFrequencyData(freqData);
+  var binHz=audioCtx.sampleRate/analyser.fftSize;
+  for(var i=0;i<SEG_N;i++){
+    var f=45*Math.pow(12000/45,i/(SEG_N-1));
+    var bin=Math.round(f/binHz),sum=0,n=0;
+    for(var b=Math.max(1,bin-1);b<=bin+1&&b<freqData.length;b++){sum+=freqData[b];n++}
+    var v=n?(sum/n)/255:0;
+    out[i]=Math.min(1,Math.pow(v,1.3)*1.25);
+  }
+}
+function hashNoise(n){var s=Math.sin(n*12.9898)*43758.5453;return s-Math.floor(s)}
+function simBands(out,t,dt){
+  var bpm=114,beat=t*bpm/60,phase=beat-Math.floor(beat),beatIdx=Math.floor(beat);
+  var accent=(beatIdx%4===0)?1:(beatIdx%4===2?0.88:0.64);
+  var kick=Math.exp(-phase*6.5)*accent;
+  var snarePh=(beat+1)%2,snare=Math.exp(-snarePh*8.5);
+  var hatPh=(beat*2)%1,hat=Math.exp(-hatPh*11);
+  var energy=0.78+0.22*Math.sin(t*0.13)+0.1*Math.sin(t*0.041+2); /* verse/chorus swell */
+  var tick=Math.floor(t*7);
+  for(var i=0;i<SEG_N;i++){
+    var p=i/(SEG_N-1);
+    segWander[i]+=(hashNoise(tick*57+i*131)-segWander[i])*Math.min(1,dt*9);
+    var bass=Math.exp(-p*4.4)*kick;
+    var mid=Math.exp(-Math.pow(p-0.46,2)/0.028)*(0.30*snare+0.34*segWander[i]+0.14);
+    var high=Math.pow(p,2.1)*(0.34*hat+0.30*segWander[i]*hat+0.06);
+    out[i]=Math.min(1,(bass*1.08+mid+high)*energy);
+  }
+}
+var bandTarget=[];
+for(var bi=0;bi<SEG_N;bi++)bandTarget.push(0);
+
+function updateSoundbar(dt,t){
+  frameCount++;
+  var playEl=document.getElementById('tv-play');
+  var uploadPlaying=tv.view==='play'&&playEl.classList.contains('mode-upload')&&
+    !localVideo.paused&&!localVideo.ended;
+  var ytPlaying=tv.power&&tv.view==='play'&&playEl.classList.contains('mode-yt')&&tv.ytPlaying;
+  if(uploadPlaying&&!videoTapOk&&!videoTapFailed&&t>tapRetryAt){
+    tapRetryAt=t+1.2;ensureVideoTap();
+  }
+  var realActive=!!analyser&&(playing>=0||(uploadPlaying&&videoTapOk&&!tv.muted));
+  var simActive=ytPlaying||(uploadPlaying&&!videoTapOk);
+  var i,target;
+  if(rgbMode==='off'){
+    for(i=0;i<SEG_N;i++)bandTarget[i]=0;
+  }else if(rgbMode==='rainbow'){
+    var rs=reducedMotion?0.7:2.6;
+    for(i=0;i<SEG_N;i++){
+      var w=0.5+0.5*Math.sin(t*rs-i*0.62);
+      bandTarget[i]=0.22+0.78*w*w;
+      segHue[i]=(t*(reducedMotion?24:85)+i*9)%360;
+    }
+  }else if(realActive){
+    realBands(bandTarget);
+    for(i=0;i<SEG_N;i++)segHue[i]=8+(i/(SEG_N-1))*252+Math.sin(t*0.9+i*0.35)*14;
+  }else if(simActive){
+    simBands(bandTarget,t,dt);
+    var volScale=tv.muted?0.04:(0.35+0.65*tv.volume/100);
+    for(i=0;i<SEG_N;i++){
+      bandTarget[i]*=volScale;
+      segHue[i]=8+(i/(SEG_N-1))*252+Math.sin(t*0.9+i*0.35)*14;
+    }
+  }else{ /* idle breathing: dimmer when the TV is off */
+    var base=tv.power?0.085:0.04;
+    for(i=0;i<SEG_N;i++){
+      bandTarget[i]=base+0.035*(0.5+0.5*Math.sin(t*1.5-i*0.16));
+      segHue[i]=205+(i/(SEG_N-1))*130+Math.sin(t*0.4)*12;
+    }
+  }
+  var level=0,bassLevel=0;
+  for(i=0;i<SEG_N;i++){
+    target=bandTarget[i];
+    if(reducedMotion)target=Math.min(target,0.6);
+    if(target>segVal[i])segVal[i]+=(target-segVal[i])*Math.min(1,dt*(reducedMotion?7:20));
+    else segVal[i]=Math.max(target,segVal[i]-dt*(reducedMotion?0.9:2.4));
+    level+=segVal[i];
+    if(i<9)bassLevel+=segVal[i];
+  }
+  level=level/SEG_N*0.6+bassLevel/9*0.4;
+  var avgHue=segHue[Math.floor(SEG_N/2)];
+  /* draw whichever bar is on screen */
+  if(tvOverlay.classList.contains('zoom')){
+    drawBar(zoomSbCtx,zoomSbBG,1024,72,22,30,34);
+    if(frameCount%3===0){
+      zoomSb.style.boxShadow=rgbMode==='off'?'0 10px 26px rgba(0,0,0,.5)':
+        '0 0 '+(16+level*52)+'px hsla('+avgHue+',95%,65%,'+(0.22+level*0.55)+')';
+    }
+  }else{
+    drawBar(sbCtx,sbBG,1024,128,76,30,44);
+    if(sbTexture)sbTexture.needsUpdate=true;
+  }
+  /* light spilling onto the wall / room */
+  if(sbLight){
+    sbLight.intensity=rgbMode==='off'?0:0.6+level*11;
+    sbLight.color.setHSL(((avgHue%360)+360)%360/360,0.85,0.62);
+  }
+  if(sbGlowMat){
+    sbGlowMat.opacity=rgbMode==='off'?0:0.05+level*0.34;
+    sbGlowMat.color.setHSL(((avgHue%360)+360)%360/360,0.9,0.65);
+  }
+}
+function setRGBLabels(){
+  document.getElementById('remote-rgb').textContent='RGB '+RGB_LABELS[rgbMode];
+  document.getElementById('rgb-chip').textContent='🌈 聲霸 RGB：'+RGB_LABELS[rgbMode];
+}
+function cycleRGBMode(){
+  rgbMode=RGB_MODES[(RGB_MODES.indexOf(rgbMode)+1)%RGB_MODES.length];
+  setRGBLabels();
+  if(rgbMode==='audio')speak('fuwa','聲霸燈光跟著聲音跳囉，BAU BAU！');
+  else if(rgbMode==='rainbow')speak('moco','彩虹流動模式，房間變派對了！');
+  else speak('fuwa','RGB 燈關掉囉，低調一點。');
+  if(tv.power)tvToast('聲霸 RGB：'+RGB_LABELS[rgbMode]);
+}
+document.getElementById('rgb-chip').addEventListener('click',cycleRGBMode);
+setRGBLabels();
 
 /* ============================================================
    3D ROOM
@@ -1110,6 +1346,51 @@ sph(0.07,0xc9a06a,-1.4,1.05,-2.6);sph(0.07,0xc9a06a,-0.9,1.05,-2.6);
 cyl(0.17,0.13,0.26,0xf7a8c4,-3.2,1.83,-3.05);
 sph(0.24,0x8fd0a0,-3.2,2.14,-3.05);sph(0.17,0xa8ddb5,-3.01,2.02,-3.0);
 cyl(0.2,0.2,0.07,0xffffff,0.9,1.92,-3.05).rotation.x=Math.PI/2;
+
+/* --- RGB soundbar wall-mounted right under the TV, above the console --- */
+(function(){
+  /* soft glow the LEDs throw onto the wall */
+  var gc=document.createElement('canvas');gc.width=256;gc.height=128;
+  var gx=gc.getContext('2d');
+  var rg=gx.createRadialGradient(128,64,8,128,64,126);
+  rg.addColorStop(0,'rgba(255,255,255,0.9)');
+  rg.addColorStop(0.55,'rgba(255,255,255,0.38)');
+  rg.addColorStop(1,'rgba(255,255,255,0)');
+  gx.fillStyle=rg;gx.fillRect(0,0,256,128);
+  sbGlowMat=new THREE.MeshBasicMaterial({map:new THREE.CanvasTexture(gc),
+    transparent:true,opacity:0,blending:THREE.AdditiveBlending,depthWrite:false});
+  var glow=new THREE.Mesh(new THREE.PlaneGeometry(5.0,1.5),sbGlowMat);
+  glow.position.set(-1.15,2.44,-3.455);scene.add(glow);
+
+  var g=new THREE.Group();g.position.set(-1.15,2.44,-3.27);scene.add(g);
+  var body=new THREE.Mesh(new THREE.BoxGeometry(3.5,0.36,0.34),mat(0x211d26,0.42));
+  body.castShadow=true;body.receiveShadow=true;body.name='soundbar';g.add(body);
+  /* rounded end caps */
+  [-1.75,1.75].forEach(function(x){
+    var cap=new THREE.Mesh(new THREE.CylinderGeometry(0.18,0.18,0.1,24),mat(0x2e2a33,0.4));
+    cap.rotation.z=Math.PI/2;cap.position.x=x;cap.castShadow=true;cap.name='soundbar';g.add(cap);
+    var ring=new THREE.Mesh(new THREE.TorusGeometry(0.13,0.018,10,28),mat(0xef7fae,0.45));
+    ring.rotation.y=Math.PI/2;ring.position.x=x+(x<0?-0.055:0.055);g.add(ring);
+  });
+  /* front face: grille + drivers + LED strip, drawn on canvas */
+  sbTexture=new THREE.CanvasTexture(sbCanvas);
+  sbTexture.colorSpace=THREE.SRGBColorSpace;sbTexture.anisotropy=4;
+  var front=new THREE.Mesh(new THREE.PlaneGeometry(3.44,0.33),
+    new THREE.MeshBasicMaterial({map:sbTexture,toneMapped:false}));
+  front.position.z=0.172;front.name='soundbar';g.add(front);
+  /* touch buttons on top */
+  [-0.35,0,0.35].forEach(function(x){
+    var btn=new THREE.Mesh(new THREE.CylinderGeometry(0.045,0.045,0.025,16),mat(0x4a4454,0.35));
+    btn.position.set(x,0.19,0);g.add(btn);
+  });
+  /* wall brackets */
+  [-1.2,1.2].forEach(function(x){
+    var br=new THREE.Mesh(new THREE.BoxGeometry(0.13,0.22,0.2),mat(0x3a3542,0.5));
+    br.position.set(x,0,-0.24);g.add(br);
+  });
+  sbLight=new THREE.PointLight(0xff88cc,0,6.5,2);
+  sbLight.position.set(-1.15,2.44,-2.62);scene.add(sbLight);
+})();
 
 /* --- sofa --- */
 var sofa=new THREE.Group();sofa.position.set(1.05,0,1.25);sofa.rotation.y=0.55;sofa.scale.setScalar(0.88); /* angled to face the TV */scene.add(sofa);
@@ -1310,6 +1591,7 @@ function pick(px,py){
     if(n==='fuwa'){speak('fuwa');return}
     if(n==='moco'){speak('moco');return}
     if(n==='tv'){document.getElementById('open-tv').click();return}
+    if(n==='soundbar'){cycleRGBMode();return}
     if(n==='vinyl'){openPanel('panel-vinyl');return}
   }
 }
@@ -1443,6 +1725,7 @@ function loop(){
     tvLight.intensity=9+Math.sin(elapsed*9)*2.5;
     if(tvTick>0.12){tvTick=0;drawTV()}
   }else tvLight.intensity*=0.9;
+  updateSoundbar(dt,elapsed);
   renderer.render(scene,camera);
   placeTVOverlay();
   placePoster();
