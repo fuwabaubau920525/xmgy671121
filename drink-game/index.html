@@ -42,10 +42,6 @@ button.on{background:linear-gradient(180deg,#f0c06a,#d99a35);color:#2a1a05;borde
 .seg button{flex:1;padding:8px 2px;font-size:14px}
 #drinkName{text-align:center;font-size:17px;font-weight:900;color:var(--gold);margin-top:8px;letter-spacing:.04em}
 #drinkName span{font-size:12px;font-weight:600;color:var(--cream);opacity:.8;margin-left:8px;letter-spacing:0}
-#asmrRow{display:flex;align-items:center;gap:8px;margin-top:7px}
-#asmrBtn{min-height:34px;padding:4px 13px;font-size:13px;border-radius:999px}
-#asmrRow .lab2{font-size:12.5px;opacity:.85;font-weight:700}
-#volSlider{flex:1;accent-color:#e8b45a;height:26px;cursor:pointer}
 #pourRow{display:flex;gap:8px;margin-top:9px}
 #pour{flex:1.6;font-size:19px;font-weight:900;padding:14px;background:linear-gradient(180deg,#ffb35c,#e07f2e);color:#2a1503;border-color:#ffd9a3;border-radius:16px;touch-action:none}
 #pour.pouring{background:linear-gradient(180deg,#ffd9a3,#ff9d45)}
@@ -135,8 +131,6 @@ body.panel-collapsed #tabs,body.panel-collapsed .page,body.panel-collapsed .page
  .seg button{min-height:43px;font-size:13px}
  #addIce{min-height:43px;padding:6px 8px}
  #drinkName{font-size:14.5px;margin-top:6px}
- #asmrRow{margin-top:5px}#asmrBtn{min-height:30px;font-size:12px;padding:3px 11px}
- #volSlider{height:22px}
  #pourRow{margin-top:6px}
  #pour{min-height:55px;font-size:19px;padding:10px}
  #serve{min-height:55px;font-size:16.5px}
@@ -237,6 +231,15 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px soli
 .menuGrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .menuGrid button{font-size:16px;padding:13px 14px}
 #menuFoot{text-align:center;font-size:12px;opacity:.75;margin-top:14px;font-weight:700}
+#nickRow{display:flex;align-items:center;gap:8px;margin-top:16px;max-width:460px}
+#nickRow label{font-weight:900;color:#ffd166;font-size:15px;white-space:nowrap}
+#nickInput{flex:1;min-width:0;font:inherit;font-size:15px;font-weight:700;color:var(--cream);
+ background:rgba(255,243,223,.08);border:1px solid rgba(255,209,102,.5);border-radius:12px;
+ padding:11px 13px;user-select:text;-webkit-user-select:text}
+#nickSave{flex:0 0 auto;font-weight:900;font-size:15px;padding:11px 18px;border-radius:12px;
+ background:linear-gradient(180deg,#ffd166,#e89b3c);color:#331c04;border-color:#ffe9b3}
+#nickHint{font-size:12px;opacity:.8;font-weight:700;margin-top:7px}
+@media (max-width:760px){#nickRow{margin-left:auto;margin-right:auto}#nickHint{text-align:center}}
 /* 通用彈窗 */
 #sheet{position:fixed;inset:0;z-index:45;display:none;background:rgba(10,6,3,.72);backdrop-filter:blur(4px);
  padding:calc(14px + env(safe-area-inset-top,0px)) 12px calc(14px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
@@ -387,7 +390,7 @@ button.on{background:#d99a35}
 #status{position:static;transform:none;width:auto;max-width:none;background:none;border:none;
  padding:0;pointer-events:none}
 #collapseBtn{flex:0 0 auto}
-#tabs,#drinkName,#asmrRow,#pourRow,#fillWrap{flex:0 0 auto}
+#tabs,#drinkName,#pourRow,#fillWrap{flex:0 0 auto}
 
 /* --- 橫式(桌面/平板/手機橫放):右側操作欄,杯子移到左側空區中央 --- */
 @media (min-aspect-ratio:1/1){
@@ -410,7 +413,6 @@ button.on{background:#d99a35}
  #addIce{min-height:44px}
  #drinkName{margin-top:9px;font-size:16.5px}
  body.panel-collapsed #drinkName{margin-top:auto}
- #asmrRow{margin-top:7px}
  #pourRow{margin-top:9px}
  #pour,#serve{min-height:56px}
  #status{margin-top:7px;min-height:34px;font-size:12.5px;line-height:1.45}
@@ -445,11 +447,6 @@ button.on{background:#d99a35}
   text-overflow:ellipsis;background:rgba(27,19,13,.92);border:1px solid var(--line);
   border-radius:999px}
  #drinkName span{font-size:11px;margin-left:6px}
- #asmrRow{position:absolute;top:-41px;right:2px;z-index:3;margin:0;padding:3px 8px;
-  background:rgba(27,19,13,.92);border:1px solid var(--line);border-radius:999px}
- #asmrBtn{min-height:27px;padding:2px 10px;font-size:12px}
- #asmrRow .lab2{display:none}
- #volSlider{flex:none;width:52px;height:24px}
  #tabs{gap:5px;margin-bottom:7px}
  #tabs button{min-height:41px;padding:5px 2px;font-size:13.5px}
  .grid{grid-template-columns:repeat(4,1fr);gap:6px}
@@ -467,7 +464,6 @@ button.on{background:#d99a35}
   overflow:hidden;text-overflow:ellipsis}
 }
 @media (max-aspect-ratio:999/1000) and (max-width:380px){
- #volSlider{display:none}
  #drinkName{max-width:34vw;padding:6px 9px;font-size:13.5px}
  #collapseBtn{padding:4px 10px}
 }
@@ -556,11 +552,6 @@ button.on{background:#d99a35}
     </div>
     <div id="drinkName">鮮奶茶<span>半糖・正常冰</span></div>
     <div id="milkGauge"><div class="mgLab"><span>奶泡綿密程度</span><span id="milkHint">在綠色區間按停，奶泡最綿密</span></div><div id="milkTrack"><div id="milkSweet"></div><div id="milkFill"></div></div></div>
-    <div id="asmrRow">
-      <button id="asmrBtn" class="on">ASMR 音效</button>
-      <span class="lab2">音量</span>
-      <input id="volSlider" type="range" min="0" max="100" value="80" aria-label="音量">
-    </div>
     <div id="pourRow">
       <button id="pour">按住倒茶</button>
       <button id="serve">出杯 ✓</button>
@@ -596,13 +587,17 @@ button.on{background:#d99a35}
    <span id="menuBadge">青馨符泉 · 現泡茶飲</span>
    <h1>培根茶飲<br><span class="hl">調飲大師</span></h1>
    <p id="menuSub">冬天來了，熱可可、薑茶、桂圓紅棗都上架了。照客人的單慢慢調，
-   倒太滿會溢出來，冰飲可以倒進雪克杯搖勻再倒回來。戴耳機，冰塊聲很好聽。</p>
+   倒太滿會溢出來，冰飲可以倒進雪克杯搖勻再倒回來。</p>
    <div id="menuStats">
     <div class="mStat"><b id="msDay">第 1 天</b><span>營業進度</span></div>
     <div class="mStat"><b id="msCoins">0</b><span>金幣</span></div>
     <div class="mStat"><b id="msStars">0</b><span>總星星</span></div>
     <div class="mStat"><b id="msDex">0/41</b><span>圖鑑收集</span></div>
    </div>
+   <div id="nickRow"><label for="nickInput">暱稱</label>
+    <input id="nickInput" maxlength="16" placeholder="取個暱稱上排行榜" autocomplete="off">
+    <button id="nickSave">儲存</button></div>
+   <div id="nickHint">排行榜會顯示這個名字，存在這台裝置，綁了 Firebase 也會同步上去。</div>
   </div>
   <div id="menuRight">
    <div class="menuCupWrap"><div class="menuStraw"></div>
@@ -610,7 +605,7 @@ button.on{background:#d99a35}
      <div class="ice"></div><div class="ice i2"></div></div></div>
    <div class="menuBtns">
     <button id="btnPlay">開始營業<small id="btnPlaySub">第 1 天 · 目標 5 杯</small></button>
-    <button id="btnFree">自由調製<small>ASMR 慢慢玩</small></button>
+    <button id="btnFree">自由調製<small>想調什麼自己調</small></button>
     <div class="menuGrid">
      <button id="btnShop">商店升級</button>
      <button id="btnTasks">每日任務</button>
@@ -618,7 +613,7 @@ button.on{background:#d99a35}
      <button id="btnDexMenu">飲料圖鑑</button>
      <button id="btnTut">新手教學</button>
      <button id="btnSet">設定・存檔</button>
-     <button id="btnBoard" style="grid-column:1/-1">雲端排行榜</button>
+     <button id="btnBoard" style="grid-column:1/-1">排行榜</button>
     </div>
    </div>
    <div id="menuFoot">拖曳轉視角 · 點機器也能操作 · 雪克杯在「搖勻・完成」裡，點了就搖</div>
@@ -674,8 +669,8 @@ var state={tea:TEAS[3],sugar:'半糖',iceTarget:4,fill:0,layers:[],toppings:{},s
  sealed:false,overflow:0,busy:false,mainTeaId:'milk',temp:'ice',shakerUsed:false,milkFoam:0,milkQ:0};
 TEAS.forEach(function(t){t.col=new THREE.Color(t.color);});
 
-/* ===== ASMR 音效:WebAudio 合成 + 立體聲定位 ===== */
-var AC=null,pourGain=null,masterGain=null,asmrOn=true,volume=.8,fizzT=0,dripT=3;
+/* ===== 遊戲音效:WebAudio 合成 ===== */
+var AC=null,pourGain=null,masterGain=null;
 function audio(){if(!AC){try{AC=new (window.AudioContext||window.webkitAudioContext)();}catch(e){}}
  if(AC&&AC.state==='suspended')AC.resume();return AC;}
 function masterOut(){if(!masterGain){masterGain=AC.createGain();
@@ -683,9 +678,9 @@ function masterOut(){if(!masterGain){masterGain=AC.createGain();
   comp.threshold.value=-18;comp.ratio.value=6;comp.attack.value=.004;comp.release.value=.18;
   masterGain.connect(comp);comp.connect(AC.destination);applyVolume();}
  return masterGain;}
-function applyVolume(){if(masterGain)masterGain.gain.value=volume*(asmrOn?1.15:.55);}
+function applyVolume(){if(masterGain)masterGain.gain.value=.42;}
 function panOut(x){var p=AC.createStereoPanner?AC.createStereoPanner():AC.createGain();
- if(p.pan)p.pan.value=clamp(x||0,-.85,.85);p.connect(masterOut());return p;}
+ if(p.pan)p.pan.value=clamp(x||0,-.35,.35);p.connect(masterOut());return p;}
 function noiseBuf(){var b=AC.createBuffer(1,AC.sampleRate*1.2,AC.sampleRate),d=b.getChannelData(0);
  for(var i=0;i<d.length;i++)d[i]=Math.random()*2-1;return b;}
 var sharedNoise=null;
@@ -696,18 +691,18 @@ function pourSound(on){if(!audio())return;
  if(on&&!pourGain){var out=panOut(0);
   var s1=noiseSrc(),f1=AC.createBiquadFilter();f1.type='bandpass';f1.Q.value=.7;
   var s2=noiseSrc(),f2=AC.createBiquadFilter();f2.type='highpass';f2.frequency.value=3800;
-  var g2=AC.createGain();g2.gain.value=.16;
+  var g2=AC.createGain();g2.gain.value=.05;
   pourGain=AC.createGain();pourGain.gain.value=0;
   s1.connect(f1);f1.connect(pourGain);s2.connect(f2);f2.connect(g2);g2.connect(pourGain);
   pourGain.connect(out);s1.start();s2.start();
   var lfo=AC.createOscillator(),lg=AC.createGain();
   lfo.frequency.value=7.3;lg.gain.value=140;lfo.connect(lg);lg.connect(f1.frequency);lfo.start();
-  pourGain.gain.linearRampToValueAtTime(asmrOn?.34:.2,AC.currentTime+.18);
+  pourGain.gain.linearRampToValueAtTime(.18,AC.currentTime+.18);
   pourGain._f=f1;pourGain._src=[s1,s2,lfo];}
  if(!on&&pourGain){var g=pourGain;pourGain=null;
   g.gain.linearRampToValueAtTime(0,AC.currentTime+.2);
   setTimeout(function(){g._src.forEach(function(s){try{s.stop();}catch(e){}});},320);
-  fizzT=Math.max(fizzT,2.2);}}
+  }}
 function pourPitch(fill){if(pourGain&&pourGain._f)
  pourGain._f.frequency.value=620+fill*900;}
 /* 冰塊/玻璃叮噹:多泛音 + 玻璃共鳴 */
@@ -757,36 +752,6 @@ function plop(pan,vol){if(!audio())return;var t=AC.currentTime,out=panOut(pan||0
  var ng=AC.createGain();ng.gain.setValueAtTime((vol||.3)*.5,t);
  ng.gain.exponentialRampToValueAtTime(.0001,t+.24);
  s.connect(f);f.connect(ng);ng.connect(out);s.start(t);s.stop(t+.28);}
-function squelch(pan){if(!audio())return;var t=AC.currentTime,out=panOut(pan||0);
- for(var i=0;i<4;i++){var d=t+i*rand(.07,.13);
-  var s=noiseSrc(),f=AC.createBiquadFilter();f.type='bandpass';f.Q.value=2.2;
-  f.frequency.setValueAtTime(rand(500,900),d);
-  f.frequency.exponentialRampToValueAtTime(rand(200,380),d+.12);
-  var g=AC.createGain();g.gain.setValueAtTime(.14,d);
-  g.gain.exponentialRampToValueAtTime(.0001,d+.14);
-  s.connect(f);f.connect(g);g.connect(out);s.start(d);s.stop(d+.16);}}
-/* 撕封膜:細碎裂聲由左掃到右 */
-function tearSnd(){if(!audio())return;var t=AC.currentTime;
- for(var i=0;i<26;i++){var d=t+i*.02+rand(0,.012);
-  var s=noiseSrc(),f=AC.createBiquadFilter();f.type='highpass';f.frequency.value=rand(2400,4600);
-  var g=AC.createGain();var v=rand(.03,.13)*(i<4?i/4:1);
-  g.gain.setValueAtTime(v,d);g.gain.exponentialRampToValueAtTime(.0001,d+rand(.02,.06));
-  s.connect(f);f.connect(g);g.connect(panOut(-.5+i/26));s.start(d);s.stop(d+.08);}
- var s2=noiseSrc(),f2=AC.createBiquadFilter();f2.type='bandpass';f2.frequency.value=1500;f2.Q.value=.8;
- var g2=AC.createGain();g2.gain.setValueAtTime(0,t);
- g2.gain.linearRampToValueAtTime(.07,t+.18);g2.gain.linearRampToValueAtTime(0,t+.55);
- s2.connect(f2);f2.connect(g2);g2.connect(panOut(0));s2.start(t);s2.stop(t+.6);}
-/* 吸管插入:摩擦 squeak */
-function strawSnd(){if(!audio())return;var t=AC.currentTime,out=panOut(-.25);
- var o=AC.createOscillator(),f=AC.createBiquadFilter(),g=AC.createGain();
- o.type='sawtooth';o.frequency.setValueAtTime(760,t);
- o.frequency.linearRampToValueAtTime(1350,t+.16);
- o.frequency.linearRampToValueAtTime(980,t+.3);
- f.type='bandpass';f.frequency.value=1900;f.Q.value=7;
- g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.075,t+.06);
- g.gain.linearRampToValueAtTime(0,t+.32);
- o.connect(f);f.connect(g);g.connect(out);o.start(t);o.stop(t+.34);
- splashSnd(-.25,.06);}
 /* 攪拌/搖勻的水聲 swish */
 function swish(pan,vol){if(!audio())return;var t=AC.currentTime,out=panOut(pan||0);
  var s=noiseSrc(),f=AC.createBiquadFilter();f.type='bandpass';f.Q.value=1.1;
@@ -797,21 +762,6 @@ function swish(pan,vol){if(!audio())return;var t=AC.currentTime,out=panOut(pan||
  g.gain.linearRampToValueAtTime(vol||.1,t+.1);
  g.gain.linearRampToValueAtTime(0,t+.32);
  s.connect(f);f.connect(g);g.connect(out);s.start(t);s.stop(t+.36);}
-/* 氣泡嘶嘶:一顆小泡破掉 */
-function bubblePop(){if(!audio()||!asmrOn)return;var t=AC.currentTime,out=panOut(rand(-.6,.6));
- var o=AC.createOscillator(),g=AC.createGain();
- o.type='sine';o.frequency.setValueAtTime(rand(1100,2100),t);
- o.frequency.exponentialRampToValueAtTime(rand(500,900),t+.045);
- g.gain.setValueAtTime(rand(.015,.05),t);
- g.gain.exponentialRampToValueAtTime(.0001,t+.055);
- o.connect(g);g.connect(out);o.start(t);o.stop(t+.07);}
-/* 杯壁水珠滑落:細細的滴 */
-function dripSnd(){if(!audio()||!asmrOn)return;var t=AC.currentTime,out=panOut(rand(-.7,.7));
- var o=AC.createOscillator(),g=AC.createGain();
- o.type='sine';o.frequency.setValueAtTime(rand(1700,2300),t);
- o.frequency.exponentialRampToValueAtTime(1150,t+.09);
- g.gain.setValueAtTime(.045,t);g.gain.exponentialRampToValueAtTime(.0001,t+.12);
- o.connect(g);g.connect(out);o.start(t);o.stop(t+.14);}
 function popSnd(pan){thock(pan||0,.13);}
 function chime(good){if(!audio())return;var notes=good?[523,659,784,1047]:[392,330,262];
  notes.forEach(function(fr,i){var o=AC.createOscillator(),g=AC.createGain(),t=AC.currentTime+i*.11;
@@ -1462,7 +1412,7 @@ function updatePuddingAnim(dt){
   A.g.rotation.z=lerp(-.18,0,e1);}
  var e2=segEase(t,.38,.88);
  A.hinge.rotation.x=-2.55*e2;
- if(!A.tear&&t>.38){A.tear=true;tearSnd();}
+ if(!A.tear&&t>.38){A.tear=true;}
  var e3=segEase(t,.98,1.32);
  if(!A.released){A.g.rotation.z=Math.PI*e3;
   A.g.position.y=GLASS_Y+4.12+.3*e3;}
@@ -1472,7 +1422,7 @@ function updatePuddingAnim(dt){
   var stretch=.92*(1+.16*Math.sin(e4*Math.PI));
   A.pud.scale.set(.92,stretch,.92);
   if(!A.plopped&&e4>.5){A.plopped=true;plop(0,.3);
-   rippleAmp=Math.min(1,rippleAmp+.55);fizzT=Math.max(fizzT,1.4);}}
+   rippleAmp=Math.min(1,rippleAmp+.55);}}
  if(!A.released&&t>=1.66){
   A.released=true;
   var wp=new THREE.Vector3();A.pud.getWorldPosition(wp);
@@ -1511,7 +1461,7 @@ function mashPuddings(){
     vx:rand(-.7,.7),vy:rand(-.2,.6),vz:rand(-.7,.7),
     avx:rand(-1.5,1.5),avz:rand(-1.5,1.5),phase:rand(0,6.28),prevF:1,
     tiltX:rand(-.6,.6),tiltZ:rand(-.6,.6)});}});
- state.puddingMashed=true;squelch(rand(-.3,.3));
+ state.puddingMashed=true;plop(rand(-.3,.3),.12);
  blendLayers();
  if(state.layers.length){state.layers[0].tea.col.lerp(new THREE.Color(0xc47b2a),.2);
   rebuildLiquid();}
@@ -1592,13 +1542,6 @@ document.querySelectorAll('#sugarSeg button').forEach(function(b){
  b.onclick=function(){document.querySelectorAll('#sugarSeg button').forEach(function(x){x.classList.remove('on');});
   b.classList.add('on');state.sugar=b.dataset.sugar;setStatus('糖度：'+state.sugar);refreshName();};});
 
-$('asmrBtn').onclick=function(){audio();asmrOn=!asmrOn;
- $('asmrBtn').classList.toggle('on',asmrOn);applyVolume();
- setStatus(asmrOn?'ASMR 模式開：細膩立體聲，睡前慢慢玩':'ASMR 模式關');
- if(asmrOn){clink(.1,-.4);setTimeout(function(){clink(.09,.4);},160);}};
-$('volSlider').addEventListener('input',function(e){
- volume=e.target.value/100;audio();applyVolume();});
-$('volSlider').addEventListener('change',function(){clink(.1,0);});
 var pourBtn=$('pour');
 function startPour(e){if(e&&e.preventDefault)e.preventDefault();audio();
  if(state.busy){setStatus('封膜中，等杯子回來');return;}
@@ -1626,7 +1569,7 @@ $('stirBtn').onclick=function(){audio();
  stirT=2.2;spoon.visible=true;setStatus('攪拌中，冰塊叮叮噹噹');};
 $('strawBtn').onclick=function(){if(state.busy){setStatus('等一下，正在處理這杯');return;}state.straw=!state.straw;straw.visible=state.straw;
  if(state.straw&&state.sealed){pierceSnd();setStatus('噗！吸管戳破青馨符泉封膜');}
- else if(state.straw){strawSnd();setStatus('插上吸管，完成了');}
+ else if(state.straw){popSnd(-.2);setStatus('插上吸管，完成了');}
  else setStatus('吸管拿掉了');};
 function blendLayers(){
  if(state.layers.length<2)return;
@@ -1802,7 +1745,7 @@ function motorSnd(dur,pan){if(!audio())return;var t=AC.currentTime,out=panOut(pa
  ng.gain.linearRampToValueAtTime(.035,t+.15);ng.gain.linearRampToValueAtTime(0,t+dur);
  s.connect(nf);nf.connect(ng);ng.connect(out);s.start(t);s.stop(t+dur+.05);}
 function hissSnd(dur,pan,vol){if(!audio())return;var t=AC.currentTime,out=panOut(pan||.45);
- var s=noiseSrc(),f=AC.createBiquadFilter();f.type='highpass';f.frequency.value=5200;
+ var s=noiseSrc(),f=AC.createBiquadFilter();f.type='bandpass';f.frequency.value=3200;f.Q.value=.7;
  var g=AC.createGain();g.gain.setValueAtTime(0,t);
  g.gain.linearRampToValueAtTime(vol||.09,t+.06);
  g.gain.linearRampToValueAtTime(0,t+(dur||.5));
@@ -1813,8 +1756,7 @@ function drawerSnd(){if(!audio())return;beepSnd(1320,.09,.09,.35);
  setTimeout(function(){beepSnd(1760,.14,.09,.35);thock(.35,.14);},110);}
 function unlockSnd(){[659,784,988,1319].forEach(function(fr,i){
  setTimeout(function(){beepSnd(fr,.22,.09,-.3+i*.2);},i*95);});}
-function pierceSnd(){if(!audio())return;thock(-.2,.2);hissSnd(.22,-.2,.06);
- setTimeout(function(){strawSnd();},90);}
+function pierceSnd(){if(!audio())return;thock(-.2,.14);}
 
 /* ===== 倒滿溢出:沿杯壁流下 + 吧台積水 + 配料被沖出 ===== */
 var spillTimer=1.2,overflowSndT=0,spilled=[];
@@ -1923,7 +1865,7 @@ function updateOverflow(dt){
    burst(rand(-1.1,1.1),.22,rand(-1.1,1.1),4,.5);
   overflowSndT-=dt;
   if(overflowSndT<0){overflowSndT=rand(.35,.8);
-   splashSnd(rand(-.6,.6),.07);if(Math.random()<.5)dripSnd();}
+   splashSnd(rand(-.6,.6),.07);}
   spillTimer-=dt;
   if(state.fill>1.1&&spillTimer<0){spillTimer=rand(1.1,1.9);
    if(Math.random()<.72)spillOne();}}
@@ -2762,26 +2704,19 @@ function setMilkStream(ax,ay,az,bx,by,bz){
  milkStream.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),
   new THREE.Vector3(dx/len,dy/len,dz/len));
  milkStream.visible=true;}
-/* ASMR 蒸氣聲:嘶嘶聲頻率隨奶溫上升 + 低頻轟鳴 */
+/* 蒸氣聲 */
 function steamSndStart(){if(!audio()||steamNodes)return;var t=AC.currentTime,out=panOut(.45);
  var src=noiseSrc();src.loop=true;
  var f=AC.createBiquadFilter();f.type='bandpass';f.frequency.value=750;f.Q.value=.8;
  var g=AC.createGain();g.gain.setValueAtTime(0,t);
- g.gain.linearRampToValueAtTime(.14,t+.18);
+ g.gain.linearRampToValueAtTime(.06,t+.18);
  src.connect(f);f.connect(g);g.connect(out);src.start(t);
- var o=AC.createOscillator();o.type='sawtooth';o.frequency.value=84;
- var of=AC.createBiquadFilter();of.type='lowpass';of.frequency.value=260;
- var og=AC.createGain();og.gain.setValueAtTime(0,t);
- og.gain.linearRampToValueAtTime(.035,t+.3);
- o.connect(of);of.connect(og);og.connect(out);o.start(t);
- steamNodes={s:src,f:f,g:g,o:o,og:og};}
+ steamNodes={s:src,f:f,g:g};}
 function steamSndStop(){if(!steamNodes||!AC)return;
  var t=AC.currentTime,n=steamNodes;steamNodes=null;
  n.g.gain.cancelScheduledValues(t);n.g.gain.setValueAtTime(n.g.gain.value,t);
  n.g.gain.linearRampToValueAtTime(0,t+.16);
- n.og.gain.cancelScheduledValues(t);n.og.gain.setValueAtTime(n.og.gain.value,t);
- n.og.gain.linearRampToValueAtTime(0,t+.16);
- try{n.s.stop(t+.22);n.o.stop(t+.22);}catch(e){}}
+ try{n.s.stop(t+.22);}catch(e){}}
 function milkBtnLabel(txt,sub){$('milkBtn').innerHTML=txt+'<small>'+sub+'</small>';}
 function startMilk(){audio();
  if(milkAnim&&milkAnim.phase==='froth'){stopFroth(false);return;}
@@ -2845,10 +2780,9 @@ function updateMilk(dt){
   pitcherFoam.position.y=.6+k*.3;
   pitcherFoam.material.opacity=Math.min(.95,k*1.4);
   pitcherFoam.scale.y=.12+k*.22;
-  if(steamNodes){steamNodes.f.frequency.value=750+1500*k;
-   steamNodes.o.frequency.value=84+38*k;}
+  if(steamNodes){steamNodes.f.frequency.value=750+900*k;}
   A.popT-=dt;
-  if(A.popT<=0){A.popT=rand(.06,.2);bubblePop();
+  if(A.popT<=0){A.popT=rand(.06,.2);
    burst(PITCH_REST.x+rand(-.2,.2),1.15+k*.25,PITCH_REST.z+rand(-.2,.2),2,.35);}
   steamBoost=Math.max(steamBoost,.55);
   if(A.t>=MILK_DUR)stopFroth(true);
@@ -2870,7 +2804,6 @@ function updateMilk(dt){
    setMilkStream(.16,3.56,.3,rand(-.06,.06),surfW,rand(-.06,.06));
    rippleAmp=Math.max(rippleAmp,.35);foamAmp=1;
    if(Math.random()<dt*7)swish(rand(-.2,.3),.05);
-   if(Math.random()<dt*5)bubblePop();
   }else if(t<2.35){var e2=segEase(t,1.75,2.35);
    milkStream.visible=false;
    pitcher.position.set(lerp(1.28,PITCH_REST.x,e2),
@@ -3062,7 +2995,7 @@ var lastOrderSig='';
 function decorateOrder(){
  var tag=$('specialTag'),say=$('custSay'),av=$('custAvatar');
  if(state.free||!state.order){av.textContent='自';av.style.background='linear-gradient(145deg,#3a9a83,#1f6a56)';
-  say.textContent='自由調製時間，ASMR 慢慢玩，調出你的招牌特調。';
+  say.textContent='自由調製時間，想喝什麼自己調，調出你的招牌特調。';
   tag.style.display='none';cust3d.visible=false;return;}
  cust3d.visible=true;
  var o=state.order,info=guestInfo(o.guest);
@@ -3151,7 +3084,6 @@ $('sheetBody').addEventListener('click',function(e){
  else if(act==='importSave')importSave();
  else if(act==='resetSave')resetSave(b);
  else if(act==='camReset'){camYaw=0;camPitch=.32;updateFraming();setStatus('視角已重置');}
- else if(act==='asmrToggle'){$('asmrBtn').click();showSettings();}
  else if(act==='openDex'){closeSheet();openDex();syncPause();}
  else if(act==='openShop')showShop();
  else if(act==='openTasks')showTasks();
@@ -3274,8 +3206,8 @@ var TUT=[
  {icon:'單',color:'#e07f2e',title:'看客人的單',text:'左上角是客人點的飲料：茶底、配料、糖度、冰量。金色標籤是特殊需求（封膜／搖勻／插吸管），做到有額外金幣。耐心條跑完會扣分。'},
  {icon:'茶',color:'#8a3b12',title:'選茶底，按住倒茶',text:'下方「茶底・熱飲」選一種，按住橘色按鈕倒入玻璃杯。冬天有熱可可、薑茶、桂圓紅棗、熱檸檬、紅豆湯，熱飲會冒蒸氣、套紙套。倒太滿會沿杯壁溢出來弄濕吧台——小心！也可以直接點場景裡的茶桶和水龍頭。'},
  {icon:'料',color:'#3a9a83',title:'加配料與冰塊',text:'珍珠椰果會緩緩沉底，檸檬薄荷浮在液面，冰塊約九成浸入。布丁是撕開封膜整顆滑下來，搖勻或攪拌後會攪爛成碎布丁。每杯飲料都會自動取名字。'},
- {icon:'封',color:'#2e7d6b',title:'雪克杯、封膜、出杯',text:'冰飲可以倒進雪克杯，蓋上搖勻再倒回來，冰塊聲超療癒（熱飲不行，會噴）。奶茶、抹茶拿鐵、熱可可能打奶泡：按「打奶泡」蒸氣棒開始打，在綿密程度條的綠色區間按停，奶泡最綿密、拉花最漂亮，太早粗泡、太晚過燙。也能直接搖杯子、攪拌、插吸管、封膜。準備好按綠色「出杯」看評分。'},
- {icon:'店',color:'#b07fe8',title:'經營你的店',text:'每天完成目標杯數進入下一天，客人會越來越挑、耐心越來越短。用金幣在商店升級設備，做每日任務和成就賺更多，收集飲料圖鑑。戴耳機開 ASMR，睡前調一杯最爽。'}];
+ {icon:'封',color:'#2e7d6b',title:'雪克杯、封膜、出杯',text:'冰飲可以倒進雪克杯，蓋上搖勻再倒回來（熱飲不行，會噴）。奶茶、抹茶拿鐵、熱可可能打奶泡：按「打奶泡」蒸氣棒開始打，在綿密程度條的綠色區間按停，奶泡最綿密、拉花最漂亮，太早粗泡、太晚過燙。也能直接搖杯子、攪拌、插吸管、封膜。準備好按綠色「出杯」看評分。'},
+ {icon:'店',color:'#b07fe8',title:'經營你的店',text:'每天完成目標杯數進入下一天，客人會越來越挑、耐心越來越短。用金幣在商店升級設備，做每日任務和成就賺更多，收集飲料圖鑑。'}];
 function showTutorial(step){
  step=clamp(step||0,0,TUT.length-1);
  var t=TUT[step],dots='';
@@ -3290,8 +3222,6 @@ function showTutorial(step){
 /* 設定與存檔碼 */
 function showSettings(){
  var html=
-  '<div class="setRow"><span>ASMR 音效<small>倒茶、雪克杯搖冰、撕封膜的立體聲</small></span>'+
-  '<button data-act="asmrToggle" class="'+(asmrOn?'btnMain':'')+'">'+(asmrOn?'開':'關')+'</button></div>'+
   '<div class="setRow"><span>畫質<small>手機卡頓就選省電順暢</small></span>'+
   '<select id="qualitySel"><option value="high">高畫質</option>'+
   '<option value="mid" selected>平衡</option><option value="low">省電順暢</option></select></div>'+
@@ -3305,7 +3235,7 @@ function showSettings(){
   '<p>把你的 Firebase config 填進來，存檔、圖鑑、排行榜就會同步到你的 RTDB。'+
   'env 只存在這台裝置的瀏覽器裡，不會寫進遊戲檔案；沒填就離線玩，一樣能用存檔碼。</p>'+
   '<div class="envGrid">'+
-  '<label class="wide">玩家暱稱（排行榜顯示）<input id="envPlayerName" value="'+escAttr(fbEnv.playerName||'')+'" placeholder="培根茶飲店長"></label>'+
+  '<label class="wide">玩家暱稱（排行榜顯示）<input id="envPlayerName" value="'+escAttr(nickName())+'" placeholder="培根茶飲店長"></label>'+
   '<label class="wide">databaseURL（必填）<input id="envDatabaseURL" value="'+escAttr(fbEnv.databaseURL||'')+'" placeholder="https://你的專案-default-rtdb.firebaseio.com"></label>'+
   '<label>apiKey<input id="envApiKey" value="'+escAttr(fbEnv.apiKey||'')+'" placeholder="AIza..."></label>'+
   '<label>authDomain<input id="envAuthDomain" value="'+escAttr(fbEnv.authDomain||'')+'" placeholder="你的專案.firebaseapp.com"></label>'+
@@ -3403,10 +3333,11 @@ function resetSave(btn){
   tasksClaimed:{},achDone:{},daily:freshDaily(),tutSeen:false};
  for(var i=dex.length-1;i>=0;i--)if(dex[i].custom)dex.splice(i,1);
  dex.forEach(function(e){e.count=0;e.sealedCount=0;});
+ try{localStorage.removeItem(LOCAL_BOARD_KEY);}catch(e){}
  applyUpgrades();refreshHUD();newOrder();updateOrderUI();resetCup();
  closeSheet();showMenu();floatText('進度已重置，重新開店',50,26,24);}
 /* ===== Firebase RTDB 雲端同步:env 在設定頁填入存本機,金鑰不寫死 ===== */
-var FB_ENV_KEY='baconTeaFirebaseEnv',FB_PID_KEY='baconTeaPlayerId';
+var FB_ENV_KEY='baconTeaFirebaseEnv',FB_PID_KEY='baconTeaPlayerId',NICK_KEY='baconTeaNickname',LOCAL_BOARD_KEY='baconTeaLocalBoard';
 var fbEnv={},fbBusy=false,cloudDirty=false,fbLastMsg='',fbBootPending=false;
 try{fbEnv=JSON.parse(localStorage.getItem(FB_ENV_KEY)||'{}')||{};}catch(e){fbEnv={};}
 function escAttr(s){return String(s).replace(/&/g,'&amp;')
@@ -3418,7 +3349,37 @@ function fbPlayerId(){var id=null;
  return id;}
 function fbReady(){return !!(fbEnv&&fbEnv.databaseURL);}
 function fbBase(){return String(fbEnv.databaseURL||'').replace(/\/+$/,'');}
-function fbName(){return String(fbEnv.playerName||'培根茶飲店長').slice(0,16);}
+function nickName(){var n='';try{n=localStorage.getItem(NICK_KEY)||'';}catch(e){}
+ return String(n||fbEnv.playerName||'').trim().slice(0,16);}
+function fbName(){return nickName()||'培根茶飲店長';}
+function setNickname(raw){
+ var name=String(raw||'').trim().slice(0,16);
+ if(!name){floatText('先輸入暱稱再儲存',50,26,22,'#ff9d8a');return false;}
+ try{localStorage.setItem(NICK_KEY,name);}catch(e){}
+ fbEnv.playerName=name;
+ try{localStorage.setItem(FB_ENV_KEY,JSON.stringify(fbEnv));}catch(e){}
+ var inp=$('nickInput');if(inp)inp.value=name;
+ var envInp=$('envPlayerName');if(envInp)envInp.value=name;
+ saveLocalBoard();cloudDirty=true;
+ if(fbReady())fbUpload(false);
+ floatText('暱稱已儲存：'+name,50,26,24);beepSnd(1568,.14,.08);
+ return true;}
+function boardRow(){return {name:fbName(),coins:state.coins,cups:state.done,
+ level:G.level,day:G.day,totalStars:G.totalStars,
+ dexCount:dex.filter(function(e){return e.count>0;}).length,updatedAt:Date.now()};}
+function saveLocalBoard(){try{localStorage.setItem(LOCAL_BOARD_KEY,
+ JSON.stringify(boardRow()));}catch(e){}}
+function localBoardRow(){var cur=boardRow(),stored=null;
+ try{stored=JSON.parse(localStorage.getItem(LOCAL_BOARD_KEY)||'null');}catch(e){}
+ if(stored&&(+stored.cups||0)>cur.cups){stored.name=cur.name;return stored;}
+ saveLocalBoard();return cur;}
+function boardRowHtml(r,i,isMe){
+ return '<div class="itemRow"><div class="ic" style="background:'+
+  (i===0?'#d9a83c':i===1?'#9aa7b1':i===2?'#b07a45':'#3a9a83')+'">'+(i+1)+'</div>'+
+  '<div class="tx"><b>'+esc(r.name)+(isMe?'（你）':'')+'</b>'+
+  '<p>金幣 '+(+r.coins||0)+' · 完成 '+(+r.cups||0)+' 杯 · 店長 Lv.'+(+r.level||1)+
+  ' · 第 '+(+r.day||1)+' 天 · 星星 '+(+r.totalStars||0)+
+  ' · 圖鑑 '+(+r.dexCount||0)+' 款</p></div></div>';}
 function fbStatusText(){
  if(!fbReady())return '離線模式：還沒填 Firebase env，進度用存檔碼保存。'+
   '填好 databaseURL 就能雲端同步存檔、圖鑑與排行榜。';
@@ -3445,12 +3406,12 @@ function fbUpload(manual){
  if(fbBusy)return Promise.resolve(false);
  fbBusy=true;
  var payload={data:saveData(),name:fbName(),updatedAt:Date.now(),
-  coins:state.coins,level:G.level,day:G.day,totalStars:G.totalStars,
+  coins:state.coins,cups:state.done,level:G.level,day:G.day,totalStars:G.totalStars,
   dexCount:dex.filter(function(e){return e.count>0;}).length};
  var pid=fbPlayerId();
  return fbFetch('saves/'+pid,'PUT',payload).then(function(){
   return fbFetch('leaderboard/'+pid,'PUT',{name:payload.name,
-   coins:payload.coins,level:payload.level,day:payload.day,
+   coins:payload.coins,cups:payload.cups,level:payload.level,day:payload.day,
    totalStars:payload.totalStars,dexCount:payload.dexCount,
    updatedAt:payload.updatedAt});
  }).then(function(){fbBusy=false;cloudDirty=false;
@@ -3490,7 +3451,9 @@ function fbSaveEnv(){
  if(env.databaseURL&&!/^https:\/\//.test(env.databaseURL)){
   fbSetStatus('databaseURL 要以 https:// 開頭',false);return;}
  fbEnv=env;
- try{localStorage.setItem(FB_ENV_KEY,JSON.stringify(env));}catch(e){}
+ try{localStorage.setItem(FB_ENV_KEY,JSON.stringify(env));
+  localStorage.setItem(NICK_KEY,env.playerName);}catch(e){}
+ var nickInp=$('nickInput');if(nickInp)nickInp.value=env.playerName;
  if(!fbReady()){
   fbSetStatus('env 已存本機，但 databaseURL 是空的，仍是離線模式',false);return;}
  fbSetStatus('env 已存本機，連線測試中…',null);
@@ -3507,40 +3470,41 @@ function fbClearEnv(){fbEnv={};fbLastMsg='';
  showSettings();floatText('env 已清除，回到離線模式',50,26,22);}
 function showLeaderboard(){
  if(!fbReady()){
-  openSheet('雲端排行榜',
-   '<p>還沒綁 Firebase。去「設定・存檔」填入你的 Firebase env（databaseURL），'+
-   '存檔、圖鑑和排行榜就會同步到你的 Realtime Database。</p>'+
+  openSheet('本機排行榜',
+   '<p>還沒綁 Firebase，先看本機排行榜。去「設定・存檔」填入 Firebase env（databaseURL）後，'+
+   '內測玩家就能在同一個排行榜互相看到暱稱、金幣、杯數和等級。</p>'+
+   boardRowHtml(localBoardRow(),0,true)+
    '<div class="sheetBtns"><button class="btnMain" data-act="openSettings">去設定 env</button></div>',
    'board');
   return;}
- openSheet('雲端排行榜','<p>讀取中…</p>','board');
+ openSheet('排行榜','<p>讀取中…</p>','board');
  fbFetch('leaderboard','GET').then(function(data){
   var rows=[],pid=fbPlayerId();
   if(data)Object.keys(data).forEach(function(k){
    var r=data[k]||{};
    rows.push({id:k,name:String(r.name||'店長').slice(0,16),
-    coins:+r.coins||0,level:+r.level||1,day:+r.day||1,
+    coins:+r.coins||0,cups:+r.cups||0,level:+r.level||1,day:+r.day||1,
     totalStars:+r.totalStars||0,dexCount:+r.dexCount||0});});
-  rows.sort(function(a,b){return b.coins-a.coins||b.totalStars-a.totalStars;});
+  if(!rows.some(function(r){return r.id===pid;})){
+   var mine=boardRow();mine.id=pid;rows.push(mine);cloudDirty=true;}
+  rows.sort(function(a,b){return b.coins-a.coins||b.cups-a.cups||
+   b.totalStars-a.totalStars;});
   rows=rows.slice(0,20);
-  var html='<p>依金幣排名（你的 RTDB：leaderboard）。出杯、升級後會自動同步。</p>';
-  if(!rows.length)html+='<p>還沒有人上榜，先出幾杯再回來看。</p>';
-  rows.forEach(function(r,i){
-   html+='<div class="itemRow"><div class="ic" style="background:'+
-    (i===0?'#d9a83c':i===1?'#9aa7b1':i===2?'#b07a45':'#3a9a83')+'">'+(i+1)+'</div>'+
-    '<div class="tx"><b>'+esc(r.name)+(r.id===pid?'（你）':'')+'</b>'+
-    '<p>金幣 '+r.coins+' · 店長 Lv.'+r.level+' · 第 '+r.day+
-    ' 天 · 星星 '+r.totalStars+' · 圖鑑 '+r.dexCount+' 款</p></div></div>';});
+  var html='<p>依金幣排名，出杯、升級後會自動同步到排行榜。</p>';
+  rows.forEach(function(r,i){html+=boardRowHtml(r,i,r.id===pid);});
   html+='<div class="sheetBtns"><button data-act="openSettings">設定 env</button>'+
    '<button class="btnMain" data-act="fbBoard">重新整理</button></div>';
-  if(currentSheet==='board')openSheet('雲端排行榜',html,'board');
+  if(currentSheet==='board')openSheet('排行榜',html,'board');
  }).catch(function(e){
-  if(currentSheet==='board')openSheet('雲端排行榜',
-   '<p>讀取失敗：'+esc(e.message)+'。確認 databaseURL 與 RTDB rules。</p>'+
-   '<div class="sheetBtns"><button class="btnMain" data-act="openSettings">去設定 env</button></div>',
+  if(currentSheet==='board')openSheet('本機排行榜',
+   '<p>雲端排行榜讀取失敗（'+esc(e.message)+'），先顯示本機成績。'+
+   '確認 databaseURL 與 RTDB rules 後再重新整理。</p>'+
+   boardRowHtml(localBoardRow(),0,true)+
+   '<div class="sheetBtns"><button data-act="openSettings">去設定 env</button>'+
+   '<button class="btnMain" data-act="fbBoard">重新整理</button></div>',
    'board');});}
 /* 進度有變動就自動同步(出杯/升級/領任務都會走到 refreshHUD) */
-setInterval(function(){
+setInterval(function(){saveLocalBoard();
  if(cloudDirty&&fbReady()&&!fbBusy&&!fbBootPending)fbUpload(false);},4000);
 if(fbReady()){fbBootPending=true;
  setTimeout(function(){fbDownload(true);},600);}
@@ -3675,7 +3639,12 @@ function nextDay(){
  floatText('第 '+G.day+' 天營業開始！',50,26,34);
  setStatus('第 '+G.day+' 天：目標 '+dayTarget()+' 杯，客人更挑了');}
 /* 主選單 */
-function showMenu(){refreshHUD();$('menu').classList.add('show');syncPause();}
+function showMenu(){refreshHUD();var inp=$('nickInput');
+ if(inp&&document.activeElement!==inp)inp.value=nickName();
+ $('menu').classList.add('show');syncPause();}
+$('nickSave').onclick=function(){audio();setNickname($('nickInput').value);};
+$('nickInput').addEventListener('keydown',function(e){
+ if(e.key==='Enter'){e.preventDefault();audio();setNickname(e.target.value);}});
 function hideMenu(){$('menu').classList.remove('show');syncPause();}
 $('btnPlay').onclick=function(){audio();hideMenu();
  if(state.free){state.free=false;$('modeBtn').textContent='自由調製';newOrder();}
@@ -3684,7 +3653,7 @@ $('btnPlay').onclick=function(){audio();hideMenu();
  if(!G.tutSeen){G.tutSeen=true;showTutorial(0);}};
 $('btnFree').onclick=function(){audio();hideMenu();
  state.free=true;$('modeBtn').textContent='訂單模式';updateOrderUI();
- setStatus('自由調製模式，ASMR 慢慢玩');};
+ setStatus('自由調製模式，想調什麼自己調');};
 $('btnShop').onclick=function(){audio();showShop();};
 $('btnTasks').onclick=function(){audio();showTasks();};
 $('btnAch').onclick=function(){audio();showAch();};
@@ -3766,9 +3735,6 @@ function animate(){
  updateOverflow(dt);updateSealer(dt);updateMachines(dt);
  updateShaker(dt);updateWinter(dt);updateMilk(dt);
  updatePuddingAnim(dt);
- if(fizzT>0){fizzT-=dt;if(Math.random()<dt*13)bubblePop();}
- dripT-=dt;if(dripT<0){dripT=rand(2.5,6);
-  if(ices.length&&state.fill>.2&&state.temp==='ice')dripSnd();}
  if(shakeT>0){shakeT-=dt;
   var s=Math.sin(time*26)*.16*Math.min(1,shakeT);
   cupGroup.position.x=s;
