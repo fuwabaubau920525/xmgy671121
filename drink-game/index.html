@@ -680,6 +680,52 @@ body.order-collapsed #order{padding:7px 10px}
  user-select:text;-webkit-user-select:text}
 #chatNickSave{flex:0 0 auto;font-weight:900;padding:10px 16px;border-radius:12px;
  background:#d99a35;color:#331c04;border-color:#ffe9b3}
+
+/* ===== 線上狀態 / AI搖飲料機 / 手機聊天室大面板 ===== */
+#onlineBar{margin:12px 0 2px;max-width:520px;background:rgba(20,40,32,.55);
+ border:1px solid rgba(127,227,168,.45);border-radius:16px;padding:10px 14px}
+#onlineBar .obHead{font-weight:900;color:#7fe3a8;font-size:14.5px}
+#onlineBar .obNames{font-size:13px;font-weight:700;line-height:1.7;margin-top:3px;word-break:break-word}
+.onDot{display:inline-block;width:9px;height:9px;border-radius:50%;background:#37e08a;
+ box-shadow:0 0 7px rgba(55,224,138,.9);margin-right:5px;vertical-align:1px}
+.offDot{display:inline-block;width:9px;height:9px;border-radius:50%;background:#6b5d4a;margin-right:5px;vertical-align:1px}
+.onTag{color:#7fe3a8;font-weight:900;font-size:12px}
+.offTag{color:#a08b6d;font-weight:800;font-size:12px}
+#btnRanked{display:none;background:linear-gradient(180deg,#6b4a8a,#452a63);color:#f3eaff;border-color:#b79ae0}
+#btnRanked.show{display:flex}
+#aiShakeBtn{background:linear-gradient(180deg,#2c5a7a,#173d56);color:#e6f4ff;border-color:#7fc4e8}
+#aiShakeBtn small{display:block}
+#chatOnline{display:flex;align-items:center;gap:7px;flex-wrap:wrap;padding:9px 14px;
+ border-bottom:1px solid rgba(255,243,223,.14);background:rgba(46,125,107,.18);
+ font-size:13px;font-weight:800;line-height:1.6}
+#chatOnline b{color:#7fe3a8}
+#chatHint{display:none;font-size:13.5px;font-weight:900;line-height:1.5;margin-top:8px;
+ padding:8px 12px;border-radius:12px;background:rgba(255,209,102,.14);
+ border:1px solid rgba(255,209,102,.55);color:#ffe9b3}
+#chatHint.show{display:block}
+#chatHint.bad{background:rgba(217,58,92,.18);border-color:rgba(255,138,160,.7);color:#ffd3dd}
+.chatBubble.pending{opacity:.65}
+.chatBubble.failed{border-color:#ff8aa0;background:rgba(217,58,92,.25);cursor:pointer}
+.chatSendState{font-size:11.5px;font-weight:900;margin:3px 4px 0;color:#ffd166}
+.chatSendState.bad{color:#ff9db2}
+#chatForm{margin:0}
+#chatInput{font-size:17px;min-height:54px;border-radius:16px}
+#chatSend{min-width:88px;min-height:54px;font-size:17px;border-radius:16px;touch-action:manipulation}
+#chatNickInput{font-size:17px;min-height:52px}
+#chatNickSave{min-height:52px;font-size:16px}
+#chatClose{min-height:44px;font-size:15px;font-weight:900}
+.chatBubble{font-size:16px;padding:10px 14px}
+@media (max-aspect-ratio:999/1000),(max-width:760px){
+ #chatPanel{left:0;right:0;top:0;bottom:0;width:100%;max-width:none;margin:0;
+  height:100dvh;border-radius:0;border:none}
+ #chatHead{padding:calc(12px + env(safe-area-inset-top,0px)) 14px 10px}
+ #chatHead h2{font-size:21px}
+ #chatList{padding:14px 14px 8px}
+ .chatMsg{max-width:92%}
+ #chatFoot{padding:10px 12px calc(12px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+ #chatRow{gap:10px}
+ #chatSend{min-width:96px}
+}
 </style>
 </head>
 <body>
@@ -732,6 +778,7 @@ body.order-collapsed #order{padding:7px 10px}
       <div class="grid">
         <button id="shakeBtn">搖勻<small>直接搖杯子</small></button>
         <button id="shakerBtn">雪克杯<small>倒進去搖再倒回</small></button>
+        <button id="aiShakeBtn">AI搖飲料機<small id="aiShakeSub">尚未購買・去商店升級</small></button>
         <button id="milkBtn">打奶泡<small>蒸氣棒打綿密奶泡</small></button>
         <button id="stirBtn">攪拌<small>吧匙旋轉</small></button>
         <button id="strawBtn">插吸管<small>條紋吸管</small></button>
@@ -792,6 +839,8 @@ body.order-collapsed #order{padding:7px 10px}
     <div class="mStat"><b id="msStars">0</b><span>總星星</span></div>
     <div class="mStat"><b id="msDex">0/78</b><span>圖鑑收集</span></div>
    </div>
+   <div id="onlineBar"><div class="obHead"><span class="onDot"></span><span id="onlineCount">正在看誰在玩…</span></div>
+    <div class="obNames" id="onlineNames"></div></div>
    <div id="nickRow"><label for="nickInput">暱稱</label>
     <input id="nickInput" maxlength="16" placeholder="取個暱稱上排行榜" autocomplete="off">
     <button id="nickSave">儲存</button></div>
@@ -816,6 +865,7 @@ body.order-collapsed #order{padding:7px 10px}
      <button id="btnChat" style="grid-column:1/-1">即時聊天室<small id="chatMode">跟其他店長即時聊天</small></button>
      <button id="btnBoard" style="grid-column:1/-1">排行榜<small id="boardMode">雲端排行</small></button>
      <button id="btnAdmin" style="grid-column:1/-1">管理面板<small>管理員專用</small></button>
+     <button id="btnRanked" style="grid-column:1/-1">上榜模式：關<small id="rankedSub">金幣顯示無限，上榜金幣另外算</small></button>
     </div>
    </div>
    <div id="menuFoot">拖曳轉視角 · 點機器也能操作 · 雪克杯在「搖勻・完成」裡，點了就搖</div>
@@ -833,6 +883,7 @@ body.order-collapsed #order{padding:7px 10px}
 <div id="chatPanel" role="dialog" aria-label="即時聊天室">
  <div id="chatHead"><span id="chatDot"></span><h2>即時聊天室</h2>
   <span id="chatState">連線中…</span><button id="chatClose">關閉</button></div>
+ <div id="chatOnline"><span class="onDot"></span><b id="chatOnlineCount">正在看誰在玩…</b><span id="chatOnlineNames"></span></div>
  <div id="chatList"><div class="chatEmpty">正在連上聊天室…</div></div>
  <div id="chatFoot">
   <div id="chatNickBox">
@@ -841,9 +892,10 @@ body.order-collapsed #order{padding:7px 10px}
     placeholder="取個暱稱" autocomplete="off"><button id="chatNickSave">儲存暱稱</button></div>
   </div>
   <div id="chatWho"></div>
-  <div id="chatRow"><input id="chatInput" maxlength="200"
+  <form id="chatForm" autocomplete="off"><div id="chatRow"><input id="chatInput" maxlength="200"
    placeholder="跟其他店長聊聊…" autocomplete="off" enterkeyhint="send">
-   <button id="chatSend">送出</button></div>
+   <button id="chatSend" type="submit">送出</button></div></form>
+  <div id="chatHint" role="status"></div>
  </div>
 </div>
 <div id="sheet" role="dialog" aria-modal="true">
@@ -866,29 +918,29 @@ var rand=function(a,b){return a+Math.random()*(b-a);};
 var pick=function(arr){return arr[Math.floor(Math.random()*arr.length)];};
 
 var TEAS=[
- {id:'black',name:'紅茶',sub:'錫蘭紅茶',color:0x8a3b12,css:'#8a3b12',alpha:.72},
- {id:'green',name:'綠茶',sub:'茉香綠茶',color:0x9db84a,css:'#9db84a',alpha:.62},
- {id:'oolong',name:'烏龍',sub:'炭焙烏龍',color:0xb06a1e,css:'#b06a1e',alpha:.70},
- {id:'milk',name:'奶茶',sub:'鮮奶茶',color:0xd9a86c,css:'#d9a86c',alpha:.68},
- {id:'fruit',name:'百香果茶',sub:'酸甜果香',color:0xe8912d,css:'#e8912d',alpha:.66},
- {id:'berry',name:'莓果茶',sub:'野莓果茶',color:0xa8234a,css:'#a8234a',alpha:.72},
- {id:'matcha',name:'抹茶拿鐵',sub:'宇治抹茶',color:0x5d8a3c,css:'#5d8a3c',alpha:.68},
- {id:'water',name:'水龍頭水',sub:'開水龍頭',color:0xbfe4f2,css:'#bfe4f2',alpha:.30},
- {id:'cocoa',name:'熱可可',sub:'濃醇可可・熱',color:0x4a2410,css:'#5a2e14',alpha:.95,hot:true},
- {id:'ginger',name:'薑茶',sub:'黑糖薑茶・熱',color:0xa85a18,css:'#a85a18',alpha:.80,hot:true},
- {id:'longan',name:'桂圓紅棗',sub:'桂圓紅棗茶・熱',color:0x7a2d1a,css:'#8a3520',alpha:.84,hot:true},
- {id:'hotlemon',name:'熱檸檬',sub:'蜂蜜檸檬・熱',color:0xd9a832,css:'#d9a832',alpha:.62,hot:true},
- {id:'redbean',name:'紅豆湯',sub:'慢熬紅豆・熱',color:0x6a1f2a,css:'#7a2836',alpha:.94,hot:true},
- {id:'wintermelon',name:'冬瓜茶',sub:'古早味冬瓜',color:0x9a5a1e,css:'#a86824',alpha:.66},
- {id:'honeylemon',name:'蜂蜜檸檬',sub:'蜂蜜檸檬水',color:0xe8c84a,css:'#e8c84a',alpha:.45},
- {id:'grapefruit',name:'葡萄柚綠茶',sub:'鮮榨葡萄柚',color:0xf0a03c,css:'#f0a03c',alpha:.55},
- {id:'brownsugar',name:'黑糖鮮奶',sub:'虎紋黑糖',color:0xc98a4b,css:'#c98a4b',alpha:.85},
- {id:'thaitea',name:'泰式奶茶',sub:'泰式手標茶',color:0xd97a2e,css:'#d97a2e',alpha:.88},
- {id:'yangzhi',name:'楊枝甘露',sub:'芒果椰奶底',color:0xf2b83c,css:'#f2b83c',alpha:.9},
- {id:'qing',name:'四季春青茶',sub:'清香青茶',color:0xb8c25a,css:'#aab84e',alpha:.55},
- {id:'roselle',name:'洛神梅子',sub:'酸甜洛神花',color:0xb81e4a,css:'#b81e4a',alpha:.7},
- {id:'grasshot',name:'燒仙草',sub:'熱仙草湯・熱',color:0x2a1a12,css:'#3a2418',alpha:.95,hot:true},
- {id:'almond',name:'熱杏仁茶',sub:'濃香杏仁・熱',color:0xf0e2c8,css:'#e8d8b8',alpha:.92,hot:true}];
+ {id:'black',name:'紅茶',sub:'錫蘭紅茶',color:0x7a2e0e,css:'#8a3a14',alpha:0.78},
+ {id:'green',name:'綠茶',sub:'茉香綠茶',color:0xa8b84e,css:'#a8b84e',alpha:0.58},
+ {id:'oolong',name:'烏龍',sub:'炭焙烏龍',color:0x9a5216,css:'#a85c1a',alpha:0.74},
+ {id:'milk',name:'奶茶',sub:'鮮奶茶',color:0xc99058,css:'#cf9a5e',alpha:0.92},
+ {id:'fruit',name:'百香果茶',sub:'酸甜果香',color:0xe07f1e,css:'#e8912d',alpha:0.72},
+ {id:'berry',name:'莓果茶',sub:'野莓果茶',color:0x8e1a3e,css:'#9e2148',alpha:0.8},
+ {id:'matcha',name:'抹茶拿鐵',sub:'宇治抹茶',color:0x4e7a30,css:'#557f36',alpha:0.94},
+ {id:'water',name:'水龍頭水',sub:'開水龍頭',color:0xcfe9f4,css:'#cfe9f4',alpha:0.26},
+ {id:'cocoa',name:'熱可可',sub:'濃醇可可・熱',color:0x3c1c0c,css:'#4a2410',alpha:0.97,hot:true},
+ {id:'ginger',name:'薑茶',sub:'黑糖薑茶・熱',color:0x96500f,css:'#a85a18',alpha:0.85,hot:true},
+ {id:'longan',name:'桂圓紅棗',sub:'桂圓紅棗茶・熱',color:0x6a2412,css:'#7a2d1a',alpha:0.88,hot:true},
+ {id:'hotlemon',name:'熱檸檬',sub:'蜂蜜檸檬・熱',color:0xd9a832,css:'#d9a832',alpha:0.6,hot:true},
+ {id:'redbean',name:'紅豆湯',sub:'慢熬紅豆・熱',color:0x5c1824,css:'#6a1f2a',alpha:0.96,hot:true},
+ {id:'wintermelon',name:'冬瓜茶',sub:'古早味冬瓜',color:0x8a4c16,css:'#96561c',alpha:0.74},
+ {id:'honeylemon',name:'蜂蜜檸檬',sub:'蜂蜜檸檬水',color:0xe3bc3e,css:'#e8c84a',alpha:0.48},
+ {id:'grapefruit',name:'葡萄柚綠茶',sub:'鮮榨葡萄柚',color:0xee942e,css:'#f0a03c',alpha:0.62},
+ {id:'brownsugar',name:'黑糖鮮奶',sub:'虎紋黑糖',color:0xbd7f42,css:'#c98a4b',alpha:0.94},
+ {id:'thaitea',name:'泰式奶茶',sub:'泰式手標茶',color:0xc96a24,css:'#d97a2e',alpha:0.94},
+ {id:'yangzhi',name:'楊枝甘露',sub:'芒果椰奶底',color:0xeaa82e,css:'#f2b83c',alpha:0.95},
+ {id:'qing',name:'四季春青茶',sub:'清香青茶',color:0x9fb84e,css:'#a8ba52',alpha:0.52},
+ {id:'roselle',name:'洛神梅子',sub:'酸甜洛神花',color:0xa8163e,css:'#b81e4a',alpha:0.78},
+ {id:'grasshot',name:'燒仙草',sub:'熱仙草湯・熱',color:0x201209,css:'#2a1a12',alpha:0.97,hot:true},
+ {id:'almond',name:'熱杏仁茶',sub:'濃香杏仁・熱',color:0xe9d9bc,css:'#e8d8b8',alpha:0.95,hot:true}];
 /* density=相對液體密度(>1沉底 <1浮面,浮起時浸入比例=density)
    halfH=垂直半高 rad=水平碰撞半徑 drag=液體阻力係數 mass=碰撞質量 */
 var TOPS=[
@@ -916,6 +968,52 @@ var state={tea:TEAS[3],sugar:'半糖',iceTarget:4,fill:0,layers:[],toppings:{},s
  pouring:false,free:false,coins:0,done:0,streak:0,order:null,patience:1,straw:false,puddingMashed:false,
  sealed:false,overflow:0,busy:false,mainTeaId:'milk',temp:'ice',shakerUsed:false,milkFoam:0,milkQ:0};
 TEAS.forEach(function(t){t.col=new THREE.Color(t.color);});
+/* 配料會慢慢把飲料染色:沉底料染下層、奶蓋/Oreo 染上層,份數越多越明顯 */
+var TOP_TINT={pearl:{c:0x3d1e0a,a:.20,at:'bot'},coconut:{c:0xfff6e6,a:.08,at:'bot'},
+ pudding:{c:0xc47b2a,a:.14,at:'bot'},aloe:{c:0xd8ecc0,a:.06,at:'bot'},
+ lemon:{c:0xf2d96b,a:.09,at:'top'},mint:{c:0x4e9a5a,a:.07,at:'top'},
+ strawberry:{c:0xe85a7a,a:.14,at:'mid'},orange:{c:0xf08a2e,a:.10,at:'top'},
+ taroball:{c:0x8a6ab8,a:.12,at:'bot'},sweetpotato:{c:0xe09a3c,a:.09,at:'bot'},
+ fenguo:{c:0xd9a84e,a:.08,at:'bot'},aiyu:{c:0xf2e6b8,a:.06,at:'bot'},
+ grassjelly:{c:0x241610,a:.16,at:'bot'},agar:{c:0xffffff,a:.05,at:'bot'},
+ cheesecap:{c:0xfff2d8,a:.24,at:'top'},oreo:{c:0x2e2018,a:.15,at:'top'},
+ redbeans:{c:0x7a2436,a:.13,at:'bot'},mungbean:{c:0x7a9a4e,a:.11,at:'bot'},
+ peanut:{c:0xd9b88a,a:.08,at:'bot'},taropaste:{c:0xb89ad4,a:.26,at:'bot'}};
+var _tintCol=new THREE.Color();
+function effLiquidColor(tea,depthFrac,out){
+ out.copy(tea.col);
+ /* 越深層顏色越濃、液面透光較亮,分層看起來自然 */
+ var shade=.78+.34*depthFrac;
+ out.r*=shade;out.g*=shade;out.b*=shade;
+ var tops=state.toppings||{};
+ Object.keys(tops).forEach(function(id){
+  var t=TOP_TINT[id];if(!t)return;
+  var w=t.at==='bot'?(1-depthFrac*.72):t.at==='top'?(.25+depthFrac*.75):
+   (1-Math.abs(depthFrac-.5)*1.1);
+  var amt=Math.min(.5,t.a*(tops[id]||0))*Math.max(0,w);
+  if(amt>0)out.lerp(_tintCol.setHex(t.c),amt);});
+ if(state.milkFoam>.05)
+  out.lerp(_tintCol.setHex(0xfff4e0),Math.min(.3,state.milkFoam*.3)*depthFrac);
+ return out;}
+function toppingCloud(){var n=0,tops=state.toppings||{};
+ Object.keys(tops).forEach(function(id){n+=tops[id]||0;});
+ return Math.min(.14,n*.025);}
+
+/* 金幣:一般玩家照常賺照常花;管理員無限金錢(買東西不扣),
+   上榜金幣另外算(只算賺到的),切「上榜模式」就顯示上榜金幣,花錢一樣不扣 */
+function rankedCoins(){return (typeof G!=='undefined'&&G&&G.rankedCoins!==undefined&&G.rankedCoins!==null)?
+ Math.max(0,+G.rankedCoins||0):state.coins;}
+function boardCoins(){return isAdmin?rankedCoins():state.coins;}
+function coinText(){if(!isAdmin)return String(state.coins);
+ return (typeof G!=='undefined'&&G&&G.rankedMode)?rankedCoins()+'（上榜）':'∞ 無限';}
+function addCoins(n){n=+n||0;var before=rankedCoins();state.coins+=n;
+ if(typeof G!=='undefined'&&G)G.rankedCoins=isAdmin?before+n:state.coins;return n;}
+function canAfford(n){return !!isAdmin||state.coins>=n;}
+function spendCoins(n){if(isAdmin)return true;
+ if(state.coins<n)return false;state.coins-=n;
+ if(typeof G!=='undefined'&&G)G.rankedCoins=state.coins;return true;}
+function dexGotCount(){return isAdmin?dex.length:
+ dex.filter(function(e){return e.count>0;}).length;}
 
 /* ===== 遊戲音效:WebAudio 合成 ===== */
 var AC=null,pourGain=null,masterGain=null;
@@ -1357,15 +1455,24 @@ var topSurf=new THREE.Mesh(new THREE.CircleGeometry(1,72),new THREE.ShaderMateri
  ' gl_FragColor=vec4(col,a);}'].join('\n')}));
 topSurf.rotation.x=-Math.PI/2;topSurf.renderOrder=5;cupGroup.add(topSurf);
 var layerPool=[];
+/* 垂直漸層:上層透光、下層濃郁,茶湯有厚度感 */
+var liqGradTex=canvasTex(4,128,function(g,w,h){
+ var gr=g.createLinearGradient(0,0,0,h);
+ gr.addColorStop(0,'#ffffff');gr.addColorStop(.55,'#e8e2da');
+ gr.addColorStop(1,'#9a8d80');g.fillStyle=gr;g.fillRect(0,0,w,h);});
 function getLayerMesh(i){
  if(layerPool[i])return layerPool[i];
  var geo=new THREE.CylinderGeometry(1,1,1,48,1,false);
- var m=new THREE.Mesh(geo,new THREE.MeshPhysicalMaterial({transparent:true,roughness:.09,
-  metalness:0,depthWrite:false,envMapIntensity:1.05,clearcoat:.45,clearcoatRoughness:.25}));
+ var m=new THREE.Mesh(geo,new THREE.MeshPhysicalMaterial({transparent:true,roughness:.06,
+  metalness:0,depthWrite:false,envMapIntensity:1.1,clearcoat:.5,clearcoatRoughness:.22,
+  map:liqGradTex}));
  m.renderOrder=4;m.userData.base=geo.attributes.position.array.slice();
  liquidGroup.add(m);layerPool[i]=m;return m;}
 function rebuildLiquid(){
- var y=LIQ_BOT,idx=0;
+ var totalH=0;
+ state.layers.forEach(function(L){totalH+=L.v*(LIQ_TOP-LIQ_BOT);});
+ totalH=Math.max(totalH,.001);
+ var y=LIQ_BOT,idx=0,cloud=toppingCloud(),tmpC=new THREE.Color();
  state.layers.forEach(function(L){
   var h=L.v*(LIQ_TOP-LIQ_BOT);if(y+h>LIQ_TOP+.1)h=Math.max(0,LIQ_TOP+.1-y);if(h<.004)return;
   var m=getLayerMesh(idx++),rTop=innerR(y+h)-.02,rBot=innerR(y)-.02;
@@ -1376,21 +1483,24 @@ function rebuildLiquid(){
    else pos.setXYZ(i,0,by,0);}
   pos.needsUpdate=true;
   m.scale.set(1,h,1);m.position.y=y+h/2;m.visible=true;
-  m.material.color.copy(L.tea.col);
-  m.material.opacity=L.tea.alpha;
-  m.material.emissive.copy(L.tea.col).multiplyScalar(.3);
+  var depthFrac=clamp(((y-LIQ_BOT)+h/2)/totalH,0,1);
+  effLiquidColor(L.tea,depthFrac,tmpC);
+  m.material.color.copy(tmpC);
+  m.material.opacity=clamp(L.tea.alpha+cloud,.2,.98);
+  m.material.emissive.copy(tmpC).multiplyScalar(.16);
   y+=h;});
  for(var k=idx;k<layerPool.length;k++)layerPool[k].visible=false;
  topSurf.visible=state.fill>.005;
  if(topSurf.visible){var sy=surfaceY();topSurf.position.y=sy+.004;
   var r=innerR(sy)-.01;topSurf.scale.set(r,r,1);
   var top=state.layers[state.layers.length-1];
-  if(top){topUniforms.uColor.value.copy(top.tea.col);
-   topUniforms.uAlpha.value=Math.min(.92,top.tea.alpha+.18);}}
+  if(top){effLiquidColor(top.tea,1,tmpC);
+   topUniforms.uColor.value.copy(tmpC).multiplyScalar(1.06);
+   topUniforms.uAlpha.value=clamp(top.tea.alpha+cloud+.16,.35,.96);}}
  $('fillBar').style.width=Math.min(100,state.fill*100)+'%';
  $('fillBar').style.background=state.fill>1?'linear-gradient(90deg,#ff8a5c,#ff3b30)':'linear-gradient(90deg,#8fd8ff,#e8b45a)';}
 
-/* 水流 */
+/* 水流 *//* 水流 */
 var streamUniforms={uTime:{value:0},uColor:{value:new THREE.Color(0xd9a86c)},uOn:{value:0}};
 var stream=new THREE.Mesh(new THREE.CylinderGeometry(.055,.038,1,20,1,true),
  new THREE.ShaderMaterial({transparent:true,depthWrite:false,side:THREE.DoubleSide,
@@ -1644,7 +1754,7 @@ function addTopping(id){
  if(state.fill>.93)splashOverflow(.06);
  if(id==='pudding'&&pudAnim){setStatus('等布丁倒完再加一顆');return;}
  state.toppings[id]=(state.toppings[id]||0)+1;
- if(id==='pudding'){startPuddingAnim();return;}
+ if(id==='pudding'){startPuddingAnim();rebuildLiquid();return;}
  var def=TOPS.filter(function(t){return t.id===id;})[0];
  var g=makeTopping(id),ang=rand(0,6.283),rr=rand(0,.28);
  g.traverse(function(o){o.renderOrder=9;});
@@ -1656,7 +1766,7 @@ function addTopping(id){
   phase:rand(0,6.28),prevF:0,
   tiltX:(id==='lemon'||id==='orange')?rand(.18,.42):(id==='strawberry'?rand(-.12,.22):rand(-.1,.1)),
   tiltZ:rand(-.14,.14)});
- popSnd(rand(-.3,.3));setStatus('加了'+def.name+'（x'+state.toppings[id]+'）');refreshName();}
+ popSnd(rand(-.3,.3));setStatus('加了'+def.name+'（x'+state.toppings[id]+'）');refreshName();rebuildLiquid();}
 
 
 /* ===== 布丁杯:撕封膜 -> 翻轉 -> 整顆滑落入杯(自製造型,無商標) ===== */
@@ -1766,7 +1876,9 @@ function mashPuddings(){
     tiltX:rand(-.6,.6),tiltZ:rand(-.6,.6)});}});
  state.puddingMashed=true;plop(rand(-.3,.3),.12);
  blendLayers();
- if(state.layers.length){state.layers[0].tea.col.lerp(new THREE.Color(0xc47b2a),.2);
+ if(state.layers.length){var L0=state.layers[0];
+  L0.tea={id:L0.tea.id,name:L0.tea.name,from:L0.tea.from,
+   col:L0.tea.col.clone().lerp(new THREE.Color(0xc47b2a),.2),alpha:L0.tea.alpha};
   rebuildLiquid();}
  refreshName();return true;}
 
@@ -1860,8 +1972,20 @@ pourBtn.addEventListener('pointerdown',startPour);
 addEventListener('pointerup',stopPour);addEventListener('pointercancel',stopPour);addEventListener('blur',stopPour);
 pourBtn.addEventListener('contextmenu',function(e){e.preventDefault();});
 
-var shakeT=0,stirT=0;
-$('shakeBtn').onclick=function(){audio();
+var shakeT=0,stirT=0,aiShaking=false;
+function startAiShake(){audio();
+ var lv=(typeof G!=='undefined'&&G&&G.upgrades&&G.upgrades.ai)||0;
+ if(state.busy){setStatus('等這杯處理完再搖');return;}
+ if(lv<=0){setStatus('還沒買 AI搖飲料機，去商店升級就能一鍵自動搖');
+  if(typeof showShop==='function')showShop();return;}
+ if(state.fill<.1){setStatus('先倒點茶，AI搖飲料機才有東西搖');return;}
+ if(shakeT>0){setStatus('AI搖飲料機正在搖，等它搖好');return;}
+ aiShaking=true;state.aiShakeBonus=lv;
+ shakeT=clamp(1.75-lv*.24,.5,1.75);
+ motorSnd(shakeT,-.3);rattleSnd(-.3);
+ setStatus('AI搖飲料機 Lv.'+lv+' 自動搖勻中，力道剛剛好');}
+$('aiShakeBtn').onclick=startAiShake;
+$('shakeBtn').onclick=function(){audio();aiShaking=false;
  if(state.busy){setStatus('封膜中，等杯子回來');return;}
  if(state.fill<.1){setStatus('先倒點茶再搖吧');return;}
  shakeT=1.6;setStatus(state.sealed?'封膜搖勻，裡面叮叮噹噹':'直接搖杯子，小心灑出來');};
@@ -1891,7 +2015,7 @@ function resetCup(){
  straw.visible=false;spoon.visible=false;
  ices.forEach(function(it){cupGroup.remove(it.g);});ices=[];
  topItems.forEach(function(it){cupGroup.remove(it.g);});topItems=[];
- state.puddingMashed=false;state.shakerUsed=false;resetExtras();setTemp('ice',true);rebuildLiquid();refreshName();setStatus('新杯子準備好，開始調飲料');}
+ state.puddingMashed=false;state.shakerUsed=false;state.aiShaken=false;state.aiShakeBonus=0;aiShaking=false;resetExtras();setTemp('ice',true);rebuildLiquid();refreshName();setStatus('新杯子準備好，開始調飲料');}
 $('dumpBtn').onclick=function(){audio();if(state.busy){setStatus('等這杯處理完再倒掉');return;}splashSnd();resetCup();};
 
 /* 訂單 */
@@ -2027,6 +2151,8 @@ $('serve').onclick=function(){audio();
   det.push('份量 '+Math.round(state.fill*100)+'% +'+fillScore);
   if(state.patience<=0){score=Math.max(0,score-15);det.push('客人等太久了 -15');}}
  if(state.shakerUsed){score=Math.min(100,score+3);det.push('雪克杯搖勻，泡沫細緻 +3');}
+ if(state.aiShaken){var ab=state.aiShakeBonus||0;
+  score=Math.min(100,score+ab);det.push('AI搖飲料機搖勻，品質穩定 +'+ab);}
  if(state.milkFoam>.25){
   var mq=state.milkQ,mb=mq>=.9?8:mq>=.65?5:2;
   var mt2=mainTeaObj();
@@ -2042,8 +2168,8 @@ $('serve').onclick=function(){audio();
   (state.temp==='hot'?'熱飲':state.temp==='warm'?'常溫':iceName(ices.length))+'）');
  var stars=score>=90?'★★★★★':score>=75?'★★★★☆':score>=55?'★★★☆☆':score>=35?'★★☆☆☆':'★☆☆☆☆';
  var gain=Math.round((score*.6+(score>=90?20:0))*(state.tipMul||1));
- state.coins+=gain;state.done++;state.streak=score>=75?state.streak+1:0;
- $('coins').textContent=state.coins;$('done').textContent=state.done;
+ addCoins(gain);state.done++;state.streak=score>=75?state.streak+1:0;
+ $('coins').textContent=coinText();$('done').textContent=state.done;
  $('streak').textContent=state.streak;
  chime(score>=55);burst(0,GLASS_Y+surfaceY()+.3,0,score>=75?60:20,1.4);
  var dexMsg=recordDrink();
@@ -2375,13 +2501,13 @@ function recordDrink(){
  if(isNew){msg+='\n圖鑑解鎖：'+entry.name+'（'+RARITY[entry.rarity].name+
    (entry.custom?'・自創':'')+'）';unlockSnd();}
  else msg+='\n圖鑑：'+entry.name+' 第 '+entry.count+' 杯';
- var got=dex.filter(function(e){return e.count>0;}).length;
+ var got=dexGotCount();
  msg+='（收集 '+got+'/'+dex.length+'）';
  return msg;}
 var dexFilter='all';
 function teaById(id){return TEAS.filter(function(t){return t.id===id;})[0]||TEAS[3];}
 function renderDex(){
- var got=dex.filter(function(e){return e.count>0;}).length;
+ var got=dexGotCount();
  $('dexProgress').textContent='已收集 '+got+' / '+dex.length+' 款';
  $('dexBarFill').style.width=(dex.length?got/dex.length*100:0)+'%';
  var order={legend:0,epic:1,rare:2,common:3};
@@ -2389,10 +2515,10 @@ function renderDex(){
   return order[a.rarity]-order[b.rarity]||a.name.length-b.name.length;});
  var html='';
  list.forEach(function(e){
-  if(dexFilter==='got'&&!e.count)return;
+  if(dexFilter==='got'&&!e.count&&!isAdmin)return;
   if(dexFilter==='winter'&&!teaById(e.tea).hot)return;
   if(dexFilter!=='all'&&dexFilter!=='got'&&e.rarity!==dexFilter)return;
-  var tea=teaById(e.tea),locked=!e.count;
+  var tea=teaById(e.tea),locked=!e.count&&!isAdmin;
   var dots=e.tops.map(function(id){
    return '<i class="dexDot d-'+id+'"></i>';}).join('');
   var recipe=(tea.hot?'冬日熱飲・':'')+tea.name+
@@ -2405,7 +2531,8 @@ function renderDex(){
    '<div class="dexRar">'+RARITY[e.rarity].name+(e.custom?'・自創':'')+'</div>'+
    '<div class="dexRecipe">'+recipe+'</div>'+
    '<div class="dexCount">'+(locked?'照配方調一杯出杯解鎖':
-    '做過 '+e.count+' 杯'+(e.sealedCount?'・封膜 '+e.sealedCount+' 次':''))+'</div></div>';});
+    e.count?'做過 '+e.count+' 杯'+(e.sealedCount?'・封膜 '+e.sealedCount+' 次':''):
+    '管理員已解鎖，照配方調一杯試試')+'</div></div>';});
  $('dexGrid').innerHTML=html||'<div class="dexEmpty">這個分類還沒有收集到</div>';}
 function openDex(){audio();renderDex();$('dexModal').classList.add('show');}
 $('dexBtn').onclick=openDex;
@@ -2633,7 +2760,7 @@ teaUrn(1.55,'green','茉香綠茶','urnGreen');
  var cupBody=mCyl(shakerCup,.34,.26,1.05,steel,0,0,0,28);
  mCyl(shakerCup,.36,.36,.14,steelDark,0,.58,0,28);
  mBox(shakerCup,.95,.16,.16,steelDark,0,.42,-.3);
- var lab=makeLabel('搖搖機',1.15,.4,'#14405c','#dff2ff');
+ var lab=makeLabel('AI搖飲料機',1.35,.4,'#14405c','#dff2ff');
  lab.position.set(0,3.75,.32);g.add(lab);
  registerMachine(g,'shaker');})();
 /* 收銀機 POS */
@@ -2647,7 +2774,7 @@ function drawPos(lastDrink){
  g.font='900 40px "PingFang TC","Microsoft JhengHei",sans-serif';
  g.fillText('培根茶飲 POS',w/2,52);
  g.fillStyle='#e8b45a';g.font='900 64px sans-serif';
- g.fillText('金幣 '+state.coins,w/2,168);
+ g.fillText('金幣 '+coinText(),w/2,168);
  g.fillStyle='#fff3df';g.font='700 34px "PingFang TC","Microsoft JhengHei",sans-serif';
  g.fillText('完成 '+state.done+' 杯 · 連勝 '+state.streak,w/2,232);
  g.fillStyle='#9fd8c2';g.font='600 30px "PingFang TC","Microsoft JhengHei",sans-serif';
@@ -2941,12 +3068,12 @@ function machineAction(action){
   fridgeTarget=fridgeTarget?0:1;hissSnd(.4,-.6,.05);
   if(fridgeTarget)burst(-6.2,2.6,-2.2,26,.8);
   setStatus(fridgeTarget?'冰箱打開，冷氣冒出來了':'冰箱關好了');}
- else if(action==='shaker'){$('shakeBtn').click();}
+ else if(action==='shaker'){startAiShake();}
  else if(action==='shakerCup'){startShaker();}
  else if(action==='milk'){startMilk();}
  else if(action==='sealer'){sealCup();}
  else if(action==='pos'){drawerSnd();posDrawerT=1;drawPos('');
-  setStatus('收銀機：金幣 '+state.coins+'，完成 '+state.done+' 杯，連勝 '+state.streak);}}
+  setStatus('收銀機：金幣 '+coinText()+'，完成 '+state.done+' 杯，連勝 '+state.streak);}}
 function updateMachines(dt){
  fridgeOpen=lerp(fridgeOpen,fridgeTarget,Math.min(1,dt*4.5));
  if(fridgeDoor)fridgeDoor.rotation.y=-fridgeOpen*1.85;
@@ -3167,7 +3294,7 @@ function updateMilk(dt){
     3.35+Math.sin(time*3.4)*.04,.3);
    pitcher.rotation.z=.92+Math.sin(time*2.2)*.07;
    var pk=clamp((t-.55)/1.2,0,1);
-   state.milkFoam=Math.max(state.milkFoam,pk);state.milkQ=A.q;
+   state.milkFoam=Math.max(state.milkFoam,pk);state.milkQ=A.q;rebuildLiquid();
    var surfW=GLASS_Y+surfaceY()+state.milkFoam*.14;
    setMilkStream(.16,3.56,.3,rand(-.06,.06),surfW,rand(-.06,.06));
    rippleAmp=Math.max(rippleAmp,.35);foamAmp=1;
@@ -3253,7 +3380,7 @@ newOrder();rebuildLiquid();refreshName();
 var G={day:1,cupsToday:0,dayScores:[],xp:0,level:1,totalStars:0,perfect:0,
  sealedCups:0,shakenCups:0,pearlCups:0,earned:0,bestStreak:0,overflowCups:0,
  winterCups:0,shakerCups:0,milkCups:0,
- upgrades:{pour:0,patience:0,tip:0,seal:0,decor:0},
+ upgrades:{pour:0,patience:0,tip:0,seal:0,decor:0,ai:0},rankedCoins:0,rankedMode:false,
  tasksClaimed:{},achDone:{},daily:null,tutSeen:false};
 function todayStr(){var d=new Date();return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate();}
 function freshDaily(){return {date:todayStr(),served:0,perfect:0,sealed:0,earned:0,pearl:0,shaken:0,free:0,winter:0,shaker:0,milk:0};}
@@ -3412,12 +3539,15 @@ newOrder=function(){
  state.patience=1;lastOrderSig='';updateOrderUI();};
 /* 升級效果 */
 function applyUpgrades(){
+ var aiLv=(G.upgrades&&G.upgrades.ai)||0;state.aiLevel=aiLv;
+ var aiSub=$('aiShakeSub');
+ if(aiSub)aiSub.textContent=aiLv>0?'Lv.'+aiLv+'・一鍵自動搖勻 +'+aiLv+' 分':'尚未購買・去商店升級';
  state.pourMul=1+G.upgrades.pour*.18;
  state.tipMul=1+G.upgrades.tip*.12+G.upgrades.decor*.08;
  state.sealBonus=G.upgrades.seal*2;
  state.patienceMax=Math.max(55,155-(G.day-1)*13)+G.upgrades.patience*16;}
 function refreshHUD(){
- $('coins').textContent=state.coins;$('done').textContent=state.done;
+ $('coins').textContent=coinText();$('done').textContent=state.done;
  $('streak').textContent=state.streak;
  $('dayTitle').textContent='第 '+G.day+' 天營業 · '+G.cupsToday+'/'+dayTarget()+' 杯';
  var pips='';for(var i=0;i<dayTarget();i++)
@@ -3426,8 +3556,8 @@ function refreshHUD(){
  var need=G.level*100;
  $('xpFill').style.width=clamp(G.xp/need*100,0,100)+'%';
  $('xpText').textContent='店長 Lv.'+G.level+' · 經驗 '+G.xp+'/'+need;
- var got=dex.filter(function(e){return e.count>0;}).length;
- $('msDay').textContent='第 '+G.day+' 天';$('msCoins').textContent=state.coins;
+ var got=dexGotCount();
+ $('msDay').textContent='第 '+G.day+' 天';$('msCoins').textContent=coinText();
  $('msStars').textContent=G.totalStars;$('msDex').textContent=got+'/'+dex.length;
  $('btnPlaySub').textContent='第 '+G.day+' 天 · 目標 '+dayTarget()+' 杯 · 已完成 '+G.cupsToday+' 杯';
  var dm2=$('dayMini');if(dm2)dm2.textContent='第 '+G.day+' 天 · '+G.cupsToday+'/'+dayTarget()+' 杯 · Lv.'+G.level;
@@ -3457,6 +3587,9 @@ $('sheetBody').addEventListener('click',function(e){
  else if(act==='nextDay')nextDay();
  else if(act==='close')closeSheet();
  else if(act==='buy')buyUpgrade(arg);
+ else if(act==='toggleRanked'){toggleRankedMode();
+  if(currentSheet==='shop')showShop();
+  else if(currentSheet==='board')showLeaderboard();}
  else if(act==='claimTask')claimTask(arg);
  else if(act==='tut')showTutorial(+arg);
  else if(act==='tutDone'){G.tutSeen=true;closeSheet();floatText('教學完成，開始營業！',50,30,24);}
@@ -3488,24 +3621,28 @@ var UPGRADES=[
  {id:'patience',name:'人氣招牌',icon:'招',color:'#3a9a83',base:100,desc:'客人耐心 +16 秒/級，慢慢調也沒關係。'},
  {id:'tip',name:'金牌服務',icon:'金',color:'#d9a83c',base:150,desc:'每杯金幣 +12%/級，小費滾滾來。'},
  {id:'seal',name:'青馨符泉封膜升級',icon:'封',color:'#2e7d6b',base:130,desc:'封膜加分 +2 分/級，膜更漂亮更牢。'},
- {id:'decor',name:'店面裝潢',icon:'店',color:'#b07fe8',base:180,desc:'每杯金幣 +8%/級，客人拍照打卡更開心。'}];
+ {id:'decor',name:'店面裝潢',icon:'店',color:'#b07fe8',base:180,desc:'每杯金幣 +8%/級，客人拍照打卡更開心。'},
+ {id:'ai',name:'AI搖飲料機',icon:'AI',color:'#2c5a7a',base:300,
+  desc:'一鍵自動搖勻：等級越高搖越快、出杯品質加分越多（Lv.5 約 0.5 秒搖好、+5 分）。在「搖勻・完成」或點場景裡的機器使用。'}];
 function upgradeCost(u){return Math.round(u.base*Math.pow(1.85,G.upgrades[u.id]));}
 function showShop(){
- var html='<p>金幣 <b style="color:#ffd166;font-size:19px">金幣 '+state.coins+'</b>　升級立刻生效，存檔碼會一起保存。</p>';
+ var html='<p>金幣 <b style="color:#ffd166;font-size:19px">金幣 '+coinText()+'</b>　升級立刻生效，存檔碼會一起保存。</p>'+
+  (isAdmin?'<p>管理員：全部升級已解鎖、金幣無限，買東西不扣錢。排行榜算的是另外的上榜金幣（目前 '+rankedCoins()+'），只算賺到的。</p>'+
+   '<div class="sheetBtns"><button data-act="toggleRanked">切換上榜模式（目前'+(G.rankedMode?'開：顯示上榜金幣':'關：顯示無限')+'）</button></div>':'');
  UPGRADES.forEach(function(u){
   var lv=G.upgrades[u.id],max=lv>=5,cost=upgradeCost(u);
   var pips='';for(var i=0;i<5;i++)pips+='<i class="'+(i<lv?'on':'')+'"></i>';
   html+='<div class="itemRow"><div class="ic" style="background:'+u.color+'">'+u.icon+'</div>'+
    '<div class="tx"><b>'+u.name+' Lv.'+lv+'</b><p>'+u.desc+'</p><div class="lvlPips">'+pips+'</div></div>'+
    (max?'<span class="claimedTag">已滿級</span>':
-    '<button class="buyBtn '+(state.coins>=cost?'btnMain':'')+'" data-act="buy" data-arg="'+u.id+'"'+
-    (state.coins<cost?' disabled':'')+'>金幣 '+cost+'<br>升級</button>')+'</div>';});
+    '<button class="buyBtn '+(canAfford(cost)?'btnMain':'')+'" data-act="buy" data-arg="'+u.id+'"'+
+    (canAfford(cost)?'':' disabled')+'>金幣 '+cost+'<br>'+(isAdmin?'升級（不扣錢）':'升級')+'</button>')+'</div>';});
  openSheet('商店升級',html,'shop');}
 function buyUpgrade(id){
  var u=UPGRADES.filter(function(x){return x.id===id;})[0];
  var cost=upgradeCost(u);
- if(state.coins<cost||G.upgrades[id]>=5)return;
- state.coins-=cost;G.upgrades[id]++;applyUpgrades();refreshHUD();
+ if(!canAfford(cost)||G.upgrades[id]>=5)return;
+ spendCoins(cost);G.upgrades[id]++;applyUpgrades();refreshHUD();
  unlockSnd();confetti(26);floatText(u.name+' Lv.'+G.upgrades[id]+'！',50,26,28);
  showShop();}
 /* 每日任務 */
@@ -3544,7 +3681,7 @@ function showTasks(){
 function claimTask(id){
  var t=dailyTasks().filter(function(x){return x.id===id;})[0];
  if(!t||G.tasksClaimed[id]||(G.daily[t.key]||0)<t.target)return;
- G.tasksClaimed[id]=true;state.coins+=t.reward;refreshHUD();
+ G.tasksClaimed[id]=true;addCoins(t.reward);refreshHUD();
  unlockSnd();confetti(34);floatText('任務完成 金幣 +'+t.reward,50,26,28);
  showTasks();}
 /* 成就 */
@@ -3576,7 +3713,7 @@ function checkAchievements(){
  var newly=[];
  ACHS.forEach(function(a){
   if(!G.achDone[a.id]&&a.val()>=a.target){
-   G.achDone[a.id]=true;state.coins+=a.reward;newly.push(a);}});
+   G.achDone[a.id]=true;addCoins(a.reward);newly.push(a);}});
  if(newly.length){refreshHUD();}
  return newly;}
 function showAch(){
@@ -3596,6 +3733,7 @@ var TUT=[
  {icon:'料',color:'#3a9a83',title:'加配料與冰塊',text:'珍珠椰果會緩緩沉底，檸檬薄荷浮在液面，冰塊約九成浸入。布丁是撕開封膜整顆滑下來，搖勻或攪拌後會攪爛成碎布丁。每杯飲料都會自動取名字。'},
  {icon:'泡',color:'#c98a4b',title:'打奶泡：綠色區間按停止',text:'先倒茶進杯子（至少一成半滿），到「搖勻・完成」按「打奶泡」。畫面會跳出一張打奶泡卡：上面是綿密程度條，中後段有一塊綠色區間，下面有一顆很大的「停止」按鈕。指針還沒進綠色區間先不要停（太早是粗泡）；指針一進綠色區間、按鈕變綠寫「現在停止」時，立刻按那顆大按鈕，奶泡最綿密、拉花最漂亮；拖太久會過燙變薄。停好之後奶泡會自動拉花倒進杯子。'},
  {icon:'封',color:'#2e7d6b',title:'雪克杯、封膜、出杯',text:'冰飲可以倒進雪克杯，蓋上搖勻再倒回來（熱飲不行，會噴）。也能直接搖杯子、攪拌、插吸管、封膜。準備好按綠色「出杯」看評分。'},
+ {icon:'AI',color:'#2c5a7a',title:'AI搖飲料機與聊天室',text:'商店可以買「AI搖飲料機」並升級：買了之後到「搖勻・完成」按一下就自動搖勻，等級越高搖越快、出杯品質加分越多，也可以直接點場景裡那台機器。主選單和聊天室會顯示現在誰在玩，排行榜上綠點就是在線上的人。聊天室手機上是全螢幕，打完字按大顆「送出」或鍵盤送出都可以。'},
  {icon:'店',color:'#b07fe8',title:'經營你的店、保存進度',text:'每天完成目標杯數進入下一天，客人會越來越挑、耐心越來越短。用金幣在商店升級設備，做每日任務和成就賺更多，收集飲料圖鑑。進度保存：主選單「設定・存檔」按「產生並複製存檔碼」，把那串碼存好，換手機或重開時貼回去按「讀取存檔」就接續。排行榜與紀錄都在雲端，開啟遊戲就自動同步，大家互相看到暱稱、金幣、杯數和等級。'}];
 function showTutorial(step){
  step=clamp(step||0,0,TUT.length-1);
@@ -3645,7 +3783,7 @@ function showSettings(){
   curPR=maxPR;renderer.setPixelRatio(curPR);renderer.setSize(innerWidth,innerHeight);
   setStatus('畫質已調整');};}
 function saveData(){
- return {v:1,coins:state.coins,done:state.done,streak:state.streak,G:G,
+ return {v:1,coins:boardCoins(),done:state.done,streak:state.streak,G:G,
   dex:dex.map(function(e){return {tea:e.tea,tops:e.tops,rarity:e.rarity,
    name:e.name,count:e.count,sealedCount:e.sealedCount,custom:e.custom};})};}
 function exportSave(){
@@ -3666,6 +3804,9 @@ function applySaveData(data){
    return clamp(num(v,0),0,100);}):[];
   if(dg.upgrades)Object.keys(G.upgrades).forEach(function(k){
    G.upgrades[k]=clamp(num(dg.upgrades[k],0),0,5);});
+  G.rankedCoins=(dg.rankedCoins!==undefined&&dg.rankedCoins!==null)?
+   num(dg.rankedCoins,state.coins):state.coins;
+  G.rankedMode=!!dg.rankedMode;
   G.tasksClaimed={};G.achDone={};
   if(dg.tasksClaimed)Object.keys(dg.tasksClaimed).forEach(function(k){
    if(/^[a-z]+$/.test(k))G.tasksClaimed[k]=true;});
@@ -3695,7 +3836,7 @@ function applySaveData(data){
     if(found){found.count=s.count|0;found.sealedCount=s.sealedCount|0;}
     else if(s.custom)dex.push({tea:s.tea,tops:s.tops,rarity:s.rarity,
      name:s.name,count:s.count|0,sealedCount:s.sealedCount|0,custom:true});});}
-  applyUpgrades();refreshHUD();newOrder();updateOrderUI();
+  applyUpgrades();if(isAdmin)applyAdminPerks();refreshHUD();newOrder();updateOrderUI();
   return true;}
 function importSave(){
  try{
@@ -3711,7 +3852,7 @@ function resetSave(btn){
  G={day:1,cupsToday:0,dayScores:[],xp:0,level:1,totalStars:0,perfect:0,
   sealedCups:0,shakenCups:0,pearlCups:0,earned:0,bestStreak:0,overflowCups:0,
   winterCups:0,shakerCups:0,milkCups:0,
-  upgrades:{pour:0,patience:0,tip:0,seal:0,decor:0},
+  upgrades:{pour:0,patience:0,tip:0,seal:0,decor:0,ai:0},rankedCoins:0,rankedMode:false,
   tasksClaimed:{},achDone:{},daily:freshDaily(),tutSeen:false};
  for(var i=dex.length-1;i>=0;i--)if(dex[i].custom)dex.splice(i,1);
  dex.forEach(function(e){e.count=0;e.sealedCount=0;});
@@ -3720,7 +3861,7 @@ function resetSave(btn){
  closeSheet();showMenu();floatText('進度已重置，重新開店',50,26,24);}
 /* ===== 雲端同步:預設已綁培根的專案,玩家不用填 ===== */
 var FB_ENV_KEY='baconTeaFirebaseEnv',FB_PID_KEY='baconTeaPlayerId',NICK_KEY='baconTeaNickname',LOCAL_BOARD_KEY='baconTeaLocalBoard';
-/* 預設雲端設定:培根的專案,僅 leaderboard/saves 公開讀寫。
+/* 預設雲端設定:培根的專案,雲端規則已收緊(存檔不可列全部、刪除與封鎖僅管理員)。
    所有玩家開啟就自動走雲端排行榜/紀錄同步。 */
 var DEFAULT_FB_ENV={apiKey:'AIzaSyBr9BCczdDDK5E4wLDZfz6MQj1px12lJMU',
  authDomain:'bacon-drink-game.firebaseapp.com',
@@ -3748,6 +3889,27 @@ var fbUid=null,fbUserName='',fbEmail='',isAdmin=false,fbIdToken='';
 var ADMIN_EMAILS=['colacat878787@gmail.com','koshiryu1212@gmail.com',
  'max586729@smail.ilc.edu.tw'];
 var DEFAULT_NAME='培根茶飲店長';
+function updateRankedBtn(){
+ var b=$('btnRanked');if(!b)return;
+ b.classList.toggle('show',!!isAdmin);
+ b.firstChild.textContent='上榜模式：'+((typeof G!=='undefined'&&G&&G.rankedMode)?'開':'關');
+ var sub=$('rankedSub');
+ if(sub)sub.textContent=(typeof G!=='undefined'&&G&&G.rankedMode)?
+  '顯示上榜金幣 '+rankedCoins()+'，花錢一樣不扣（無限金錢）':
+  '金幣顯示無限，上榜金幣另外算（目前 '+rankedCoins()+'）';}
+function toggleRankedMode(){
+ if(!isAdmin){floatText('只有管理員能切上榜模式',50,26,22,'#ff9d8a');return;}
+ G.rankedMode=!G.rankedMode;updateRankedBtn();refreshHUD();cloudDirty=true;
+ floatText(G.rankedMode?'上榜模式開：顯示上榜金幣，花錢一樣不扣':
+  '上榜模式關：金幣顯示無限',50,26,24);beepSnd(1568,.14,.08);}
+function applyAdminPerks(){
+ if(!isAdmin)return;
+ if(typeof G!=='undefined'&&G){
+  if(!G.upgrades)G.upgrades={pour:0,patience:0,tip:0,seal:0,decor:0,ai:0};
+  Object.keys(G.upgrades).forEach(function(k){G.upgrades[k]=5;});
+  if(G.rankedCoins===undefined||G.rankedCoins===null)G.rankedCoins=state.coins;
+  applyUpgrades();}
+ updateRankedBtn();refreshHUD();}
 var myIp='',isBanned=false;
 var bansData={accounts:{},ips:{},names:{}};
 function fbPlayerId(){if(fbUid)return fbUid;var id=null;
@@ -3777,9 +3939,9 @@ function setNickname(raw){
  floatText('暱稱已儲存：'+name,50,26,24);beepSnd(1568,.14,.08);
  if(typeof chatOnNameReady==='function')chatOnNameReady();
  return true;}
-function boardRow(){return {name:fbName()||'（未取暱稱）',coins:state.coins,cups:state.done,
+function boardRow(){return {name:fbName()||'（未取暱稱）',coins:boardCoins(),cups:state.done,
  level:G.level,day:G.day,totalStars:G.totalStars,
- dexCount:dex.filter(function(e){return e.count>0;}).length,updatedAt:Date.now()};}
+ dexCount:dexGotCount(),updatedAt:Date.now()};}
 function saveLocalBoard(){try{localStorage.setItem(LOCAL_BOARD_KEY,
  JSON.stringify(boardRow()));}catch(e){}}
 function localBoardRow(){var cur=boardRow(),stored=null;
@@ -3787,9 +3949,12 @@ function localBoardRow(){var cur=boardRow(),stored=null;
  if(stored&&(+stored.cups||0)>cur.cups){stored.name=cur.name;return stored;}
  saveLocalBoard();return cur;}
 function boardRowHtml(r,i,isMe){
+ var on=isMe||isOnlinePid(r.id);
  return '<div class="itemRow"><div class="ic" style="background:'+
   (i===0?'#d9a83c':i===1?'#9aa7b1':i===2?'#b07a45':'#3a9a83')+'">'+(i+1)+'</div>'+
-  '<div class="tx"><b>'+esc(r.name)+(isMe?'（你）':'')+'</b>'+
+  '<div class="tx"><b><span class="'+(on?'onDot':'offDot')+'"></span>'+
+  esc(r.name)+(isMe?'（你）':'')+'</b> '+
+  '<span class="'+(on?'onTag':'offTag')+'">'+(on?'在線上':'離線')+'</span>'+
   '<p>金幣 '+(+r.coins||0)+' · 完成 '+(+r.cups||0)+' 杯 · 店長 Lv.'+(+r.level||1)+
   ' · 第 '+(+r.day||1)+' 天 · 星星 '+(+r.totalStars||0)+
   ' · 圖鑑 '+(+r.dexCount||0)+' 款</p></div></div>';}
@@ -3821,8 +3986,8 @@ function fbUpload(manual){
  if(fbBusy)return Promise.resolve(false);
  fbBusy=true;
  var payload={data:saveData(),name:fbName(),updatedAt:Date.now(),ip:myIp||'',
-  coins:state.coins,cups:state.done,level:G.level,day:G.day,totalStars:G.totalStars,
-  dexCount:dex.filter(function(e){return e.count>0;}).length};
+  coins:boardCoins(),cups:state.done,level:G.level,day:G.day,totalStars:G.totalStars,
+  dexCount:dexGotCount()};
  var pid=fbPlayerId();
  return fbFetch('saves/'+pid,'PUT',payload).then(function(){
   /* 沒取暱稱就不上排行榜,順手清掉自己以前的預設名紀錄 */
@@ -3900,7 +4065,8 @@ function showLeaderboard(){
    'board');
   return;}
  openSheet('雲端排行榜','<span class="boardBadge cloud">雲端排行</span><p>讀取中…</p>','board');
- fbFetch('leaderboard','GET').then(function(data){
+ Promise.all([fbFetch('leaderboard','GET'),fetchPresence()]).then(function(res){
+  var data=res[0];
   var rows=[],pid=fbPlayerId();
   if(data)Object.keys(data).forEach(function(k){
    var r=data[k]||{};
@@ -3913,8 +4079,13 @@ function showLeaderboard(){
   rows.sort(function(a,b){return b.coins-a.coins||b.cups-a.cups||
    b.totalStars-a.totalStars;});
   rows=rows.slice(0,20);
+  var onN=onlineList().length;
   var html='<span class="boardBadge cloud">雲端排行</span>'+
-   '<p>依金幣排名，出杯、升級後會自動同步到雲端排行榜。</p>'+
+   '<p>依金幣排名，出杯、升級後會自動同步到雲端排行榜。'+
+   '綠點是在線上，現在共 '+onN+' 人在玩。</p>'+
+   (isAdmin?'<p>管理員上榜金幣另外算（目前 '+rankedCoins()+'），'+
+    '花錢不扣、無限金錢；上榜模式目前'+(G.rankedMode?'開':'關')+'。</p>'+
+    '<div class="sheetBtns"><button data-act="toggleRanked">切換上榜模式</button></div>':'')+
    (hasNick()?'':'<p>你還沒取暱稱，所以不會出現在排行榜。回主選單取個暱稱就會上榜。</p>');
   rows.forEach(function(r,i){html+=boardRowHtml(r,i,r.id===pid);});
   html+='<div class="sheetBtns"><button data-act="openSettings">設定</button>'+
@@ -4149,7 +4320,62 @@ function admCleanupDefault(btn){
   return fbFetch('leaderboard/'+id,'DELETE');}))
   .then(function(){admDone('已清除 '+ids.length+' 筆預設名紀錄');})
   .catch(admFail);}
-/* ===== 即時聊天室:所有玩家即時同步,面板佔操作欄位置不擋杯 ===== */
+/* ===== 線上狀態:進遊戲就報到,定時心跳,看得到現在誰在玩 ===== */
+var presenceData={};
+function presenceName(){
+ var n=(typeof chatName==='function')?chatName():'';
+ return n||'未取暱稱的店長';}
+function onlineList(){
+ var now=Date.now();
+ return Object.keys(presenceData||{}).map(function(k){
+  var r=presenceData[k]||{};
+  return {id:k,name:String(r.name||'店長').slice(0,16),
+   at:+r.at||0,admin:!!r.admin};})
+  .filter(function(x){return now-x.at<50000;})
+  .sort(function(a,b){return (b.admin-a.admin)||(b.at-a.at);});}
+function isOnlinePid(id){
+ if(id&&id===fbPlayerId())return true;
+ var r=id&&presenceData?presenceData[id]:null;
+ return !!(r&&Date.now()-(+r.at||0)<50000);}
+function renderOnline(){
+ var list=onlineList(),mine=fbPlayerId();
+ var names=list.map(function(x){
+  return '<span class="onDot"></span>'+esc(x.name)+
+   (x.id===mine?'（你）':'')+(x.admin?'（管理員）':'');}).join('　');
+ var oc=$('onlineCount'),on=$('onlineNames');
+ if(oc)oc.textContent='現在 '+list.length+' 人在玩';
+ if(on)on.innerHTML=list.length?names:'還沒有人上線，開店等客人來';
+ var cc=$('chatOnlineCount'),cn=$('chatOnlineNames');
+ if(cc)cc.textContent='現在 '+list.length+' 人在玩';
+ if(cn)cn.innerHTML=names;
+ var cm=$('chatMode');
+ if(cm&&!chatUnread)cm.textContent='現在 '+list.length+' 人在玩・跟其他店長即時聊天';}
+function presenceBeat(){
+ if(!fbReady()||(isBanned&&!isAdmin))return;
+ var body={name:presenceName(),at:Date.now()};
+ if(isAdmin)body.admin=true;
+ presenceData[fbPlayerId()]=body;renderOnline();
+ fbFetch('presence/'+fbPlayerId(),'PUT',body).catch(function(){});}
+function fetchPresence(){
+ if(!fbReady()){renderOnline();return Promise.resolve(presenceData);}
+ return fbFetch('presence','GET').then(function(d){
+  presenceData=d||{};
+  if(!presenceData[fbPlayerId()]){
+   var me={name:presenceName(),at:Date.now()};
+   if(isAdmin)me.admin=true;
+   presenceData[fbPlayerId()]=me;}
+  renderOnline();return presenceData;
+ }).catch(function(){renderOnline();return presenceData;});}
+presenceBeat();fetchPresence();
+setInterval(presenceBeat,15000);
+setInterval(fetchPresence,10000);
+document.addEventListener('visibilitychange',function(){
+ if(!document.hidden){presenceBeat();fetchPresence();}});
+addEventListener('pagehide',function(){
+ try{fetch(fbBase()+'/presence/'+fbPlayerId()+'.json',
+  {method:'DELETE',keepalive:true});}catch(e){}});
+
+/* ===== 即時聊天室:所有玩家即時同步,手機全螢幕大面板 ===== */
 var chatMsgs={},chatOpen=false,chatUnread=0,chatES=null,chatLoaded=false,
  chatAnnounced=false,chatLastSend=0,chatSending=false,chatPollTimer=null,
  chatPruneAt=0,chatReconnectTimer=null;
@@ -4181,7 +4407,8 @@ function chatBadgeUpdate(){var b=$('chatBadge');
  if(b){b.textContent=chatUnread>99?'99+':String(chatUnread);
   b.classList.toggle('show',chatUnread>0);}
  var cm=$('chatMode');
- if(cm)cm.textContent=chatUnread>0?'有 '+chatUnread+' 則新訊息':'跟其他店長即時聊天';}
+ if(cm)cm.textContent=chatUnread>0?'有 '+chatUnread+' 則新訊息':
+  '現在 '+onlineList().length+' 人在玩・跟其他店長即時聊天';}
 function chatMsgHtml(key,m){
  if(m.sys)return '<div class="chatSys"><span>'+esc(m.name||'店長')+' '+
   esc(m.text||'進來了')+' · '+chatTime(m.at)+'</span></div>';
@@ -4190,8 +4417,11 @@ function chatMsgHtml(key,m){
   '<span class="chatName">'+esc(m.name||'店長')+(me?'（你）':'')+'</span>'+
   (m.admin?'<span class="chatAdmin">管理員</span>':'')+
   '<span>'+chatTime(m.at)+'</span></div>'+
-  '<div class="chatBubble">'+esc(m.text||'')+'</div>';
- if(isAdmin)html+='<div class="chatAdmBtns">'+
+  '<div class="chatBubble'+(m._pending?' pending':'')+(m._failed?' failed':'')+'"'+
+  (m._failed?' data-chat-retry="'+escAttr(key)+'"':'')+'>'+esc(m.text||'')+'</div>'+
+  (m._pending?'<div class="chatSendState">送出中…</div>':
+   m._failed?'<div class="chatSendState bad">送出失敗，點訊息重送</div>':'');
+ if(isAdmin&&!m._pending&&!m._failed)html+='<div class="chatAdmBtns">'+
   '<button class="btnDanger" data-chat-act="del" data-key="'+escAttr(key)+'">刪除訊息</button>'+
   (!me&&!m.admin?'<button class="btnBan" data-chat-act="ban" data-key="'+
    escAttr(key)+'">封鎖發言者</button>':'')+'</div>';
@@ -4217,6 +4447,9 @@ function chatCountNew(newMsgs){
 function chatReplaceAll(data){
  var next=data||{};
  if(chatLoaded)chatCountNew(next);
+ Object.keys(chatMsgs).forEach(function(k){
+  var m=chatMsgs[k];
+  if(m&&(m._pending||m._failed))next[k]=m;});
  chatMsgs=next;chatLoaded=true;renderChat(false);}
 function chatApplyPut(path,data){
  var parts=String(path||'/').split('/').filter(function(s){return s;});
@@ -4285,14 +4518,22 @@ function chatConnect(){
   chatSetState('連線中斷，重新連線中…',false);chatStartPoll();
   /* 連線被伺服器關掉時不會自己重連,手動再接一次 */
   if(chatES&&chatES.readyState===2)drop();};}
+var chatHintTimer=null;
+function chatShowHint(msg,bad,ms){
+ var h=$('chatHint');if(!h)return;
+ h.textContent=msg||'';h.className=msg?'show'+(bad?' bad':''):'';
+ clearTimeout(chatHintTimer);
+ if(msg&&ms)chatHintTimer=setTimeout(function(){
+  h.textContent='';h.className='';},ms);}
 function chatRefreshWho(rerender){
  var name=chatName(),banned=isBanned&&!isAdmin;
  var box=$('chatNickBox');if(box)box.classList.toggle('show',!name&&!banned);
  var inp=$('chatInput'),send=$('chatSend'),who=$('chatWho');
- if(inp){inp.disabled=!name||banned;
+ /* 輸入框與送出鈕永遠能按:沒暱稱/被封鎖時按了會跳提示,不會沒反應 */
+ if(inp){inp.disabled=false;
   inp.placeholder=banned?'已被封鎖，無法發言':
    !name?'先取暱稱才能發言':'跟其他店長聊聊…';}
- if(send)send.disabled=!name||banned;
+ if(send)send.disabled=false;
  if(who)who.innerHTML=banned?'這個帳號已被封鎖，無法在聊天室發言。':
   name?'你以 <b>'+esc(name)+'</b> 發言'+(isAdmin?'（管理員）':'')+
    '，所有玩家都看得到。':
@@ -4307,18 +4548,23 @@ function chatAnnounce(){
  chatFetch('chat','POST',msg).then(function(r){
   if(r&&r.name&&!chatMsgs[r.name]){chatMsgs[r.name]=msg;renderChat(true);}
  }).catch(function(){chatAnnounced=false;});}
-function chatOnNameReady(){chatRefreshWho();
+function chatOnNameReady(){chatRefreshWho();presenceBeat();fetchPresence();
  if(chatOpen)chatAnnounce();}
 function chatViewport(){
- /* 手機鍵盤跳出時把面板往上推,輸入框不被鍵盤擋住 */
+ /* 手機鍵盤跳出時面板縮到鍵盤上方,輸入框與送出鈕永遠看得到 */
  var p=$('chatPanel');if(!p)return;
  if(!window.visualViewport||!chatOpen){
-  p.style.bottom='';p.style.maxHeight='';return;}
+  p.style.bottom='';p.style.maxHeight='';p.style.height='';p.style.top='';return;}
  var vv=visualViewport,
-  kb=Math.max(0,innerHeight-vv.height-vv.offsetTop);
- if(kb>60){p.style.bottom=(kb+8)+'px';
+  kb=Math.max(0,innerHeight-vv.height-vv.offsetTop),
+  narrow=innerWidth<=760||innerHeight>innerWidth;
+ if(narrow){
+  p.style.top=vv.offsetTop+'px';p.style.height=vv.height+'px';
+  p.style.bottom='auto';p.style.maxHeight='none';
+  if(kb>60)setTimeout(function(){renderChat(true);},60);
+ }else if(kb>60){p.style.bottom=(kb+8)+'px';
   p.style.maxHeight=Math.max(220,vv.height-16)+'px';}
- else{p.style.bottom='';p.style.maxHeight='';}}
+ else{p.style.bottom='';p.style.maxHeight='';p.style.height='';p.style.top='';}}
 if(window.visualViewport){
  visualViewport.addEventListener('resize',chatViewport);
  visualViewport.addEventListener('scroll',chatViewport);}
@@ -4326,6 +4572,8 @@ function openChat(){audio();
  $('chatPanel').classList.add('show');chatOpen=true;chatViewport();
  chatUnread=0;chatBadgeUpdate();syncPause();
  chatConnect();chatRefreshWho();renderChat(true);chatAnnounce();
+ presenceBeat();fetchPresence();
+ setTimeout(function(){chatViewport();renderChat(true);},90);
  if(chatName()&&!(isBanned&&!isAdmin)&&
   window.matchMedia&&matchMedia('(pointer:fine)').matches)
   setTimeout(function(){$('chatInput').focus();},60);}
@@ -4333,6 +4581,7 @@ function closeChat(){$('chatPanel').classList.remove('show');
  chatOpen=false;chatViewport();syncPause();}
 function toggleChat(){if(chatOpen)closeChat();else openChat();}
 function chatPrune(){
+ if(!isAdmin)return;
  var now=Date.now();
  if(now-chatPruneAt<90000)return;chatPruneAt=now;
  chatFetch('chat','GET',undefined,'shallow=true').then(function(data){
@@ -4342,30 +4591,45 @@ function chatPrune(){
   return Promise.all(old.map(function(k){
    return chatFetch('chat/'+k,'DELETE').catch(function(){});}));
  }).catch(function(){});}
+function chatPost(key,payload){
+ chatFetch('chat','POST',payload).then(function(r){
+  delete chatMsgs[key];
+  if(r&&r.name)chatMsgs[r.name]=payload;
+  renderChat(true);chatShowHint('已送出',false,1600);chatPrune();
+ }).catch(function(){
+  var m=chatMsgs[key];
+  if(m){m._pending=false;m._failed=true;}
+  renderChat(true);
+  chatShowHint('送出失敗，檢查一下網路，點那則訊息可以重送',true,0);});}
+function chatRetry(key){
+ var m=chatMsgs[key];if(!m||!m._failed)return;
+ m._failed=false;m._pending=true;renderChat(true);
+ chatShowHint('重新送出中…',false,0);
+ var payload={name:m.name,text:m.text,at:Date.now(),pid:m.pid};
+ if(m.admin)payload.admin=true;
+ chatPost(key,payload);}
 function chatSend(){
  var inp=$('chatInput');
- if(isBanned&&!isAdmin){checkBan();return;}
+ if(isBanned&&!isAdmin){checkBan();
+  chatShowHint('這個帳號已被封鎖，無法發言',true,0);return;}
  if(!chatName()){chatRefreshWho();
-  floatText('先取個暱稱才能發言',50,26,22,'#ff9d8a');
+  chatShowHint('先取個暱稱才能發言，在上面輸入暱稱按儲存',true,0);
   var ni=$('chatNickInput');if(ni)ni.focus();return;}
  var text=String(inp.value||'').replace(/[\u0000-\u001f\u007f]/g,' ')
   .replace(/\s+/g,' ').trim().slice(0,200);
- if(!text)return;
+ if(!text){chatShowHint('先打點字再送出',true,2200);inp.focus();return;}
  var now=Date.now();
- if(chatSending)return;
- if(now-chatLastSend<700){
-  floatText('說太快了，慢一點',50,26,20,'#ff9d8a');return;}
- chatSending=true;chatLastSend=now;inp.value='';
- var msg={name:chatName(),text:text,at:now,pid:fbPlayerId()};
- if(isAdmin)msg.admin=true;
- chatFetch('chat','POST',msg).then(function(r){
-  chatSending=false;
-  if(r&&r.name&&!chatMsgs[r.name]){chatMsgs[r.name]=msg;renderChat(true);}
-  else renderChat(true);
-  chatPrune();
- }).catch(function(){chatSending=false;
-  if(!inp.value)inp.value=text;
-  floatText('訊息送出失敗，檢查一下網路',50,26,22,'#ff9d8a');});}
+ if(now-chatLastSend<450){
+  chatShowHint('說太快了，慢一點再送',true,2200);return;}
+ chatLastSend=now;inp.value='';
+ var payload={name:chatName(),text:text,at:now,pid:fbPlayerId()};
+ if(isAdmin)payload.admin=true;
+ var key='zz_tmp_'+now+'_'+Math.random().toString(36).slice(2,7);
+ var local=Object.assign({},payload);local._pending=true;
+ chatMsgs[key]=local;renderChat(true);
+ chatShowHint('送出中…',false,0);
+ chatPost(key,payload);
+ inp.focus();}
 function chatAdminDelete(key){
  chatFetch('chat/'+key,'DELETE').then(function(){
   delete chatMsgs[key];renderChat(false);
@@ -4388,7 +4652,10 @@ function chatAdminBan(key){
 $('btnChat').onclick=function(){toggleChat();};
 $('hudChat').onclick=function(){toggleChat();};
 $('chatClose').onclick=function(){audio();closeChat();};
-$('chatSend').onclick=function(){audio();chatSend();};
+$('chatForm').addEventListener('submit',function(e){
+ e.preventDefault();audio();chatSend();});
+$('chatInput').addEventListener('focus',function(){
+ setTimeout(function(){chatViewport();renderChat(true);},120);});
 $('chatInput').addEventListener('keydown',function(e){
  if(e.key==='Enter'&&!e.isComposing&&e.keyCode!==229){
   e.preventDefault();chatSend();}
@@ -4396,12 +4663,15 @@ $('chatInput').addEventListener('keydown',function(e){
   e.target.blur();closeChat();}});
 $('chatNickSave').onclick=function(){audio();
  if(setNickname($('chatNickInput').value)){
-  chatRefreshWho();chatAnnounce();
+  chatShowHint('暱稱儲存好了，可以發言了',false,2600);
+  chatRefreshWho();chatAnnounce();presenceBeat();
   setTimeout(function(){$('chatInput').focus();},60);}};
 $('chatNickInput').addEventListener('keydown',function(e){
  if(e.key==='Enter'&&!e.isComposing&&e.keyCode!==229){
   e.preventDefault();$('chatNickSave').click();}});
 $('chatList').addEventListener('click',function(e){
+ var retry=e.target.closest('[data-chat-retry]');
+ if(retry){audio();chatRetry(retry.dataset.chatRetry);return;}
  var b=e.target.closest('[data-chat-act]');if(!b||!isAdmin)return;
  audio();
  var act=b.dataset.chatAct,key=b.dataset.key;
@@ -4444,10 +4714,11 @@ function gEnsureAuth(){
 function gUpdateUI(){
  var t=$('btnGoogleText'),h=$('googleHint');if(!t)return;
  var ba=$('btnAdmin');if(ba)ba.classList.toggle('show',isAdmin);
+ updateRankedBtn();
  if(fbUid){t.textContent='已登入：'+(fbUserName||'Google 帳號')+
    (isAdmin?'（管理員）':'')+'（點此登出）';
   if(h)h.textContent=isAdmin?
-   '管理員權限已啟用，主選單有「管理面板」，可以管理帳號、封鎖 IP、刪除排行榜紀錄。':
+   '管理員權限已啟用：全部升級與圖鑑已解鎖、金幣無限（上榜金幣另外算，可切上榜模式），主選單有「管理面板」。':
    '進度會自動存到雲端存檔，換裝置登入同一個帳號就能接續。';}
  else{t.textContent='用 Google 登入';
   if(h)h.textContent='登入後進度存到雲端存檔，換裝置也能接續；不登入也能玩。';}}
@@ -4463,7 +4734,8 @@ function gOnUser(user){
  gUpdateUI();checkBan();
  if(typeof chatRefreshWho==='function'){chatRefreshWho(true);
   if(chatOpen)chatAnnounce();}
- if(isAdmin)floatText('管理員權限已啟用',50,20,24);
+ if(typeof presenceBeat==='function'){presenceBeat();fetchPresence();}
+ if(isAdmin){applyAdminPerks();floatText('管理員權限已啟用：全部解鎖・無限金錢',50,20,24);}
  if(user&&fbUid!==wasUid){
   if(fbUserName&&!nickName()&&fbUserName.trim()!==DEFAULT_NAME){
    var gn=fbUserName.trim().slice(0,16);
@@ -4533,7 +4805,7 @@ $('serve').addEventListener('click',function(){
  if(!snap.free&&snap.order&&snap.order.special){
   var sp=snap.order.special;
   var ok=(sp==='seal'&&snap.sealed)||(sp==='shake'&&snap.shaken)||(sp==='straw'&&snap.straw);
-  if(ok){score=Math.min(100,score+5);gain+=15;state.coins+=15;
+  if(ok){score=Math.min(100,score+5);gain+=15;addCoins(15);
    extra.push(['特殊需求達成（'+({seal:'封膜',shake:'搖勻',straw:'吸管'}[sp])+'）','+5 分 · 金幣+15','plus']);}
   else{score=Math.max(0,score-5);
    extra.push(['特殊需求沒做到（'+({seal:'封膜',shake:'搖勻',straw:'吸管'}[sp])+'）','-5 分','minus']);}}
@@ -4563,7 +4835,7 @@ $('serve').addEventListener('click',function(){
  var xpGain=Math.max(4,Math.round(score/4))+(snap.free?0:6);
  G.xp+=xpGain;var leveled=false;
  while(G.xp>=G.level*100){G.xp-=G.level*100;G.level++;leveled=true;
-  state.coins+=50;gain+=50;}
+  addCoins(50);gain+=50;}
  var newAch=checkAchievements();
  refreshHUD();
  pendingDayDone=!snap.free&&G.cupsToday>=dayTarget();
@@ -4605,7 +4877,7 @@ function showDayComplete(){
   Math.round(G.dayScores.reduce(function(a,b){return a+b;},0)/G.dayScores.length):0;
  var starsN=avg>=88?5:avg>=76?4:avg>=60?3:avg>=42?2:1;
  var bonus=60+starsN*40+G.day*15;
- state.coins+=bonus;G.earned+=bonus;G.totalStars+=starsN;
+ addCoins(bonus);G.earned+=bonus;G.totalStars+=starsN;
  var newAch=checkAchievements();refreshHUD();
  var starsHtml='';
  for(var i=0;i<5;i++)starsHtml+='<span class="'+(i<starsN?'':'off')+'">★</span>';
@@ -4634,7 +4906,7 @@ function nextDay(){
  floatText('第 '+G.day+' 天營業開始！',50,26,34);
  setStatus('第 '+G.day+' 天：目標 '+dayTarget()+' 杯，客人更挑了');}
 /* 主選單 */
-function showMenu(){refreshHUD();var inp=$('nickInput');
+function showMenu(){refreshHUD();presenceBeat();fetchPresence();var inp=$('nickInput');
  if(inp&&document.activeElement!==inp)inp.value=nickName();
  var bm=$('boardMode');if(bm)bm.textContent=fbReady()?
   '雲端排行':'本機排行（雲端未連上）';
@@ -4663,6 +4935,7 @@ $('btnTut').onclick=function(){audio();showTutorial(0);};
 $('btnSet').onclick=function(){audio();showSettings();};
 $('btnBoard').onclick=function(){audio();showLeaderboard();};
 $('btnAdmin').onclick=function(){audio();showAdmin();};
+$('btnRanked').onclick=function(){audio();toggleRankedMode();};
 $('hudMenu').onclick=function(){audio();showMenu();};
 $('hudShop').onclick=function(){audio();showShop();};
 $('hudTasks').onclick=function(){audio();showTasks();};
@@ -4749,7 +5022,10 @@ function animate(){
   if(Math.random()<dt*3.2)swish(rand(-.6,.6),.11);
   if(shakeT<=0){cupGroup.position.set(0,GLASS_Y,0);cupGroup.rotation.z=0;
    var mashedS=mashPuddings();if(!mashedS)blendLayers();state.shaken=true;state.milkFoam*=.3;
-   setStatus(mashedS?'搖勻了！布丁攪爛成碎塊混進飲料':'搖勻了！顏色融合成一體');refreshName();}}
+   if(aiShaking){state.aiShaken=true;aiShaking=false;
+    setStatus('AI搖飲料機搖好了，泡沫細緻、顏色均勻');}
+   else setStatus(mashedS?'搖勻了！布丁攪爛成碎塊混進飲料':'搖勻了！顏色融合成一體');
+   refreshName();}}
  if(stirT>0){stirT-=dt;var a=time*7;
   spoon.position.set(Math.cos(a)*.42,.55,Math.sin(a)*.42);
   spoon.rotation.z=Math.cos(a)*.2;spoon.rotation.x=Math.sin(a)*.2;
