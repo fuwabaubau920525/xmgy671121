@@ -96,6 +96,12 @@ body.panel-collapsed #tabs,body.panel-collapsed .page,body.panel-collapsed .page
 .dexDot.d-mint{background:#2e7d32}.dexDot.d-strawberry{background:#c81e3a}
 .dexDot.d-coconut,.dexDot.d-aloe{background:#fff}
 .dexDot.d-pudding{background:#f2c14e}
+.dexDot.d-taroball{background:#b08ac8}.dexDot.d-sweetpotato{background:#f0a83c}
+.dexDot.d-fenguo{background:#f2c84a}.dexDot.d-aiyu{background:#f7e8a8}
+.dexDot.d-grassjelly{background:#241612}.dexDot.d-agar{background:#fdf6e3}
+.dexDot.d-cheesecap{background:#fdf3dc}.dexDot.d-oreo{background:#2a1c12}
+.dexDot.d-redbeans{background:#8a2432}.dexDot.d-mungbean{background:#7a9a3c}
+.dexDot.d-peanut{background:#e8d0a8}.dexDot.d-taropaste{background:#c8a8d8}
 .dexName{font-weight:900;font-size:15px;line-height:1.3;min-height:39px;
  display:flex;align-items:center;justify-content:center}
 .dexRar{font-size:12px;font-weight:900;letter-spacing:.14em;color:#b8c4ce}
@@ -248,6 +254,36 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px soli
 #googleHint{font-size:12px;opacity:.85;font-weight:700}
 @media (max-width:760px){#googleRow{margin-left:auto;margin-right:auto;justify-content:center}#googleHint{text-align:center}}
 @media (max-width:760px){#nickRow{margin-left:auto;margin-right:auto}#nickHint{text-align:center}}
+/* 管理面板與封鎖 */
+#btnAdmin{display:none;background:linear-gradient(180deg,#8a2b2b,#5c1616);color:#ffe9e3;border-color:#e88a7a}
+#btnAdmin.show{display:flex}
+.admRow{background:rgba(255,243,223,.06);border:1px solid rgba(255,243,223,.16);border-radius:16px;padding:11px 13px;margin:9px 0}
+.admRow .admHead{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:baseline}
+.admRow .admHead b{font-size:16px}
+.admMeta{font-size:12.5px;opacity:.88;line-height:1.55;word-break:break-all}
+.admBtns{display:flex;gap:8px;flex-wrap:wrap;margin-top:9px}
+.admBtns button{flex:1 1 auto;font-weight:900;font-size:13.5px;padding:10px 8px;border-radius:12px;min-height:42px}
+.admBtns button:disabled{opacity:.45;cursor:not-allowed}
+.btnDanger{background:linear-gradient(180deg,#b03a2e,#7c2118);color:#ffe9e3;border-color:#e88a7a}
+.btnBan{background:linear-gradient(180deg,#6b4a8a,#452a63);color:#f3eaff;border-color:#b79ae0}
+.banTag{font-weight:900;color:#ff9d8a;white-space:nowrap}
+.okTag{font-weight:900;color:#7fe3a8;white-space:nowrap}
+#admSearch,.admInput{width:100%;font:inherit;font-size:15px;font-weight:700;color:var(--cream);
+ background:rgba(255,243,223,.08);border:1px solid rgba(255,209,102,.5);border-radius:12px;
+ padding:11px 13px;user-select:text;-webkit-user-select:text;margin:6px 0}
+.admManual{display:flex;gap:8px;align-items:stretch}
+.admManual .admInput{flex:1;min-width:0;margin:6px 0}
+.admManual button{flex:0 0 auto;font-weight:900;padding:10px 14px;border-radius:12px;margin:6px 0}
+#banOverlay{position:fixed;inset:0;z-index:90;display:none;place-items:center;
+ background:rgba(12,5,4,.94);padding:24px;text-align:center}
+#banOverlay.show{display:grid}
+#banOverlay .banBox{max-width:440px;background:linear-gradient(165deg,rgba(52,26,20,.98),rgba(26,14,10,.98));
+ border:1.5px solid rgba(232,138,122,.7);border-radius:26px;padding:30px 26px;
+ box-shadow:0 28px 80px rgba(0,0,0,.8)}
+#banOverlay h2{font-family:ui-rounded,"PingFang TC","Microsoft JhengHei",sans-serif;
+ font-size:30px;font-weight:900;color:#ff9d8a;margin:0 0 12px}
+#banOverlay p{line-height:1.7;font-weight:700;margin:8px 0}
+#banOverlay .sheetBtns{margin-top:18px}
 /* 通用彈窗 */
 #sheet{position:fixed;inset:0;z-index:45;display:none;background:rgba(10,6,3,.72);backdrop-filter:blur(4px);
  padding:calc(14px + env(safe-area-inset-top,0px)) 12px calc(14px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
@@ -639,7 +675,7 @@ body.order-collapsed #order{padding:7px 10px}
 </div>
 <div id="dexModal" role="dialog" aria-label="飲料圖鑑">
   <div id="dexBox">
-    <div id="dexHead"><h2>飲料圖鑑</h2><span id="dexProgress">已收集 0 / 41 款</span>
+    <div id="dexHead"><h2>飲料圖鑑</h2><span id="dexProgress">已收集 0 / 78 款</span>
       <button id="dexClose">關閉</button></div>
     <div id="dexBar"><div id="dexBarFill"></div></div>
     <div id="dexFilters">
@@ -670,18 +706,19 @@ body.order-collapsed #order{padding:7px 10px}
   <div id="menuLeft">
    <span id="menuBadge">青馨符泉 · 現泡茶飲</span>
    <h1>培根茶飲<br><span class="hl">調飲大師</span></h1>
-   <p id="menuSub">冬天來了，熱可可、薑茶、桂圓紅棗都上架了。照客人的單慢慢調，
+   <p id="menuSub">新菜單上架：冬瓜茶、黑糖鮮奶、泰式奶茶、楊枝甘露，
+   料多了芋圓、地瓜圓、粉粿、愛玉、仙草、起司奶蓋、芋泥。照客人的單慢慢調，
    倒太滿會溢出來，冰飲可以倒進雪克杯搖勻再倒回來。</p>
    <div id="menuStats">
     <div class="mStat"><b id="msDay">第 1 天</b><span>營業進度</span></div>
     <div class="mStat"><b id="msCoins">0</b><span>金幣</span></div>
     <div class="mStat"><b id="msStars">0</b><span>總星星</span></div>
-    <div class="mStat"><b id="msDex">0/41</b><span>圖鑑收集</span></div>
+    <div class="mStat"><b id="msDex">0/78</b><span>圖鑑收集</span></div>
    </div>
    <div id="nickRow"><label for="nickInput">暱稱</label>
     <input id="nickInput" maxlength="16" placeholder="取個暱稱上排行榜" autocomplete="off">
     <button id="nickSave">儲存</button></div>
-   <div id="nickHint">排行榜會顯示這個名字，會同步到雲端排行。</div>
+   <div id="nickHint">取了暱稱才會上雲端排行榜；沒取暱稱也能玩，但不會出現在排行榜。</div>
    <div id="googleRow"><button id="btnGoogle"><span class="gMark">G</span><span id="btnGoogleText">用 Google 登入</span></button>
     <span id="googleHint">登入後進度存到雲端存檔，換裝置也能接續；不登入也能玩。</span></div>
   </div>
@@ -700,10 +737,19 @@ body.order-collapsed #order{padding:7px 10px}
      <button id="btnTut">新手教學</button>
      <button id="btnSet">設定・存檔</button>
      <button id="btnBoard" style="grid-column:1/-1">排行榜<small id="boardMode">雲端排行</small></button>
+     <button id="btnAdmin" style="grid-column:1/-1">管理面板<small>管理員專用</small></button>
     </div>
    </div>
    <div id="menuFoot">拖曳轉視角 · 點機器也能操作 · 雪克杯在「搖勻・完成」裡，點了就搖</div>
   </div>
+ </div>
+</div>
+<div id="banOverlay" role="alertdialog" aria-label="已被封鎖">
+ <div class="banBox"><h2>已被封鎖</h2>
+  <p id="banReason">這個帳號已被封鎖，無法遊玩。</p>
+  <p>如有誤會，請聯絡店長處理。</p>
+  <div class="sheetBtns"><button id="banRecheck">重新檢查</button>
+  <button id="banSwitch">換帳號登入</button></div>
  </div>
 </div>
 <div id="sheet" role="dialog" aria-modal="true">
@@ -738,18 +784,40 @@ var TEAS=[
  {id:'ginger',name:'薑茶',sub:'黑糖薑茶・熱',color:0xa85a18,css:'#a85a18',alpha:.80,hot:true},
  {id:'longan',name:'桂圓紅棗',sub:'桂圓紅棗茶・熱',color:0x7a2d1a,css:'#8a3520',alpha:.84,hot:true},
  {id:'hotlemon',name:'熱檸檬',sub:'蜂蜜檸檬・熱',color:0xd9a832,css:'#d9a832',alpha:.62,hot:true},
- {id:'redbean',name:'紅豆湯',sub:'慢熬紅豆・熱',color:0x6a1f2a,css:'#7a2836',alpha:.94,hot:true}];
+ {id:'redbean',name:'紅豆湯',sub:'慢熬紅豆・熱',color:0x6a1f2a,css:'#7a2836',alpha:.94,hot:true},
+ {id:'wintermelon',name:'冬瓜茶',sub:'古早味冬瓜',color:0x9a5a1e,css:'#a86824',alpha:.66},
+ {id:'honeylemon',name:'蜂蜜檸檬',sub:'蜂蜜檸檬水',color:0xe8c84a,css:'#e8c84a',alpha:.45},
+ {id:'grapefruit',name:'葡萄柚綠茶',sub:'鮮榨葡萄柚',color:0xf0a03c,css:'#f0a03c',alpha:.55},
+ {id:'brownsugar',name:'黑糖鮮奶',sub:'虎紋黑糖',color:0xc98a4b,css:'#c98a4b',alpha:.85},
+ {id:'thaitea',name:'泰式奶茶',sub:'泰式手標茶',color:0xd97a2e,css:'#d97a2e',alpha:.88},
+ {id:'yangzhi',name:'楊枝甘露',sub:'芒果椰奶底',color:0xf2b83c,css:'#f2b83c',alpha:.9},
+ {id:'qing',name:'四季春青茶',sub:'清香青茶',color:0xb8c25a,css:'#aab84e',alpha:.55},
+ {id:'roselle',name:'洛神梅子',sub:'酸甜洛神花',color:0xb81e4a,css:'#b81e4a',alpha:.7},
+ {id:'grasshot',name:'燒仙草',sub:'熱仙草湯・熱',color:0x2a1a12,css:'#3a2418',alpha:.95,hot:true},
+ {id:'almond',name:'熱杏仁茶',sub:'濃香杏仁・熱',color:0xf0e2c8,css:'#e8d8b8',alpha:.92,hot:true}];
 /* density=相對液體密度(>1沉底 <1浮面,浮起時浸入比例=density)
    halfH=垂直半高 rad=水平碰撞半徑 drag=液體阻力係數 mass=碰撞質量 */
 var TOPS=[
  {id:'pearl',name:'珍珠',sub:'黑糖珍珠',density:1.40,halfH:.15,rad:.44,drag:4.6,mass:1.6},
- {id:'coconut',name:'椰果',sub:'Q彈椰果',density:1.08,halfH:.17,rad:.42,drag:4.2,mass:1.0},
+ {id:'coconut',name:'椰果',sub:'椰果升級・Q彈',density:1.08,halfH:.17,rad:.42,drag:4.2,mass:1.0},
  {id:'pudding',name:'布丁',sub:'雞蛋布丁',density:1.15,halfH:.18,rad:.40,drag:4.0,mass:1.2},
  {id:'aloe',name:'蘆薈',sub:'清爽蘆薈',density:1.06,halfH:.17,rad:.42,drag:4.0,mass:.9},
  {id:'lemon',name:'檸檬片',sub:'現切檸檬',density:.88,halfH:.15,rad:.42,drag:3.8,mass:.7},
  {id:'mint',name:'薄荷葉',sub:'新鮮薄荷',density:.80,halfH:.08,rad:.30,drag:4.4,mass:.3},
  {id:'strawberry',name:'草莓',sub:'新鮮草莓',density:.95,halfH:.40,rad:.34,drag:2.0,mass:.8},
- {id:'orange',name:'柳橙片',sub:'香甜柳橙',density:.90,halfH:.15,rad:.42,drag:3.8,mass:.7}];
+ {id:'orange',name:'柳橙片',sub:'香甜柳橙',density:.90,halfH:.15,rad:.42,drag:3.8,mass:.7},
+ {id:'taroball',name:'芋圓',sub:'手工芋圓',density:1.35,halfH:.15,rad:.44,drag:4.4,mass:1.4},
+ {id:'sweetpotato',name:'地瓜圓',sub:'金黃地瓜圓',density:1.32,halfH:.15,rad:.44,drag:4.4,mass:1.4},
+ {id:'fenguo',name:'粉粿',sub:'Q彈粉粿',density:1.18,halfH:.14,rad:.42,drag:4.0,mass:1.0},
+ {id:'aiyu',name:'愛玉',sub:'手洗愛玉',density:1.05,halfH:.14,rad:.42,drag:3.6,mass:.8},
+ {id:'grassjelly',name:'仙草',sub:'嫩仙草凍',density:1.12,halfH:.14,rad:.42,drag:3.9,mass:.9},
+ {id:'agar',name:'寒天',sub:'脆口寒天晶球',density:1.04,halfH:.13,rad:.40,drag:3.5,mass:.7},
+ {id:'cheesecap',name:'起司奶蓋',sub:'鹹香奶蓋',density:.72,halfH:.12,rad:.52,drag:3.0,mass:.6},
+ {id:'oreo',name:'Oreo碎',sub:'餅乾碎屑',density:.88,halfH:.10,rad:.44,drag:3.2,mass:.5},
+ {id:'redbeans',name:'紅豆',sub:'蜜紅豆',density:1.30,halfH:.13,rad:.42,drag:4.3,mass:1.2},
+ {id:'mungbean',name:'綠豆',sub:'綿密綠豆',density:1.28,halfH:.13,rad:.42,drag:4.3,mass:1.2},
+ {id:'peanut',name:'花生',sub:'軟花生',density:.94,halfH:.13,rad:.40,drag:3.6,mass:.8},
+ {id:'taropaste',name:'芋泥',sub:'綿密芋泥',density:1.20,halfH:.16,rad:.46,drag:5.2,mass:1.3}];
 var state={tea:TEAS[3],sugar:'半糖',iceTarget:4,fill:0,layers:[],toppings:{},shaken:false,
  pouring:false,free:false,coins:0,done:0,streak:0,order:null,patience:1,straw:false,puddingMashed:false,
  sealed:false,overflow:0,busy:false,mainTeaId:'milk',temp:'ice',shakerUsed:false,milkFoam:0,milkQ:0};
@@ -1379,8 +1447,63 @@ var mintMat=new THREE.MeshStandardMaterial({map:mintTex,color:0xffffff,roughness
  bumpMap:mintTex,bumpScale:.01,side:THREE.DoubleSide,transparent:true});
 var strawMat=new THREE.MeshPhysicalMaterial({color:0xbc1c36,roughness:.22,clearcoat:.9,
  clearcoatRoughness:.18,envMapIntensity:1.3,transparent:true,bumpMap:grainTex,bumpScale:.008});
+function topMat(color,rough,opacity){
+ return new THREE.MeshPhysicalMaterial({color:color,roughness:rough==null?.3:rough,
+  clearcoat:.55,clearcoatRoughness:.25,transparent:true,
+  opacity:opacity==null?1:opacity,envMapIntensity:1.05});}
 function makeTopping(id){
  var g=new THREE.Group(),i,a,r;
+ var ballTops={taroball:0xb08ac8,sweetpotato:0xf0a83c};
+ var cubeTops={fenguo:[0xf2c84a,.88],aiyu:[0xf7e8a8,.75],
+  grassjelly:[0x241612,.96],agar:[0xfdf6e3,.8]};
+ var beanTops={redbeans:0x8a2432,mungbean:0x7a9a3c};
+ if(ballTops[id]){var bm=topMat(ballTops[id],.32);
+  for(i=0;i<9;i++){var bp=new THREE.Mesh(new THREE.SphereGeometry(.105,20,16),bm);
+   a=rand(0,6.283);r=rand(0,.4);
+   bp.position.set(Math.cos(a)*r,rand(-.06,.09),Math.sin(a)*r);
+   bp.castShadow=true;g.add(bp);}
+  return g;}
+ if(cubeTops[id]){var cm=topMat(cubeTops[id][0],.16,cubeTops[id][1]);
+  for(i=0;i<8;i++){var cc=new THREE.Mesh(new THREE.BoxGeometry(.18,.14,.18),cm);
+   a=rand(0,6.283);r=rand(0,.4);
+   cc.position.set(Math.cos(a)*r,rand(-.1,.1),Math.sin(a)*r);
+   cc.rotation.set(rand(0,3),rand(0,3),rand(0,3));cc.castShadow=true;g.add(cc);}
+  return g;}
+ if(beanTops[id]){var dm=topMat(beanTops[id],.38);
+  for(i=0;i<12;i++){var bn=new THREE.Mesh(new THREE.SphereGeometry(.085,16,12),dm);
+   a=rand(0,6.283);r=rand(0,.42);
+   bn.position.set(Math.cos(a)*r,rand(-.08,.08),Math.sin(a)*r);
+   bn.scale.set(1.35,.85,.9);bn.rotation.y=rand(0,6.28);
+   bn.castShadow=true;g.add(bn);}
+  return g;}
+ if(id==='peanut'){var pm=topMat(0xe8d0a8,.5);
+  for(i=0;i<8;i++){var pg=new THREE.Group();
+   [-.07,.07].forEach(function(off){
+    var ps=new THREE.Mesh(new THREE.SphereGeometry(.085,16,12),pm);
+    ps.position.x=off;ps.scale.set(1,.9,.9);ps.castShadow=true;pg.add(ps);});
+   a=rand(0,6.283);r=rand(0,.4);
+   pg.position.set(Math.cos(a)*r,rand(-.08,.08),Math.sin(a)*r);
+   pg.rotation.y=rand(0,6.28);g.add(pg);}
+  return g;}
+ if(id==='cheesecap'){
+  var cap=new THREE.Mesh(new THREE.SphereGeometry(.62,36,18),topMat(0xfdf3dc,.42));
+  cap.scale.set(1,.34,1);cap.castShadow=true;g.add(cap);
+  var capTop=new THREE.Mesh(new THREE.SphereGeometry(.4,28,14),topMat(0xfffaf0,.38));
+  capTop.scale.set(1,.3,1);capTop.position.y=.1;g.add(capTop);
+  return g;}
+ if(id==='oreo'){var om=topMat(0x2a1c12,.72);
+  for(i=0;i<14;i++){var oc=new THREE.Mesh(
+   new THREE.DodecahedronGeometry(rand(.05,.1),0),om);
+   a=rand(0,6.283);r=rand(0,.46);
+   oc.position.set(Math.cos(a)*r,rand(-.05,.08),Math.sin(a)*r);
+   oc.rotation.set(rand(0,3),rand(0,3),rand(0,3));oc.castShadow=true;g.add(oc);}
+  return g;}
+ if(id==='taropaste'){
+  var tp2=new THREE.Mesh(new THREE.SphereGeometry(.5,32,20),topMat(0xc8a8d8,.46));
+  tp2.scale.set(1,.52,1);tp2.castShadow=true;g.add(tp2);
+  var tp3=new THREE.Mesh(new THREE.SphereGeometry(.32,24,16),topMat(0xb892cc,.46));
+  tp3.scale.set(1,.5,1);tp3.position.set(.14,.14,.08);g.add(tp3);
+  return g;}
  if(id==='pearl'){for(i=0;i<9;i++){var p=new THREE.Mesh(new THREE.SphereGeometry(.105,20,16),pearlMat);
    a=rand(0,6.283);r=rand(0,.4);p.position.set(Math.cos(a)*r,rand(-.06,.09),Math.sin(a)*r);
    p.castShadow=true;g.add(p);}}
@@ -1593,8 +1716,8 @@ function setSeason(season){
   b.style.display=((season==='hot')===(b.dataset.hot==='1'))?'':'none';});}
 document.querySelectorAll('#teaSeason button').forEach(function(b){
  b.onclick=function(){audio();setSeason(b.dataset.season);
-  setStatus(b.dataset.season==='hot'?'冬日熱飲：熱可可、薑茶、桂圓紅棗、熱檸檬、紅豆湯':
-   '冰茶飲：照常倒茶加冰');};});
+  setStatus(b.dataset.season==='hot'?'冬日熱飲：熱可可、薑茶、桂圓紅棗、燒仙草、熱杏仁茶':
+   '冰茶飲：冬瓜茶、黑糖鮮奶、楊枝甘露都在這裡');};});
 setSeason('cold');
 var topGrid=$('topGrid');
 TOPS.forEach(function(t){var b=document.createElement('button');
@@ -1680,18 +1803,33 @@ $('dumpBtn').onclick=function(){audio();if(state.busy){setStatus('等這杯處�
 /* 訂單 */
 var GUESTS=['小明','開餡','宥廷','霏','Juliet','小胖人','藍莓','Winston','培根本人','路過的客人'];
 function winterTopPool(tea){
- var ids=['pearl','pudding','coconut'];
+ var ids=['pearl','pudding','coconut','taroball','sweetpotato','grassjelly',
+  'redbeans','mungbean','peanut','taropaste','fenguo'];
  if(tea.id==='ginger'||tea.id==='hotlemon')ids.push('lemon');
+ if(tea.id==='grasshot')ids.push('aiyu');
  return TOPS.filter(function(t){return ids.indexOf(t.id)>=0;});}
 function newOrder(){
  var hotTeas=TEAS.filter(function(t){return t.hot;});
  var coldTeas=TEAS.filter(function(t){return !t.hot&&t.id!=='water';});
- var tea=Math.random()<.38?pick(hotTeas):pick(coldTeas),tops=[];
- var n=Math.random()<.25?0:(Math.random()<.6?1:2);
+ var tea=Math.random()<.3?pick(hotTeas):pick(coldTeas),tops=[];
+ var n=Math.random()<.2?0:(Math.random()<.55?1:2);
  var pool=tea.hot?winterTopPool(tea):TOPS.slice();
- if(tea.id==='milk'&&Math.random()<.7)tops.push('pearl');
+ if(!tea.hot)['taroball','cheesecap','aiyu','grassjelly','agar','oreo',
+  'taropaste','pearl'].forEach(function(id){
+   pool.push(TOPS.filter(function(t){return t.id===id;})[0]);});
+ if((tea.id==='milk'||tea.id==='brownsugar'||tea.id==='thaitea')&&
+  Math.random()<.65)tops.push('pearl');
+ if(tea.id==='yangzhi'&&Math.random()<.6)tops.push('coconut');
+ if(tea.id==='wintermelon'&&Math.random()<.5)
+  tops.push(pick(['aiyu','grassjelly','agar']));
+ if((tea.id==='green'||tea.id==='black'||tea.id==='oolong'||tea.id==='qing')&&
+  Math.random()<.35)tops.push('cheesecap');
  if(tea.id==='cocoa'&&Math.random()<.45)tops.push('pudding');
- while(tops.length<n&&pool.length){var t=pick(pool);pool.splice(pool.indexOf(t),1);
+ if(tea.id==='almond'&&Math.random()<.5)tops.push('peanut');
+ if(tea.id==='grasshot'&&Math.random()<.55)
+  tops.push(pick(['taroball','sweetpotato','redbeans']));
+ while(tops.length<Math.max(n,tops.length)&&tops.length<2&&pool.length){
+  var t=pick(pool);pool.splice(pool.indexOf(t),1);
   if(tops.indexOf(t.id)<0)tops.push(t.id);}
  var temp=tea.hot?'hot':(Math.random()<.14?'warm':'ice');
  state.order={tea:tea,tops:tops,sugar:pick(['無糖','微糖','半糖','全糖']),
@@ -1703,10 +1841,18 @@ function topName(id){return TOPS.filter(function(t){return t.id===id;})[0].name;
 /* 飲料自動命名:配料前綴 + 茶底,如珍珠奶茶、檸檬綠茶、碎布丁奶茶 */
 var BASE_NAME={black:'紅茶',green:'綠茶',oolong:'烏龍茶',milk:'奶茶',
  fruit:'百香果茶',berry:'莓果茶',matcha:'抹茶拿鐵',water:'水',mix:'特調茶',
- cocoa:'熱可可',ginger:'薑茶',longan:'桂圓紅棗',hotlemon:'熱檸檬',redbean:'紅豆湯'};
+ cocoa:'熱可可',ginger:'薑茶',longan:'桂圓紅棗',hotlemon:'熱檸檬',redbean:'紅豆湯',
+ wintermelon:'冬瓜茶',honeylemon:'蜂蜜檸檬',grapefruit:'葡萄柚綠茶',
+ brownsugar:'黑糖鮮奶',thaitea:'泰式奶茶',yangzhi:'楊枝甘露',qing:'四季春青茶',
+ roselle:'洛神梅子',grasshot:'燒仙草',almond:'熱杏仁茶'};
 var PREFIX={pearl:'珍珠',pudding:'布丁',coconut:'椰果',aloe:'蘆薈',
- lemon:'檸檬',orange:'柳橙',strawberry:'草莓',mint:'薄荷'};
-var PREFIX_ORDER=['pearl','pudding','coconut','aloe','lemon','orange','strawberry','mint'];
+ lemon:'檸檬',orange:'柳橙',strawberry:'草莓',mint:'薄荷',
+ taroball:'芋圓',sweetpotato:'地瓜圓',fenguo:'粉粿',aiyu:'愛玉',
+ grassjelly:'仙草',agar:'寒天',cheesecap:'起司奶蓋',oreo:'Oreo',
+ redbeans:'紅豆',mungbean:'綠豆',peanut:'花生',taropaste:'芋泥'};
+var PREFIX_ORDER=['cheesecap','oreo','taropaste','pearl','taroball','sweetpotato',
+ 'pudding','fenguo','grassjelly','aiyu','agar','coconut','aloe','redbeans',
+ 'mungbean','peanut','lemon','orange','strawberry','mint'];
 function drinkName(){
  var main=null,best=0;
  state.layers.forEach(function(L){if(L.v>best){best=L.v;main=L.tea;}});
@@ -2076,7 +2222,26 @@ var DEX_DEF=[
  ['hotlemon',[],'common'],['redbean',[],'common'],
  ['cocoa',['pudding'],'rare'],['ginger',['lemon'],'rare'],
  ['longan',['pearl'],'rare'],['redbean',['pudding'],'rare'],
- ['cocoa',['pearl','pudding'],'epic'],['longan',['pearl','coconut'],'epic']];
+ ['cocoa',['pearl','pudding'],'epic'],['longan',['pearl','coconut'],'epic'],
+ ['wintermelon',[],'common'],['honeylemon',[],'common'],
+ ['grapefruit',[],'common'],['brownsugar',[],'common'],['thaitea',[],'common'],
+ ['yangzhi',[],'common'],['qing',[],'common'],['roselle',[],'common'],
+ ['grasshot',[],'common'],['almond',[],'common'],
+ ['wintermelon',['aiyu'],'rare'],['honeylemon',['agar'],'rare'],
+ ['grapefruit',['aloe'],'rare'],['brownsugar',['pearl'],'rare'],
+ ['thaitea',['pearl'],'rare'],['yangzhi',['coconut'],'rare'],
+ ['qing',['agar'],'rare'],['roselle',['aiyu'],'rare'],
+ ['milk',['taroball'],'rare'],['milk',['grassjelly'],'rare'],
+ ['green',['cheesecap'],'rare'],['black',['cheesecap'],'rare'],
+ ['milk',['oreo'],'rare'],['matcha',['redbeans'],'rare'],
+ ['oolong',['fenguo'],'rare'],['wintermelon',['grassjelly'],'rare'],
+ ['brownsugar',['pearl','taropaste'],'epic'],['yangzhi',['coconut','agar'],'epic'],
+ ['milk',['taroball','sweetpotato'],'epic'],['thaitea',['pearl','pudding'],'epic'],
+ ['green',['cheesecap','agar'],'epic'],['cocoa',['oreo','cheesecap'],'epic'],
+ ['grasshot',['taroball','redbeans'],'epic'],['almond',['peanut','taroball'],'epic'],
+ ['milk',['pearl','taroball','sweetpotato','fenguo'],'legend'],
+ ['yangzhi',['coconut','agar','aiyu'],'legend'],
+ ['brownsugar',['pearl','taropaste','cheesecap'],'legend']];
 function dexName(teaId,tops){
  var base=BASE_NAME[teaId]||'特調茶';
  if(!tops.length)return base==='水'?'冰水':base;
@@ -3212,7 +3377,15 @@ $('sheetBody').addEventListener('click',function(e){
  else if(act==='fbDownload')fbDownload(false);
  else if(act==='fbBoard')showLeaderboard();
  else if(act==='fbClear')fbClearEnv();
- else if(act==='openSettings')showSettings();});
+ else if(act==='openSettings')showSettings();
+ else if(act==='admRefresh')showAdmin();
+ else if(act==='admDel')admDelete(arg,b);
+ else if(act==='admBanAcct')admBanAccount(arg);
+ else if(act==='admBanIp')admBanIp(arg);
+ else if(act==='admUnban')admUnban(arg);
+ else if(act==='admCleanup')admCleanupDefault(b);
+ else if(act==='admManualIp')admManualBan('ip');
+ else if(act==='admManualName')admManualBan('name');});
 /* 商店 */
 var UPGRADES=[
  {id:'pour',name:'高速茶桶',icon:'茶',color:'#e07f2e',base:120,desc:'倒茶速度 +18%/級，客人不用等太久。'},
@@ -3356,10 +3529,10 @@ function showSettings(){
   '<div class="sheetBtns"><button class="btnMain" data-act="exportSave">產生並複製存檔碼</button>'+
   '<button class="btnSub" data-act="importSave">讀取存檔</button></div>'+
   '<h3>雲端排行榜與紀錄</h3>'+
-  '<p>雲端紀錄已啟用，不用另外設定。你的暱稱、金幣、杯數和等級會自動同步到雲端排行榜，'+
-  '用 Google 登入後進度會存到雲端存檔，換裝置登入同一個帳號就能接續；也可以用上面的存檔碼。</p>'+
+  '<p>雲端紀錄已啟用，不用另外設定。取了暱稱之後，你的暱稱、金幣、杯數和等級會自動同步到雲端排行榜；'+
+  '沒取暱稱不會上排行榜。用 Google 登入後進度會存到雲端存檔，換裝置登入同一個帳號就能接續；也可以用上面的存檔碼。</p>'+
   '<div class="envGrid">'+
-  '<label class="wide">玩家暱稱（排行榜顯示）<input id="envPlayerName" value="'+escAttr(nickName())+'" placeholder="培根茶飲店長"></label>'+
+  '<label class="wide">玩家暱稱（排行榜顯示）<input id="envPlayerName" value="'+escAttr(nickName())+'" placeholder="取個暱稱上排行榜"></label>'+
   '</div>'+
   '<div id="fbStatus">'+esc(fbStatusText())+'</div>'+
   '<div class="sheetBtns"><button class="btnMain" data-act="fbSave">儲存暱稱</button></div>'+
@@ -3474,7 +3647,13 @@ if(!fbEnv.databaseURL||fbEnv.projectId==='list-24ab3'){
 Object.keys(DEFAULT_FB_ENV).forEach(function(k){if(!fbEnv[k])fbEnv[k]=DEFAULT_FB_ENV[k];});
 function escAttr(s){return String(s).replace(/&/g,'&amp;')
  .replace(/"/g,'&quot;').replace(/</g,'&lt;');}
-var fbUid=null,fbUserName='';
+var fbUid=null,fbUserName='',fbEmail='',isAdmin=false,fbIdToken='';
+/* 管理員:用這三組 Google 帳號登入即有管理權限 */
+var ADMIN_EMAILS=['colacat878787@gmail.com','koshiryu1212@gmail.com',
+ 'max586729@smail.ilc.edu.tw'];
+var DEFAULT_NAME='培根茶飲店長';
+var myIp='',isBanned=false;
+var bansData={accounts:{},ips:{},names:{}};
 function fbPlayerId(){if(fbUid)return fbUid;var id=null;
  try{id=localStorage.getItem(FB_PID_KEY);}catch(e){}
  if(!id){id='p'+Math.random().toString(36).slice(2,9)+Date.now().toString(36);
@@ -3483,11 +3662,15 @@ function fbPlayerId(){if(fbUid)return fbUid;var id=null;
 function fbReady(){return !!(fbEnv&&fbEnv.databaseURL);}
 function fbBase(){return String(fbEnv.databaseURL||'').replace(/\/+$/,'');}
 function nickName(){var n='';try{n=localStorage.getItem(NICK_KEY)||'';}catch(e){}
- return String(n||fbEnv.playerName||'').trim().slice(0,16);}
-function fbName(){return nickName()||'培根茶飲店長';}
+ n=String(n||fbEnv.playerName||'').trim().slice(0,16);
+ /* 預設名不算暱稱:沒自己取名字就不上排行榜,避免一直產生預設紀錄 */
+ return n===DEFAULT_NAME?'':n;}
+function fbName(){return nickName();}
+function hasNick(){return !!nickName();}
 function setNickname(raw){
  var name=String(raw||'').trim().slice(0,16);
- if(!name){floatText('先輸入暱稱再儲存',50,26,22,'#ff9d8a');return false;}
+ if(!name||name===DEFAULT_NAME){
+  floatText('先取一個自己的暱稱再儲存',50,26,22,'#ff9d8a');return false;}
  try{localStorage.setItem(NICK_KEY,name);}catch(e){}
  fbEnv.playerName=name;
  try{localStorage.setItem(FB_ENV_KEY,JSON.stringify(fbEnv));}catch(e){}
@@ -3497,7 +3680,7 @@ function setNickname(raw){
  if(fbReady())fbUpload(false);
  floatText('暱稱已儲存：'+name,50,26,24);beepSnd(1568,.14,.08);
  return true;}
-function boardRow(){return {name:fbName(),coins:state.coins,cups:state.done,
+function boardRow(){return {name:fbName()||'（未取暱稱）',coins:state.coins,cups:state.done,
  level:G.level,day:G.day,totalStars:G.totalStars,
  dexCount:dex.filter(function(e){return e.count>0;}).length,updatedAt:Date.now()};}
 function saveLocalBoard(){try{localStorage.setItem(LOCAL_BOARD_KEY,
@@ -3515,16 +3698,18 @@ function boardRowHtml(r,i,isMe){
   ' · 圖鑑 '+(+r.dexCount||0)+' 款</p></div></div>';}
 function fbStatusText(){
  if(!fbReady())return '目前是本機紀錄，雲端尚未連上。';
- return '雲端紀錄已啟用（玩家：'+fbName()+'）'+
+ return '雲端紀錄已啟用（玩家：'+(fbName()||'未取暱稱，不會上排行榜')+'）'+
   (fbLastMsg?'　'+fbLastMsg:'');}
 function fbSetStatus(msg,ok){fbLastMsg=msg||'';
  var el=$('fbStatus');if(!el)return;
  el.textContent=fbStatusText();
  el.className=ok===true?'ok':ok===false?'bad':'';}
-function fbFetch(path,method,body){
+function fbFetch(path,method,body,query){
  var ctl=window.AbortController?new AbortController():null;
  var timer=ctl?setTimeout(function(){ctl.abort();},9000):null;
- return fetch(fbBase()+'/'+path+'.json',{method:method||'GET',
+ var qs=[];if(query)qs.push(query);
+ if(fbIdToken)qs.push('auth='+encodeURIComponent(fbIdToken));
+ return fetch(fbBase()+'/'+path+'.json'+(qs.length?'?'+qs.join('&'):''),{method:method||'GET',
   headers:{'Content-Type':'application/json'},
   body:body===undefined?undefined:JSON.stringify(body),
   signal:ctl?ctl.signal:undefined}).then(function(r){
@@ -3533,15 +3718,18 @@ function fbFetch(path,method,body){
     (r.status===401||r.status===403?'（雲端暫時無法存取）':''));
    return r.json();});}
 function fbUpload(manual){
+ if(isBanned&&!isAdmin)return Promise.resolve(false);
  if(!fbReady()){if(manual)fbSetStatus('雲端尚未連上，暫時無法上傳',false);
   return Promise.resolve(false);}
  if(fbBusy)return Promise.resolve(false);
  fbBusy=true;
- var payload={data:saveData(),name:fbName(),updatedAt:Date.now(),
+ var payload={data:saveData(),name:fbName(),updatedAt:Date.now(),ip:myIp||'',
   coins:state.coins,cups:state.done,level:G.level,day:G.day,totalStars:G.totalStars,
   dexCount:dex.filter(function(e){return e.count>0;}).length};
  var pid=fbPlayerId();
  return fbFetch('saves/'+pid,'PUT',payload).then(function(){
+  /* 沒取暱稱就不上排行榜,順手清掉自己以前的預設名紀錄 */
+  if(!hasNick())return fbFetch('leaderboard/'+pid,'DELETE').catch(function(){});
   return fbFetch('leaderboard/'+pid,'PUT',{name:payload.name,
    coins:payload.coins,cups:payload.cups,level:payload.level,day:payload.day,
    totalStars:payload.totalStars,dexCount:payload.dexCount,
@@ -3580,14 +3768,15 @@ function fbSaveEnv(){
   databaseURL:get('envDatabaseURL').replace(/\/+$/,''),
   projectId:get('envProjectId'),storageBucket:get('envStorageBucket'),
   messagingSenderId:get('envSenderId'),appId:get('envAppId'),
-  playerName:get('envPlayerName')||'培根茶飲店長'};
+  playerName:(function(n){return n===DEFAULT_NAME?'':n;})(get('envPlayerName'))};
  if(env.databaseURL&&!/^https:\/\//.test(env.databaseURL)){
   fbSetStatus('雲端設定不正確',false);return;}
  Object.keys(DEFAULT_FB_ENV).forEach(function(k){
   if(!env[k]&&DEFAULT_FB_ENV[k])env[k]=DEFAULT_FB_ENV[k];});
  fbEnv=env;
  try{localStorage.setItem(FB_ENV_KEY,JSON.stringify(env));
-  localStorage.setItem(NICK_KEY,env.playerName);}catch(e){}
+  if(env.playerName)localStorage.setItem(NICK_KEY,env.playerName);
+  else localStorage.removeItem(NICK_KEY);}catch(e){}
  var nickInp=$('nickInput');if(nickInp)nickInp.value=env.playerName;
  if(!fbReady()){
   fbSetStatus('暱稱已儲存，目前是本機紀錄',false);return;}
@@ -3618,16 +3807,18 @@ function showLeaderboard(){
   var rows=[],pid=fbPlayerId();
   if(data)Object.keys(data).forEach(function(k){
    var r=data[k]||{};
+   if(k.indexOf('__')===0||String(r.name||'').trim()===DEFAULT_NAME)return;
    rows.push({id:k,name:String(r.name||'店長').slice(0,16),
     coins:+r.coins||0,cups:+r.cups||0,level:+r.level||1,day:+r.day||1,
     totalStars:+r.totalStars||0,dexCount:+r.dexCount||0});});
-  if(!rows.some(function(r){return r.id===pid;})){
+  if(hasNick()&&!rows.some(function(r){return r.id===pid;})){
    var mine=boardRow();mine.id=pid;rows.push(mine);cloudDirty=true;}
   rows.sort(function(a,b){return b.coins-a.coins||b.cups-a.cups||
    b.totalStars-a.totalStars;});
   rows=rows.slice(0,20);
   var html='<span class="boardBadge cloud">雲端排行</span>'+
-   '<p>依金幣排名，出杯、升級後會自動同步到雲端排行榜。</p>';
+   '<p>依金幣排名，出杯、升級後會自動同步到雲端排行榜。</p>'+
+   (hasNick()?'':'<p>你還沒取暱稱，所以不會出現在排行榜。回主選單取個暱稱就會上榜。</p>');
   rows.forEach(function(r,i){html+=boardRowHtml(r,i,r.id===pid);});
   html+='<div class="sheetBtns"><button data-act="openSettings">設定</button>'+
    '<button class="btnMain" data-act="fbBoard">重新整理</button></div>';
@@ -3641,6 +3832,229 @@ function showLeaderboard(){
    '<div class="sheetBtns"><button data-act="openSettings">去設定</button>'+
    '<button class="btnMain" data-act="fbBoard">重新整理</button></div>',
    'board');});}
+/* ===== 管理與封鎖 =====
+   封鎖名單存在雲端紀錄裡,所有玩家進遊戲都會檢查;
+   管理員登入時不受封鎖影響,隨時能進來解封。 */
+function ipKey(ip){return String(ip||'').trim().replace(/\./g,'_').replace(/:/g,'-');}
+function nameKey(n){return encodeURIComponent(String(n||'').trim()).replace(/%/g,'_');}
+function loadBans(){
+ if(!fbReady())return Promise.resolve(bansData);
+ return fbFetch('saves/__admin_bans','GET').then(function(d){
+  bansData={accounts:(d&&d.accounts)||{},ips:(d&&d.ips)||{},names:(d&&d.names)||{}};
+  return bansData;}).catch(function(){return bansData;});}
+function saveBans(){return fbFetch('saves/__admin_bans','PUT',bansData);}
+function banReason(){
+ if(isAdmin)return '';
+ if(bansData.accounts[fbPlayerId()])return '這個帳號已被封鎖，無法遊玩。';
+ var n=nickName();
+ if(n&&bansData.names[nameKey(n)])return '這個暱稱已被封鎖，無法遊玩。';
+ if(myIp&&bansData.ips[ipKey(myIp)])
+  return '這個網路位址（IP：'+myIp+'）已被封鎖，無法遊玩。';
+ return '';}
+function checkBan(){
+ var r=banReason();isBanned=!!r;
+ var ov=$('banOverlay');if(!ov)return;
+ if(r){$('banReason').textContent=r;ov.classList.add('show');}
+ else ov.classList.remove('show');}
+function fetchMyIp(){
+ var urls=['https://api.ipify.org?format=json',
+  'https://api64.ipify.org?format=json'];
+ var tryOne=function(i){
+  if(i>=urls.length)return;
+  fetch(urls[i]).then(function(r){return r.json();}).then(function(d){
+   var ip=String((d&&d.ip)||'').trim();
+   if(/^[0-9a-fA-F:.]+$/.test(ip)&&/[.:]/.test(ip)){
+    if(ip!==myIp){myIp=ip;cloudDirty=true;}
+    checkBan();}
+   else tryOne(i+1);
+  }).catch(function(){tryOne(i+1);});};
+ tryOne(0);}
+$('banRecheck').onclick=function(){audio();fetchMyIp();
+ loadBans().then(function(){checkBan();
+  if(!isBanned)floatText('封鎖已解除，可以玩了',50,26,24);});};
+$('banSwitch').onclick=function(){audio();
+ /* 遮罩不解除:直接登出並開登入視窗,新身分通過封鎖檢查後才會放行 */
+ gEnsureAuth().then(function(a){
+  var go=function(){return gSignIn();};
+  return fbUid?a.signOut().then(go,go):go();
+ }).catch(function(){
+  floatText('登入失敗，檢查一下網路',50,26,22,'#ff9d8a');});};
+/* 管理面板 */
+var admRows=[];
+function admRowHtml(r){
+ var acctBanned=!!bansData.accounts[r.id];
+ var ipBanned=!!(r.ip&&bansData.ips[ipKey(r.ip)]);
+ var nameBanned=!!(r.name&&r.name!==DEFAULT_NAME&&bansData.names[nameKey(r.name)]);
+ var tags='';
+ if(r.name===DEFAULT_NAME)tags+=' <span class="banTag">預設名紀錄</span>';
+ if(!r.onBoard)tags+=' <span class="okTag">未上排行榜</span>';
+ if(acctBanned||nameBanned)tags+=' <span class="banTag">帳號已封鎖</span>';
+ if(ipBanned)tags+=' <span class="banTag">IP 已封鎖</span>';
+ var search=(r.name+' '+r.id+' '+(r.ip||'')).toLowerCase();
+ return '<div class="admRow" data-s="'+escAttr(search)+'">'+
+  '<div class="admHead"><b>'+esc(r.name||'（未取暱稱）')+'</b>'+tags+'</div>'+
+  '<div class="admMeta">金幣 '+(+r.coins||0)+' · 完成 '+(+r.cups||0)+' 杯 · 店長 Lv.'+
+  (+r.level||1)+' · 第 '+(+r.day||1)+' 天 · 星星 '+(+r.totalStars||0)+
+  ' · 圖鑑 '+(+r.dexCount||0)+' 款<br>帳號編號 '+esc(r.id)+
+  '<br>IP '+(r.ip?esc(r.ip):'尚未記錄（玩家用新版進遊戲後會記錄）')+
+  (r.updatedAt?'<br>最後更新 '+new Date(r.updatedAt).toLocaleString():'')+'</div>'+
+  '<div class="admBtns">'+
+  '<button class="btnDanger" data-act="admDel" data-arg="'+escAttr(r.id)+'">刪除紀錄</button>'+
+  (acctBanned||nameBanned
+   ?'<button data-act="admUnban" data-arg="accounts|'+escAttr(r.id)+'">解封帳號</button>'
+   :'<button class="btnBan" data-act="admBanAcct" data-arg="'+escAttr(r.id)+'">封鎖帳號</button>')+
+  (r.ip?(ipBanned
+   ?'<button data-act="admUnban" data-arg="ips|'+escAttr(ipKey(r.ip))+'">解封 IP</button>'
+   :'<button class="btnBan" data-act="admBanIp" data-arg="'+escAttr(r.id)+'">封鎖 IP</button>')
+   :'<button disabled>封鎖 IP</button>')+
+  '</div></div>';}
+function admBanListHtml(){
+ var html='<h3>封鎖名單</h3>',any=false;
+ Object.keys(bansData.accounts).forEach(function(k){any=true;var b=bansData.accounts[k]||{};
+  html+='<div class="admRow"><div class="admHead"><b>帳號：'+esc(b.name||'（未取暱稱）')+
+   '</b><span class="banTag">已封鎖</span></div>'+
+   '<div class="admMeta">帳號編號 '+esc(k)+(b.ip?'<br>IP '+esc(b.ip):'')+
+   (b.at?'<br>封鎖時間 '+new Date(b.at).toLocaleString():'')+'</div>'+
+   '<div class="admBtns"><button data-act="admUnban" data-arg="accounts|'+
+   escAttr(k)+'">解封帳號</button></div></div>';});
+ Object.keys(bansData.names).forEach(function(k){any=true;var b=bansData.names[k]||{};
+  html+='<div class="admRow"><div class="admHead"><b>暱稱：'+esc(b.name||k)+
+   '</b><span class="banTag">已封鎖</span></div>'+
+   (b.at?'<div class="admMeta">封鎖時間 '+new Date(b.at).toLocaleString()+'</div>':'')+
+   '<div class="admBtns"><button data-act="admUnban" data-arg="names|'+
+   escAttr(k)+'">解封暱稱</button></div></div>';});
+ Object.keys(bansData.ips).forEach(function(k){any=true;var b=bansData.ips[k]||{};
+  html+='<div class="admRow"><div class="admHead"><b>IP：'+esc(b.ip||k)+
+   '</b><span class="banTag">已封鎖</span></div>'+
+   '<div class="admMeta">'+(b.name?'封鎖時玩家：'+esc(b.name)+'<br>':'')+
+   (b.at?'封鎖時間 '+new Date(b.at).toLocaleString():'')+'</div>'+
+   '<div class="admBtns"><button data-act="admUnban" data-arg="ips|'+
+   escAttr(k)+'">解封 IP</button></div></div>';});
+ if(!any)html+='<p>目前沒有封鎖任何帳號或 IP。</p>';
+ return html;}
+function showAdmin(){
+ if(!isAdmin){floatText('只有管理員能開管理面板',50,26,22,'#ff9d8a');return;}
+ openSheet('管理面板','<p>讀取全部紀錄中…</p>','admin');
+ Promise.all([fbFetch('leaderboard','GET'),
+  fbFetch('saves','GET',undefined,'shallow=true').catch(function(){return null;}),
+  loadBans()]).then(function(res){
+  var board=res[0]||{},saveKeys=res[1]||{},rows={},order=[];
+  Object.keys(board).forEach(function(k){
+   if(k.indexOf('__')===0)return;var r=board[k]||{};
+   rows[k]={id:k,name:String(r.name||'').slice(0,16),coins:+r.coins||0,
+    cups:+r.cups||0,level:+r.level||1,day:+r.day||1,
+    totalStars:+r.totalStars||0,dexCount:+r.dexCount||0,
+    ip:String(r.ip||''),updatedAt:+r.updatedAt||0,onBoard:true};});
+  /* 沒上排行榜的帳號(沒取暱稱)也列出來,才管得到;
+     IP 只存在雲端存檔,逐筆補齊(排行榜不放 IP) */
+  var ids=Object.keys(saveKeys).filter(function(k){
+   return k.indexOf('__')!==0;}).slice(0,120);
+  Object.keys(rows).forEach(function(k){
+   if(ids.indexOf(k)<0)ids.push(k);});
+  return Promise.all(ids.map(function(k){
+   return fbFetch('saves/'+k,'GET').then(function(d){
+    d=d||{};
+    if(rows[k]){if(d.ip)rows[k].ip=String(d.ip);}
+    else rows[k]={id:k,name:String(d.name||'').slice(0,16),
+     coins:+d.coins||0,cups:+d.cups||0,level:+d.level||1,day:+d.day||1,
+     totalStars:+d.totalStars||0,dexCount:+d.dexCount||0,
+     ip:String(d.ip||''),updatedAt:+d.updatedAt||0,onBoard:false};
+   }).catch(function(){});})).then(function(){return rows;});
+ }).then(function(rows){
+  admRows=Object.keys(rows).map(function(k){return rows[k];});
+  admRows.sort(function(a,b){return b.coins-a.coins||b.cups-a.cups;});
+  var defCount=admRows.filter(function(r){
+   return r.onBoard&&r.name===DEFAULT_NAME;}).length;
+  var html='<p>管理員：'+esc(fbEmail)+'。共 '+admRows.length+' 個遊戲帳號'+
+   '（含沒取暱稱、未上排行榜的）。刪除紀錄會連同雲端存檔一起刪；'+
+   '封鎖帳號會同時封鎖該帳號編號與暱稱；封鎖 IP 後，同一網路位址都不能玩。'+
+   '管理員登入時不受封鎖影響，隨時能進來解封。</p>'+
+   '<div class="sheetBtns"><button data-act="admRefresh">重新整理</button>'+
+   (defCount?'<button class="btnDanger" data-act="admCleanup">清除預設名紀錄（'+
+    defCount+' 筆）</button>':'')+'</div>'+
+   '<h3>手動封鎖</h3>'+
+   '<div class="admManual"><input class="admInput" id="admIpInput" '+
+   'placeholder="輸入要封鎖的 IP" autocomplete="off">'+
+   '<button class="btnBan" data-act="admManualIp">封鎖這個 IP</button></div>'+
+   '<div class="admManual"><input class="admInput" id="admNameInput" '+
+   'placeholder="輸入要封鎖的暱稱" autocomplete="off">'+
+   '<button class="btnBan" data-act="admManualName">封鎖這個暱稱</button></div>'+
+   '<h3>全部遊戲帳號與排行榜紀錄</h3>'+
+   '<input id="admSearch" placeholder="搜尋暱稱、帳號編號或 IP" autocomplete="off">';
+  if(!admRows.length)html+='<p>目前沒有任何紀錄。</p>';
+  admRows.forEach(function(r){html+=admRowHtml(r);});
+  html+=admBanListHtml();
+  if(currentSheet==='admin'){
+   openSheet('管理面板',html,'admin');
+   var si=$('admSearch');
+   if(si)si.oninput=function(){
+    var q=si.value.trim().toLowerCase();
+    document.querySelectorAll('.admRow[data-s]').forEach(function(el){
+     el.style.display=(!q||el.dataset.s.indexOf(q)>=0)?'':'none';});};}
+ }).catch(function(e){
+  if(currentSheet==='admin')openSheet('管理面板',
+   '<p>讀取失敗（'+esc(e.message)+'），檢查一下網路再試一次。</p>'+
+   '<div class="sheetBtns"><button class="btnMain" data-act="admRefresh">重新整理</button></div>',
+   'admin');});}
+function admFind(id){return admRows.filter(function(r){return r.id===id;})[0];}
+function admDone(msg){floatText(msg,50,26,24);beepSnd(1568,.14,.08);
+ checkBan();if(currentSheet==='admin')showAdmin();}
+function admFail(){floatText('操作失敗，檢查一下網路',50,26,22,'#ff9d8a');}
+function admDelete(id,btn){
+ if(!isAdmin)return;
+ if(btn&&btn.dataset.confirm!=='1'){btn.dataset.confirm='1';
+  btn.textContent=(id===fbPlayerId()?'這是你自己的紀錄，確定刪除？':'確定刪除？再按一次');
+  return;}
+ Promise.all([fbFetch('leaderboard/'+id,'DELETE'),
+  fbFetch('saves/'+id,'DELETE')])
+  .then(function(){admDone('紀錄已刪除');}).catch(admFail);}
+function admBanAccount(id){
+ if(!isAdmin)return;var r=admFind(id);if(!r)return;
+ bansData.accounts[id]={name:r.name||'',ip:r.ip||'',at:Date.now(),by:fbEmail};
+ if(r.name&&r.name!==DEFAULT_NAME)
+  bansData.names[nameKey(r.name)]={name:r.name,at:Date.now(),by:fbEmail};
+ saveBans().then(function(){admDone('已封鎖帳號：'+(r.name||id));}).catch(admFail);}
+function admBanIp(id){
+ if(!isAdmin)return;var r=admFind(id);if(!r||!r.ip)return;
+ bansData.ips[ipKey(r.ip)]={ip:r.ip,name:r.name||'',at:Date.now(),by:fbEmail};
+ saveBans().then(function(){admDone('已封鎖 IP：'+r.ip);}).catch(admFail);}
+function admManualBan(kind){
+ if(!isAdmin)return;
+ if(kind==='ip'){
+  var ip=($('admIpInput')||{}).value||'';ip=ip.trim();
+  if(!/^[0-9a-fA-F:.]+$/.test(ip)||!/[.:]/.test(ip)){
+   floatText('IP 格式不正確',50,26,22,'#ff9d8a');return;}
+  bansData.ips[ipKey(ip)]={ip:ip,name:'',at:Date.now(),by:fbEmail};
+  saveBans().then(function(){admDone('已封鎖 IP：'+ip);}).catch(admFail);
+ }else{
+  var n=($('admNameInput')||{}).value||'';n=n.trim().slice(0,16);
+  if(!n){floatText('先輸入暱稱',50,26,22,'#ff9d8a');return;}
+  bansData.names[nameKey(n)]={name:n,at:Date.now(),by:fbEmail};
+  saveBans().then(function(){admDone('已封鎖暱稱：'+n);}).catch(admFail);}}
+function admUnban(arg){
+ if(!isAdmin)return;
+ var parts=String(arg||'').split('|'),type=parts[0],key=parts.slice(1).join('|');
+ if(!bansData[type]||!key)return;
+ delete bansData[type][key];
+ /* 解封帳號時,連同該暱稱的封鎖一起解除,免得解了還進不來 */
+ if(type==='accounts'){var r=admFind(key);
+  if(r&&r.name)delete bansData.names[nameKey(r.name)];}
+ saveBans().then(function(){admDone('已解封');}).catch(admFail);}
+function admCleanupDefault(btn){
+ if(!isAdmin)return;
+ var ids=admRows.filter(function(r){
+  return r.onBoard&&r.name===DEFAULT_NAME;}).map(function(r){return r.id;});
+ if(!ids.length){floatText('沒有預設名紀錄了',50,26,22);return;}
+ if(btn&&btn.dataset.confirm!=='1'){btn.dataset.confirm='1';
+  btn.textContent='確定清除 '+ids.length+' 筆預設名紀錄？再按一次';return;}
+ Promise.all(ids.map(function(id){
+  return fbFetch('leaderboard/'+id,'DELETE');}))
+  .then(function(){admDone('已清除 '+ids.length+' 筆預設名紀錄');})
+  .catch(admFail);}
+/* 進遊戲就記錄 IP 並檢查封鎖,之後定期再檢查 */
+fetchMyIp();
+loadBans().then(checkBan);
+setInterval(function(){loadBans().then(checkBan);},45000);
 /* Google 登入:登入後進度存到自己的雲端存檔並自動載入,未登入照樣能玩 */
 var gAuth=null,gAuthLoading=null;
 function gLoadScript(src){return new Promise(function(res,rej){
@@ -3665,42 +4079,59 @@ function gEnsureAuth(){
  return gAuthLoading;}
 function gUpdateUI(){
  var t=$('btnGoogleText'),h=$('googleHint');if(!t)return;
- if(fbUid){t.textContent='已登入：'+(fbUserName||'Google 帳號')+'（點此登出）';
-  if(h)h.textContent='進度會自動存到雲端存檔，換裝置登入同一個帳號就能接續。';}
+ var ba=$('btnAdmin');if(ba)ba.classList.toggle('show',isAdmin);
+ if(fbUid){t.textContent='已登入：'+(fbUserName||'Google 帳號')+
+   (isAdmin?'（管理員）':'')+'（點此登出）';
+  if(h)h.textContent=isAdmin?
+   '管理員權限已啟用，主選單有「管理面板」，可以管理帳號、封鎖 IP、刪除排行榜紀錄。':
+   '進度會自動存到雲端存檔，換裝置登入同一個帳號就能接續。';}
  else{t.textContent='用 Google 登入';
   if(h)h.textContent='登入後進度存到雲端存檔，換裝置也能接續；不登入也能玩。';}}
 function gOnUser(user){
  var wasUid=fbUid;
  fbUid=user?user.uid:null;
  fbUserName=user?(user.displayName||''):'' ;
- gUpdateUI();
+ fbEmail=user?String(user.email||'').trim().toLowerCase():'';
+ isAdmin=!!(user&&ADMIN_EMAILS.indexOf(fbEmail)>=0);
+ if(user&&user.getIdToken)user.getIdToken().then(function(t){
+  fbIdToken=t||'';}).catch(function(){});
+ else fbIdToken='';
+ gUpdateUI();checkBan();
+ if(isAdmin)floatText('管理員權限已啟用',50,20,24);
  if(user&&fbUid!==wasUid){
-  if(fbUserName&&!nickName()){var gn=fbUserName.trim().slice(0,16);
+  if(fbUserName&&!nickName()&&fbUserName.trim()!==DEFAULT_NAME){
+   var gn=fbUserName.trim().slice(0,16);
    try{localStorage.setItem(NICK_KEY,gn);}catch(e){}
    fbEnv.playerName=gn;var gi=$('nickInput');if(gi)gi.value=gn;}
   floatText('Google 登入成功，正在載入雲端存檔',50,26,24);
   var tries=0;
   (function load(){if(fbBusy&&tries++<12){setTimeout(load,500);return;}
    fbBootPending=false;fbDownload(true);})();}
- if(!user&&wasUid)floatText('已登出，進度改存這台裝置',50,26,22);}
-function gToggle(){
- audio();
- if(fbUid){gEnsureAuth().then(function(a){return a.signOut();})
-   .catch(function(){floatText('登出失敗，檢查一下網路',50,26,22,'#ff9d8a');});return;}
+ if(!user&&wasUid){floatText('已登出，進度改存這台裝置',50,26,22);checkBan();}}
+function gSignIn(){
  var t=$('btnGoogleText');if(t)t.textContent='登入中…';
- gEnsureAuth().then(function(a){
+ return gEnsureAuth().then(function(a){
   var provider=new firebase.auth.GoogleAuthProvider();
+  provider.setCustomParameters({prompt:'select_account'});
   return a.signInWithPopup(provider).catch(function(e){
    if(e&&(e.code==='auth/popup-blocked'||e.code==='auth/operation-not-supported-in-this-environment'))
     return a.signInWithRedirect(provider);
    throw e;});
  }).catch(function(e){
-  gUpdateUI();
+  gUpdateUI();checkBan();
   if(e&&e.code==='auth/popup-closed-by-user')return;
   floatText('Google 登入失敗，檢查一下網路再試一次',50,26,22,'#ff9d8a');});}
+function gToggle(){
+ audio();
+ if(fbUid){gEnsureAuth().then(function(a){return a.signOut();})
+   .catch(function(){floatText('登出失敗，檢查一下網路',50,26,22,'#ff9d8a');});return;}
+ gSignIn();}
 var btnG=$('btnGoogle');if(btnG)btnG.onclick=gToggle;
 /* 開遊戲就靜默檢查登入狀態,已登入自動載入雲端存檔 */
 setTimeout(function(){gEnsureAuth().catch(function(){});},1200);
+setInterval(function(){
+ if(gAuth&&gAuth.currentUser)gAuth.currentUser.getIdToken()
+  .then(function(t){fbIdToken=t||'';}).catch(function(){});},20*60*1000);
 /* 進度有變動就自動同步(出杯/升級/領任務都會走到 refreshHUD) */
 setInterval(function(){saveLocalBoard();
  if(cloudDirty&&fbReady()&&!fbBusy&&!fbBootPending)fbUpload(false);},4000);
@@ -3842,19 +4273,20 @@ function showMenu(){refreshHUD();var inp=$('nickInput');
  var bm=$('boardMode');if(bm)bm.textContent=fbReady()?
   '雲端排行':'本機排行（雲端未連上）';
  var nh=$('nickHint');if(nh)nh.textContent=fbReady()?
-  '排行榜會顯示這個名字，會同步到雲端排行。':
-  '排行榜會顯示這個名字。目前雲端未連上，先顯示本機排行。';
+  '取了暱稱才會上雲端排行榜；沒取暱稱也能玩，但不會出現在排行榜。':
+  '取了暱稱才會上排行榜。目前雲端未連上，先顯示本機排行。';
  $('menu').classList.add('show');syncPause();}
 $('nickSave').onclick=function(){audio();setNickname($('nickInput').value);};
 $('nickInput').addEventListener('keydown',function(e){
  if(e.key==='Enter'){e.preventDefault();audio();setNickname(e.target.value);}});
-function hideMenu(){$('menu').classList.remove('show');syncPause();}
-$('btnPlay').onclick=function(){audio();hideMenu();
+function hideMenu(){if(isBanned&&!isAdmin){checkBan();return;}
+ $('menu').classList.remove('show');syncPause();}
+$('btnPlay').onclick=function(){audio();if(isBanned&&!isAdmin){checkBan();return;}hideMenu();
  if(state.free){state.free=false;$('modeBtn').textContent='自由調製';newOrder();}
  updateOrderUI();beepSnd(1047,.14,.08);
  setStatus('第 '+G.day+' 天營業中，照客人的單調飲料');
  if(!G.tutSeen){G.tutSeen=true;showTutorial(0);}};
-$('btnFree').onclick=function(){audio();hideMenu();
+$('btnFree').onclick=function(){audio();if(isBanned&&!isAdmin){checkBan();return;}hideMenu();
  state.free=true;$('modeBtn').textContent='訂單模式';updateOrderUI();
  setStatus('自由調製模式，想調什麼自己調');};
 $('btnShop').onclick=function(){audio();showShop();};
@@ -3864,6 +4296,7 @@ $('btnDexMenu').onclick=function(){audio();openDex();syncPause();};
 $('btnTut').onclick=function(){audio();showTutorial(0);};
 $('btnSet').onclick=function(){audio();showSettings();};
 $('btnBoard').onclick=function(){audio();showLeaderboard();};
+$('btnAdmin').onclick=function(){audio();showAdmin();};
 $('hudMenu').onclick=function(){audio();showMenu();};
 $('hudShop').onclick=function(){audio();showShop();};
 $('hudTasks').onclick=function(){audio();showTasks();};
@@ -3874,6 +4307,7 @@ $('modeBtn').addEventListener('click',function(){setTimeout(function(){
 /* 鍵盤操作 */
 var spacePour=false;
 addEventListener('keydown',function(e){
+ if(isBanned&&!isAdmin)return;
  if(e.target&&(e.target.tagName==='TEXTAREA'||e.target.tagName==='INPUT'))return;
  if(e.code==='Space'&&!spacePour&&!state.paused){e.preventDefault();spacePour=true;startPour();}
  else if(e.code==='Enter'&&!state.paused){takeSnap();$('serve').click();}
