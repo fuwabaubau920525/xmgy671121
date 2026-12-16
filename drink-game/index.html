@@ -726,6 +726,100 @@ body.order-collapsed #order{padding:7px 10px}
  #chatRow{gap:10px}
  #chatSend{min-width:96px}
 }
+
+/* ===== 手作工坊 ===== */
+#hcBar{display:flex;gap:7px;align-items:stretch;margin-bottom:8px;flex-wrap:wrap}
+#hcBar button{flex:1 1 auto;min-height:44px;font-size:14px;border-radius:13px}
+#hcBar .hcOpen{background:#8a6a2a;color:#fff6e0;border-color:#d9b45a;font-weight:900}
+#hcBar .hcPrefer.on{background:#2e7d6b;color:#eafff6;border-color:#8fd8c2}
+#hcBar .hcStock{flex:1 1 100%;font-size:12px;font-weight:800;color:#ffd9a3;line-height:1.5}
+.hcBadge{display:inline-block;margin-left:5px;padding:0 7px;border-radius:999px;
+ background:#8a6a2a;color:#fff6e0;font-size:11px;font-weight:900;vertical-align:2px}
+.hcBadge.q4{background:#d9a83c;color:#331c04}.hcBadge.q3{background:#3a9a83;color:#eafff6}
+#hcModal{position:fixed;inset:0;z-index:44;display:none;background:rgba(10,6,3,.78);
+ backdrop-filter:blur(4px);padding:calc(12px + env(safe-area-inset-top,0px)) 10px
+ calc(12px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+#hcModal.show{display:block}
+#hcBox{max-width:880px;height:100%;margin:0 auto;display:flex;flex-direction:column;
+ background:#241a12;border:1.5px solid rgba(255,209,102,.65);border-radius:20px;
+ padding:14px 16px 12px;box-shadow:0 28px 80px rgba(0,0,0,.75);overflow:hidden}
+#hcHead{display:flex;align-items:center;gap:12px}
+#hcHead h2{margin:0;font-size:24px;color:#ffd166;letter-spacing:.05em;
+ font-family:ui-rounded,"PingFang TC","Microsoft JhengHei",sans-serif}
+#hcCoins{font-weight:900;color:#ffd166}
+#hcClose{margin-left:auto;min-height:40px;padding:6px 16px;border-radius:999px}
+#hcRecipes{display:flex;gap:7px;flex-wrap:wrap;margin:11px 0}
+#hcRecipes button{flex:1 1 96px;min-height:52px;border-radius:14px;font-size:14.5px;
+ line-height:1.25;padding:7px 4px}
+#hcRecipes button small{display:block;font-size:11px;opacity:.82;font-weight:700}
+#hcRecipes button.on{background:#8a6a2a;color:#fff6e0;border-color:#ffd166}
+#hcRecipes button.locked{opacity:.5}
+#hcRecipes button .hcReady{color:#7fe3a8;font-weight:900}
+#hcMain{flex:1;min-height:0;display:flex;gap:14px}
+#hcStageWrap{flex:1.05;min-width:0;position:relative;border-radius:18px;overflow:hidden;
+ background:linear-gradient(180deg,#3a2a1a,#241a12 70%);border:1px solid rgba(255,209,102,.35);
+ min-height:280px}
+#hcCanvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:pointer}
+#hcPhaseTag{position:absolute;left:10px;top:10px;background:rgba(24,16,10,.82);
+ border:1px solid rgba(255,209,102,.55);color:#ffd166;font-weight:900;font-size:13px;
+ border-radius:999px;padding:5px 13px;pointer-events:none}
+#hcSide{flex:1;min-width:0;overflow-y:auto;-webkit-overflow-scrolling:touch;padding-right:2px}
+#hcTitle{font-size:21px;font-weight:900;color:#fff3df}
+#hcTitle .hcLv{font-size:12.5px;color:#ffd166;margin-left:8px}
+#hcDesc{font-size:13.5px;line-height:1.6;opacity:.92;margin:4px 0 8px}
+#hcSteps{display:flex;gap:5px;flex-wrap:wrap;margin:6px 0}
+#hcSteps span{font-size:12px;font-weight:900;border-radius:999px;padding:4px 10px;
+ background:rgba(255,243,223,.09);border:1px solid rgba(255,243,223,.2);opacity:.75}
+#hcSteps span.now{background:#d99a35;color:#2a1a05;border-color:#ffe1a3;opacity:1}
+#hcSteps span.done{background:#2e7d6b;color:#eafff6;border-color:#8fd8c2;opacity:1}
+#hcHint{font-size:15px;font-weight:900;line-height:1.55;color:#ffd9a3;min-height:46px;
+ background:rgba(255,209,102,.09);border:1px solid rgba(255,209,102,.35);
+ border-radius:14px;padding:9px 12px;margin:8px 0}
+#hcMeters{margin:6px 0}
+.hcMeter{margin:7px 0}
+.hcMeter .hcMLab{display:flex;justify-content:space-between;font-size:12.5px;
+ font-weight:900;color:#ffd9a3;margin-bottom:3px}
+.hcTrack{position:relative;height:18px;border-radius:99px;overflow:hidden;
+ background:rgba(255,255,255,.14)}
+.hcZone{position:absolute;top:0;bottom:0;background:rgba(55,224,138,.5);
+ border-left:2px solid #37e08a;border-right:2px solid #37e08a}
+.hcFill{position:absolute;left:0;top:0;bottom:0;width:0;border-radius:99px;
+ background:linear-gradient(90deg,#3a9a83,#ffd166)}
+.hcNeedle{position:absolute;top:-2px;bottom:-2px;width:4px;margin-left:-2px;background:#fff;
+ border-radius:2px;box-shadow:0 0 6px rgba(0,0,0,.6)}
+.hcFill.hot{background:linear-gradient(90deg,#ffd166,#e05a2e)}
+.hcFill.bad{background:linear-gradient(90deg,#b03a2e,#e05a2e)}
+#hcBtns{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+#hcBtns button{flex:1 1 120px;min-height:54px;font-size:16.5px;font-weight:900;
+ border-radius:15px;padding:10px}
+#hcBtns button small{display:block;font-size:11.5px;font-weight:700;opacity:.85}
+#hcBtns .hcMainBtn{background:#d99a35;color:#2a1a05;border-color:#ffe1a3}
+#hcBtns .hcGo{background:#3d8f55;color:#eafff6;border-color:#b8ecc2}
+#hcBtns .hcFire.on{background:#b84a2a;color:#fff3df;border-color:#e8a184}
+#hcBtns button:disabled{opacity:.45;cursor:not-allowed}
+#hcInv{font-size:13px;line-height:1.65;background:rgba(255,243,223,.06);
+ border:1px solid rgba(255,243,223,.16);border-radius:14px;padding:10px 12px;margin-top:6px}
+#hcInv b{color:#ffd166}
+.hcQ{font-weight:900}.hcQ.q4{color:#ffd166}.hcQ.q3{color:#7fe3a8}
+.hcQ.q2{color:#a8d8f0}.hcQ.q1{color:#e8d8b8}.hcQ.q0{color:#ff9d8a}
+#hcBatches{display:flex;gap:8px;flex-wrap:wrap;margin-top:11px}
+#hcBatches:empty{display:none}
+.hcBatch{flex:1 1 150px;text-align:left;border-radius:14px;padding:9px 12px;
+ font-size:13.5px;line-height:1.45;min-height:52px}
+.hcBatch.on{border-color:#ffd166;background:rgba(217,154,53,.22)}
+.hcBatch .hcReady{color:#7fe3a8;font-weight:900}
+@media (max-width:760px){
+ #hcBox{padding:11px 11px 9px;border-radius:17px}
+ #hcHead h2{font-size:20px}
+ #hcRecipes{gap:6px;margin:8px 0}
+ #hcRecipes button{flex:1 1 74px;min-height:48px;font-size:13px}
+ #hcMain{flex-direction:column;gap:9px;overflow-y:auto;-webkit-overflow-scrolling:touch}
+ #hcStageWrap{flex:0 0 300px;min-height:300px}
+ #hcSide{overflow:visible;flex:0 0 auto}
+ #hcHint{min-height:0;font-size:14px}
+ #hcBtns button{min-height:52px;font-size:15.5px}
+}
+@media (prefers-reduced-motion:reduce){#hcBox{animation:none}}
 </style>
 </head>
 <body>
@@ -753,7 +847,7 @@ body.order-collapsed #order{padding:7px 10px}
       <button data-tab="fin">搖勻・完成</button>
     </div>
     <div class="page show" id="page-tea"><div id="teaSeason"><button data-season="cold" class="on">冰茶飲</button><button data-season="hot">冬日熱飲</button></div><div class="grid" id="teaGrid"></div></div>
-    <div class="page" id="page-top"><div class="grid" id="topGrid"></div></div>
+    <div class="page" id="page-top"><div id="hcBar"></div><div class="grid" id="topGrid"></div></div>
     <div class="page" id="page-ice">
       <div class="row"><span class="lab">冰塊</span>
         <div class="seg" id="iceSeg">
@@ -783,6 +877,7 @@ body.order-collapsed #order{padding:7px 10px}
         <button id="stirBtn">攪拌<small>吧匙旋轉</small></button>
         <button id="strawBtn">插吸管<small>條紋吸管</small></button>
         <button id="sealBtn">封膜<small>青馨符泉封膜機</small></button>
+        <button id="hcBtnFin">手作工坊<small>搓愛玉・熬珍珠</small></button>
         <button id="dexBtn2">飲料圖鑑<small>收集配方</small></button>
         <button id="dumpBtn">倒掉重做<small>清空杯子</small></button>
       </div>
@@ -799,7 +894,7 @@ body.order-collapsed #order{padding:7px 10px}
 </div>
 <div id="dexModal" role="dialog" aria-label="飲料圖鑑">
   <div id="dexBox">
-    <div id="dexHead"><h2>飲料圖鑑</h2><span id="dexProgress">已收集 0 / 78 款</span>
+    <div id="dexHead"><h2>飲料圖鑑</h2><span id="dexProgress">已收集 0 / 83 款</span>
       <button id="dexClose">關閉</button></div>
     <div id="dexBar"><div id="dexBarFill"></div></div>
     <div id="dexFilters">
@@ -810,6 +905,7 @@ body.order-collapsed #order{padding:7px 10px}
       <button data-f="rare">稀有</button>
       <button data-f="epic">史詩</button>
       <button data-f="legend">傳說</button>
+      <button data-f="hand">手作配方</button>
     </div>
     <div id="dexGrid"></div>
   </div>
@@ -830,14 +926,14 @@ body.order-collapsed #order{padding:7px 10px}
   <div id="menuLeft">
    <span id="menuBadge">青馨符泉 · 現泡茶飲</span>
    <h1>培根茶飲<br><span class="hl">調飲大師</span></h1>
-   <p id="menuSub">新菜單上架：冬瓜茶、黑糖鮮奶、泰式奶茶、楊枝甘露，
-   料多了芋圓、地瓜圓、粉粿、愛玉、仙草、起司奶蓋、芋泥。照客人的單慢慢調，
+   <p id="menuSub">手作工坊開張：自己搓愛玉、揉芋圓、熬黑糖珍珠、打奶蓋、醃檸檬，
+   品質越好賣越貴，客人還會點手作限定。照客人的單慢慢調，
    倒太滿會溢出來，冰飲可以倒進雪克杯搖勻再倒回來。</p>
    <div id="menuStats">
     <div class="mStat"><b id="msDay">第 1 天</b><span>營業進度</span></div>
     <div class="mStat"><b id="msCoins">0</b><span>金幣</span></div>
     <div class="mStat"><b id="msStars">0</b><span>總星星</span></div>
-    <div class="mStat"><b id="msDex">0/78</b><span>圖鑑收集</span></div>
+    <div class="mStat"><b id="msDex">0/83</b><span>圖鑑收集</span></div>
    </div>
    <div id="onlineBar"><div class="obHead"><span class="onDot"></span><span id="onlineCount">正在看誰在玩…</span></div>
     <div class="obNames" id="onlineNames"></div></div>
@@ -862,13 +958,14 @@ body.order-collapsed #order{padding:7px 10px}
      <button id="btnDexMenu">飲料圖鑑</button>
      <button id="btnTut">新手教學</button>
      <button id="btnSet">設定・存檔</button>
+     <button id="btnCraft" style="grid-column:1/-1">手作工坊<small id="craftSub">搓愛玉・揉芋圓・熬珍珠，品質決定售價</small></button>
      <button id="btnChat" style="grid-column:1/-1">即時聊天室<small id="chatMode">跟其他店長即時聊天</small></button>
      <button id="btnBoard" style="grid-column:1/-1">排行榜<small id="boardMode">雲端排行</small></button>
      <button id="btnAdmin" style="grid-column:1/-1">管理面板<small>管理員專用</small></button>
      <button id="btnRanked" style="grid-column:1/-1">上榜模式：關<small id="rankedSub">金幣顯示無限，上榜金幣另外算</small></button>
     </div>
    </div>
-   <div id="menuFoot">拖曳轉視角 · 點機器也能操作 · 雪克杯在「搖勻・完成」裡，點了就搖</div>
+   <div id="menuFoot">拖曳轉視角 · 點機器也能操作 · 手作材料先備好，客人點手作限定才不慌</div>
   </div>
  </div>
 </div>
@@ -896,6 +993,27 @@ body.order-collapsed #order{padding:7px 10px}
    placeholder="跟其他店長聊聊…" autocomplete="off" enterkeyhint="send">
    <button id="chatSend" type="submit">送出</button></div></form>
   <div id="chatHint" role="status"></div>
+ </div>
+</div>
+<div id="hcModal" role="dialog" aria-label="手作工坊">
+ <div id="hcBox">
+  <div id="hcHead"><h2>手作工坊</h2><span id="hcCoins"></span>
+   <button id="hcClose">關閉</button></div>
+  <div id="hcRecipes"></div>
+  <div id="hcMain">
+   <div id="hcStageWrap"><canvas id="hcCanvas"></canvas>
+    <div id="hcPhaseTag"></div></div>
+   <div id="hcSide">
+    <div id="hcTitle"></div>
+    <div id="hcDesc"></div>
+    <div id="hcSteps"></div>
+    <div id="hcHint" role="status"></div>
+    <div id="hcMeters"></div>
+    <div id="hcBtns"></div>
+    <div id="hcInv"></div>
+   </div>
+  </div>
+  <div id="hcBatches"></div>
  </div>
 </div>
 <div id="sheet" role="dialog" aria-modal="true">
@@ -1015,105 +1133,95 @@ function spendCoins(n){if(isAdmin)return true;
 function dexGotCount(){return isAdmin?dex.length:
  dex.filter(function(e){return e.count>0;}).length;}
 
-/* ===== 遊戲音效:WebAudio 合成 ===== */
-var AC=null,pourGain=null,masterGain=null;
-function audio(){if(!AC){try{AC=new (window.AudioContext||window.webkitAudioContext)();}catch(e){}}
+/* ===== 遊戲音效:真實錄音取樣(公開授權 CC0,Freesound)=====
+   倒水/冰塊/搖杯/蒸氣棒/收銀/服務鈴等都是真錄音;
+   沒有合適取樣的電子聲(嗶聲、馬達聲)直接拿掉,不用合成器假裝。 */
+var AC=null,masterGain=null;
+var SND_FILES={pour:'pour',icedrop:'icedrop',iceshake:'iceshake',drawer:'drawer',bell:'bell',splash:'splash',straw:'straw',steam:'steam',
+ stir:'stir',whisk:'whisk',chop:'chop',bubbles:'bubbles',squish:'squish',
+ coins:'coins',jelly:'jelly',lidpop:'lidpop'};
+var sndBuf={},sndLoading={},soundCfg={on:true,vol:.8};
+try{var _sc=JSON.parse(localStorage.getItem('baconTeaSound')||'null');
+ if(_sc){soundCfg.on=_sc.on!==false;
+  soundCfg.vol=clamp(+_sc.vol||.8,0,1);}}catch(e){}
+function saveSoundCfg(){try{localStorage.setItem('baconTeaSound',
+ JSON.stringify(soundCfg));}catch(e){}}
+function audio(){if(!AC){try{AC=new (window.AudioContext||window.webkitAudioContext)();}catch(e){}
+  if(AC)loadAllSnd();}
  if(AC&&AC.state==='suspended')AC.resume();return AC;}
+function loadSnd(name){
+ if(sndBuf[name]||sndLoading[name]||!AC)return;sndLoading[name]=true;
+ fetch('assets/audio/'+SND_FILES[name]+'.mp3')
+  .then(function(r){return r.arrayBuffer();})
+  .then(function(ab){return AC.decodeAudioData(ab);})
+  .then(function(buf){sndBuf[name]=buf;})
+  .catch(function(){});}
+function loadAllSnd(){Object.keys(SND_FILES).forEach(loadSnd);}
 function masterOut(){if(!masterGain){masterGain=AC.createGain();
   var comp=AC.createDynamicsCompressor();
-  comp.threshold.value=-18;comp.ratio.value=6;comp.attack.value=.004;comp.release.value=.18;
+  comp.threshold.value=-16;comp.ratio.value=5;comp.attack.value=.004;
+  comp.release.value=.18;
   masterGain.connect(comp);comp.connect(AC.destination);applyVolume();}
  return masterGain;}
-function applyVolume(){if(masterGain)masterGain.gain.value=.42;}
+function applyVolume(){if(masterGain)
+ masterGain.gain.value=soundCfg.on?.85*soundCfg.vol:0;}
 function panOut(x){var p=AC.createStereoPanner?AC.createStereoPanner():AC.createGain();
- if(p.pan)p.pan.value=clamp(x||0,-.35,.35);p.connect(masterOut());return p;}
-function noiseBuf(){var b=AC.createBuffer(1,AC.sampleRate*1.2,AC.sampleRate),d=b.getChannelData(0);
- for(var i=0;i<d.length;i++)d[i]=Math.random()*2-1;return b;}
-var sharedNoise=null;
-function noiseSrc(){if(!sharedNoise)sharedNoise=noiseBuf();
- var s=AC.createBufferSource();s.buffer=sharedNoise;s.loop=true;return s;}
-/* 倒茶:低頻咕嚕 + 高頻水流嘶聲,音高隨水位上升 */
-function pourSound(on){if(!audio())return;
- if(on&&!pourGain){var out=panOut(0);
-  var s1=noiseSrc(),f1=AC.createBiquadFilter();f1.type='bandpass';f1.Q.value=.7;
-  var s2=noiseSrc(),f2=AC.createBiquadFilter();f2.type='highpass';f2.frequency.value=3800;
-  var g2=AC.createGain();g2.gain.value=.05;
-  pourGain=AC.createGain();pourGain.gain.value=0;
-  s1.connect(f1);f1.connect(pourGain);s2.connect(f2);f2.connect(g2);g2.connect(pourGain);
-  pourGain.connect(out);s1.start();s2.start();
-  var lfo=AC.createOscillator(),lg=AC.createGain();
-  lfo.frequency.value=7.3;lg.gain.value=140;lfo.connect(lg);lg.connect(f1.frequency);lfo.start();
-  pourGain.gain.linearRampToValueAtTime(.18,AC.currentTime+.18);
-  pourGain._f=f1;pourGain._src=[s1,s2,lfo];}
- if(!on&&pourGain){var g=pourGain;pourGain=null;
-  g.gain.linearRampToValueAtTime(0,AC.currentTime+.2);
-  setTimeout(function(){g._src.forEach(function(s){try{s.stop();}catch(e){}});},320);
-  }}
-function pourPitch(fill){if(pourGain&&pourGain._f)
- pourGain._f.frequency.value=620+fill*900;}
-/* 冰塊/玻璃叮噹:多泛音 + 玻璃共鳴 */
-function clink(vol,pan){if(!audio())return;var t=AC.currentTime,out=panOut(pan||0);
- var base=rand(2600,3400);
- [[1,1],[1.51,.55],[2.09,.34],[2.94,.18]].forEach(function(pr){
-  var o=AC.createOscillator(),g=AC.createGain();
-  o.type='sine';o.frequency.value=base*pr[0]*rand(.97,1.03);
-  g.gain.setValueAtTime((vol||.12)*pr[1],t);
-  g.gain.exponentialRampToValueAtTime(.0001,t+.34);
-  o.connect(g);g.connect(out);o.start(t);o.stop(t+.38);});
- var n=noiseSrc(),nf=AC.createBiquadFilter();nf.type='highpass';nf.frequency.value=5200;
- var ng=AC.createGain();ng.gain.setValueAtTime((vol||.12)*.5,t);
- ng.gain.exponentialRampToValueAtTime(.0001,t+.035);
- n.connect(nf);nf.connect(ng);ng.connect(out);n.start(t);n.stop(t+.05);}
-/* 入水濺起 */
-function splashSnd(pan,vol){if(!audio())return;var t=AC.currentTime,out=panOut(pan||0);
- var s=noiseSrc(),f=AC.createBiquadFilter();f.type='lowpass';
- f.frequency.setValueAtTime(2600,t);f.frequency.exponentialRampToValueAtTime(700,t+.28);
- var g=AC.createGain();g.gain.setValueAtTime(vol||.16,t);
- g.gain.exponentialRampToValueAtTime(.0001,t+.32);
- s.connect(f);f.connect(g);g.connect(out);s.start(t);s.stop(t+.36);
- for(var i=0;i<5;i++){var d=t+rand(.03,.2),o=AC.createOscillator(),og=AC.createGain();
-  o.type='sine';o.frequency.setValueAtTime(rand(900,1600),d);
-  o.frequency.exponentialRampToValueAtTime(rand(400,700),d+.07);
-  og.gain.setValueAtTime(.035,d);og.gain.exponentialRampToValueAtTime(.0001,d+.09);
-  o.connect(og);og.connect(out);o.start(d);o.stop(d+.1);}}
-/* 珍珠落杯彈跳:悶悶的噠 */
-function thock(pan,vol){if(!audio())return;var t=AC.currentTime,out=panOut(pan||0);
- var o=AC.createOscillator(),g=AC.createGain();
- o.type='sine';o.frequency.setValueAtTime(rand(240,300),t);
- o.frequency.exponentialRampToValueAtTime(95,t+.09);
- g.gain.setValueAtTime(vol||.16,t);g.gain.exponentialRampToValueAtTime(.0001,t+.13);
- o.connect(g);g.connect(out);o.start(t);o.stop(t+.15);
- var n=noiseSrc(),nf=AC.createBiquadFilter();nf.type='bandpass';nf.frequency.value=1100;nf.Q.value=1.4;
- var ng=AC.createGain();ng.gain.setValueAtTime((vol||.16)*.45,t);
- ng.gain.exponentialRampToValueAtTime(.0001,t+.04);
- n.connect(nf);nf.connect(ng);ng.connect(out);n.start(t);n.stop(t+.06);}
-/* 布丁噗通/攪爛:濕潤低頻 + 黏稠噪聲 */
-function plop(pan,vol){if(!audio())return;var t=AC.currentTime,out=panOut(pan||0);
- var o=AC.createOscillator(),g=AC.createGain();
- o.type='sine';o.frequency.setValueAtTime(320,t);
- o.frequency.exponentialRampToValueAtTime(68,t+.22);
- g.gain.setValueAtTime(vol||.3,t);g.gain.exponentialRampToValueAtTime(.0001,t+.3);
- o.connect(g);g.connect(out);o.start(t);o.stop(t+.32);
- var s=noiseSrc(),f=AC.createBiquadFilter();f.type='lowpass';f.frequency.value=900;
- var ng=AC.createGain();ng.gain.setValueAtTime((vol||.3)*.5,t);
- ng.gain.exponentialRampToValueAtTime(.0001,t+.24);
- s.connect(f);f.connect(ng);ng.connect(out);s.start(t);s.stop(t+.28);}
-/* 攪拌/搖勻的水聲 swish */
-function swish(pan,vol){if(!audio())return;var t=AC.currentTime,out=panOut(pan||0);
- var s=noiseSrc(),f=AC.createBiquadFilter();f.type='bandpass';f.Q.value=1.1;
- f.frequency.setValueAtTime(500,t);
- f.frequency.linearRampToValueAtTime(1150,t+.14);
- f.frequency.linearRampToValueAtTime(560,t+.3);
- var g=AC.createGain();g.gain.setValueAtTime(0,t);
- g.gain.linearRampToValueAtTime(vol||.1,t+.1);
- g.gain.linearRampToValueAtTime(0,t+.32);
- s.connect(f);f.connect(g);g.connect(out);s.start(t);s.stop(t+.36);}
-function popSnd(pan){thock(pan||0,.13);}
-function chime(good){if(!audio())return;var notes=good?[523,659,784,1047]:[392,330,262];
- notes.forEach(function(fr,i){var o=AC.createOscillator(),g=AC.createGain(),t=AC.currentTime+i*.11;
-  o.type='triangle';o.frequency.value=fr;g.gain.setValueAtTime(.15,t);
-  g.gain.exponentialRampToValueAtTime(.0001,t+.5);
-  o.connect(g);g.connect(panOut(-.3+i*.2));o.start(t);o.stop(t+.55);});}
+ if(p.pan)p.pan.value=clamp(x||0,-.6,.6);p.connect(masterOut());return p;}
+/* 一次性取樣:vol 0~1 自然音量,rate 微調避免每次一模一樣 */
+function playSnd(name,vol,pan,rate,delay){
+ if(!soundCfg.on||!audio())return null;
+ var buf=sndBuf[name];if(!buf){loadSnd(name);return null;}
+ var src=AC.createBufferSource();src.buffer=buf;
+ src.playbackRate.value=rate||1;
+ var g=AC.createGain();g.gain.value=clamp(vol==null?.6:vol,0,1);
+ src.connect(g);g.connect(panOut(pan||0));
+ src.start(AC.currentTime+(delay||0));return src;}
+/* 循環取樣(倒水/蒸氣/熬煮/打發):回傳可調音量與停止的把手 */
+function loopSnd(name,vol,pan,rate){
+ if(!soundCfg.on||!audio())return null;
+ var buf=sndBuf[name];if(!buf){loadSnd(name);return null;}
+ var src=AC.createBufferSource();src.buffer=buf;src.loop=true;
+ src.playbackRate.value=rate||1;
+ var g=AC.createGain();g.gain.value=0;
+ g.gain.linearRampToValueAtTime(clamp(vol==null?.5:vol,0,1),AC.currentTime+.16);
+ src.connect(g);g.connect(panOut(pan||0));src.start();
+ var dead=false;
+ return {src:src,g:g,
+  setVol:function(v){if(!dead)g.gain.linearRampToValueAtTime(
+   clamp(v,0,1),AC.currentTime+.12);},
+  setRate:function(r){if(!dead)src.playbackRate.value=r;},
+  stop:function(){if(dead)return;dead=true;
+   g.gain.cancelScheduledValues(AC.currentTime);
+   g.gain.setValueAtTime(g.gain.value,AC.currentTime);
+   g.gain.linearRampToValueAtTime(0,AC.currentTime+.18);
+   try{src.stop(AC.currentTime+.24);}catch(e){}}};}
+var sndThrottle={};
+function throttled(key,ms){var now=performance.now();
+ if(sndThrottle[key]&&now-sndThrottle[key]<ms)return true;
+ sndThrottle[key]=now;return false;}
+/* 倒茶:真倒水錄音循環,水位越高聲音越亮一點 */
+var pourLoop=null;
+function pourSound(on){
+ if(on&&!pourLoop)pourLoop=loopSnd('pour',.55,0,.96);
+ if(!on&&pourLoop){pourLoop.stop();pourLoop=null;}}
+function pourPitch(fill){if(!pourLoop&&state.pouring)pourSound(true);
+ if(pourLoop)pourLoop.setRate(.92+clamp(fill,0,1.2)*.16);}
+/* 冰塊落杯/玻璃叮噹:真冰塊錄音 */
+function clink(vol,pan){if(throttled('clink',65))return;
+ playSnd('icedrop',clamp((vol||.1)*3.4,.12,.85),pan||0,rand(.92,1.12));}
+function splashSnd(pan,vol){if(throttled('splash',90))return;
+ playSnd('splash',clamp((vol||.14)*2.6,.15,.8),pan||0,rand(.94,1.08));}
+/* 配料落杯:塑膠蓋輕彈的悶聲,音量壓低 */
+function thock(pan,vol){if(throttled('thock',70))return;
+ playSnd('lidpop',clamp((vol||.14)*1.5,.08,.5),pan||0,rand(.72,.86));}
+/* 布丁噗通:果凍落盤錄音 */
+function plop(pan,vol){playSnd('jelly',clamp((vol||.25)*1.7,.15,.85),pan||0,rand(.95,1.05));}
+/* 攪拌水聲:吧匙攪玻璃杯錄音(短促取用) */
+function swish(pan,vol){if(throttled('swish',240))return;
+ playSnd('stir',clamp((vol||.1)*2.2,.1,.55),pan||0,rand(1.05,1.25));}
+function popSnd(pan){playSnd('lidpop',.42,pan||0,rand(1.05,1.2));}
+/* 出杯好評:櫃檯服務鈴;不好就不出聲,不假裝 */
+function chime(good){if(good)playSnd('bell',.55,-.1,1);}
 
 /* 場景 */
 var isMobile=(matchMedia('(pointer:coarse)').matches&&Math.min(innerWidth,innerHeight)<820)||innerWidth<640;
@@ -2162,12 +2270,14 @@ $('serve').onclick=function(){audio();
  else if(!state.free&&state.order&&state.order.milk){
   score=Math.max(0,score-6);det.push('客人要奶泡，沒打 -6');}
  if(state.sealed){var sb=5+(state.sealBonus||0);score=Math.min(100,score+sb);det.push('青馨符泉封膜完整 +'+sb);}
+ var hcRes=(typeof hcServeBonus==='function')?hcServeBonus(det):null;
+ if(hcRes)score=clamp(score+hcRes.score,0,100);
  if(state.overflow>.03){var pen=Math.min(15,Math.round(4+state.overflow*14));
   score=Math.max(0,score-pen);det.push('溢出來弄濕吧台 -'+pen);}
  det.unshift(drinkName()+'（'+state.sugar+'・'+
   (state.temp==='hot'?'熱飲':state.temp==='warm'?'常溫':iceName(ices.length))+'）');
  var stars=score>=90?'★★★★★':score>=75?'★★★★☆':score>=55?'★★★☆☆':score>=35?'★★☆☆☆':'★☆☆☆☆';
- var gain=Math.round((score*.6+(score>=90?20:0))*(state.tipMul||1));
+ var gain=Math.round((score*.6+(score>=90?20:0))*(state.tipMul||1)*(hcRes?hcRes.mul:1));
  addCoins(gain);state.done++;state.streak=score>=75?state.streak+1:0;
  $('coins').textContent=coinText();$('done').textContent=state.done;
  $('streak').textContent=state.streak;
@@ -2179,36 +2289,23 @@ $('serve').onclick=function(){audio();
  resetCup();if(!state.free)newOrder();updateOrderUI();};
 
 
-/* ===== 機器/封膜/溢出/圖鑑 共用音效 ===== */
-function beepSnd(fr,dur,vol,pan){if(!audio())return;var t=AC.currentTime;
- var o=AC.createOscillator(),g=AC.createGain();o.type='sine';o.frequency.value=fr||880;
- g.gain.setValueAtTime(vol||.08,t);g.gain.exponentialRampToValueAtTime(.0001,t+(dur||.12));
- o.connect(g);g.connect(panOut(pan||0));o.start(t);o.stop(t+(dur||.12)+.02);}
-function motorSnd(dur,pan){if(!audio())return;var t=AC.currentTime,out=panOut(pan||.45);
- var o=AC.createOscillator(),g=AC.createGain();o.type='sawtooth';
- o.frequency.setValueAtTime(72,t);o.frequency.linearRampToValueAtTime(118,t+.25);
- o.frequency.linearRampToValueAtTime(96,t+dur);
- var f=AC.createBiquadFilter();f.type='lowpass';f.frequency.value=420;
- g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.11,t+.12);
- g.gain.setValueAtTime(.11,t+dur-.15);g.gain.linearRampToValueAtTime(0,t+dur);
- o.connect(f);f.connect(g);g.connect(out);o.start(t);o.stop(t+dur+.05);
- var s=noiseSrc(),nf=AC.createBiquadFilter();nf.type='bandpass';nf.frequency.value=900;nf.Q.value=.7;
- var ng=AC.createGain();ng.gain.setValueAtTime(0,t);
- ng.gain.linearRampToValueAtTime(.035,t+.15);ng.gain.linearRampToValueAtTime(0,t+dur);
- s.connect(nf);nf.connect(ng);ng.connect(out);s.start(t);s.stop(t+dur+.05);}
-function hissSnd(dur,pan,vol){if(!audio())return;var t=AC.currentTime,out=panOut(pan||.45);
- var s=noiseSrc(),f=AC.createBiquadFilter();f.type='bandpass';f.frequency.value=3200;f.Q.value=.7;
- var g=AC.createGain();g.gain.setValueAtTime(0,t);
- g.gain.linearRampToValueAtTime(vol||.09,t+.06);
- g.gain.linearRampToValueAtTime(0,t+(dur||.5));
- s.connect(f);f.connect(g);g.connect(out);s.start(t);s.stop(t+(dur||.5)+.05);}
-function rattleSnd(pan){for(var i=0;i<6;i++)
- setTimeout(function(){clink(rand(.05,.13),(pan||-.5)+rand(-.15,.15));},i*rand(55,95));}
-function drawerSnd(){if(!audio())return;beepSnd(1320,.09,.09,.35);
- setTimeout(function(){beepSnd(1760,.14,.09,.35);thock(.35,.14);},110);}
-function unlockSnd(){[659,784,988,1319].forEach(function(fr,i){
- setTimeout(function(){beepSnd(fr,.22,.09,-.3+i*.2);},i*95);});}
-function pierceSnd(){if(!audio())return;thock(-.2,.14);}
+/* ===== 機器/封膜/溢出/圖鑑 共用音效(真實取樣)===== */
+/* 電子嗶聲沒有合適的真錄音,直接拿掉 */
+function beepSnd(){}
+/* AI搖飲料機:冰塊在杯裡搖的真錄音;封膜機本身安靜,不假裝馬達聲 */
+var motorLoop=null;
+function motorSnd(dur,pan){
+ if((pan||0)>=0)return;
+ if(motorLoop)motorLoop.stop();
+ motorLoop=loopSnd('iceshake',.6,pan||-.3,1.05);
+ setTimeout(function(){if(motorLoop){motorLoop.stop();motorLoop=null;}},
+  Math.max(200,(dur||1)*1000));}
+function hissSnd(dur,pan,vol){playSnd('steam',clamp((vol||.09)*4,.15,.7),pan||.45,1);}
+function rattleSnd(pan){playSnd('iceshake',.55,pan||-.5,rand(1,1.12));}
+function drawerSnd(){playSnd('drawer',.65,.3,1);}
+function unlockSnd(){playSnd('bell',.5,0,1.06);playSnd('coins',.32,.15,1,.18);}
+function pierceSnd(){playSnd('lidpop',.5,-.2,1.35);
+ playSnd('straw',.4,-.15,1,.32);}
 
 /* ===== 倒滿溢出:沿杯壁流下 + 吧台積水 + 配料被沖出 ===== */
 var spillTimer=1.2,overflowSndT=0,spilled=[];
@@ -2461,7 +2558,12 @@ var DEX_DEF=[
  ['grasshot',['taroball','redbeans'],'epic'],['almond',['peanut','taroball'],'epic'],
  ['milk',['pearl','taroball','sweetpotato','fenguo'],'legend'],
  ['yangzhi',['coconut','agar','aiyu'],'legend'],
- ['brownsugar',['pearl','taropaste','cheesecap'],'legend']];
+ ['brownsugar',['pearl','taropaste','cheesecap'],'legend'],
+ ['wintermelon',['aiyu','grassjelly'],'epic','aiyu'],
+ ['green',['cheesecap','aiyu'],'epic','cheesecap'],
+ ['honeylemon',['lemon','aiyu'],'epic','lemon'],
+ ['milk',['taroball','sweetpotato','grassjelly'],'legend','taroball'],
+ ['brownsugar',['pearl','cheesecap'],'legend','pearl']];
 function dexName(teaId,tops){
  var base=BASE_NAME[teaId]||'特調茶';
  if(!tops.length)return base==='水'?'冰水':base;
@@ -2471,7 +2573,7 @@ function dexName(teaId,tops){
  return pre+base;}
 var dex=DEX_DEF.map(function(d){
  return {tea:d[0],tops:d[1].slice(),rarity:d[2],name:dexName(d[0],d[1]),
-  count:0,sealedCount:0,custom:false};});
+  count:0,sealedCount:0,custom:false,hand:d[3]||null};});
 function recordDrink(){
  var mt=mainTeaObj();
  var teaId=mt.id==='mix'?(mt.from||state.mainTeaId||'milk'):mt.id;
@@ -2517,11 +2619,13 @@ function renderDex(){
  list.forEach(function(e){
   if(dexFilter==='got'&&!e.count&&!isAdmin)return;
   if(dexFilter==='winter'&&!teaById(e.tea).hot)return;
-  if(dexFilter!=='all'&&dexFilter!=='got'&&e.rarity!==dexFilter)return;
+  if(dexFilter==='hand'&&!e.hand)return;
+  if(dexFilter!=='all'&&dexFilter!=='got'&&dexFilter!=='hand'&&
+   dexFilter!=='winter'&&e.rarity!==dexFilter)return;
   var tea=teaById(e.tea),locked=!e.count&&!isAdmin;
   var dots=e.tops.map(function(id){
    return '<i class="dexDot d-'+id+'"></i>';}).join('');
-  var recipe=(tea.hot?'冬日熱飲・':'')+tea.name+
+  var recipe=(e.hand?'手作限定・':'')+(tea.hot?'冬日熱飲・':'')+tea.name+
    (e.tops.length?'＋'+e.tops.map(topName).join('＋'):(tea.hot?'':'（純茶）'));
   html+='<div class="dexCard '+RARITY[e.rarity].cls+(locked?' locked':'')+'">'+
    '<div class="dexCup"><div class="dexLiq" style="background:'+
@@ -2813,24 +2917,8 @@ function drawPos(lastDrink){
 
 
 /* ===== 雪克杯:倒進去、蓋上搖勻、再倒回玻璃杯 ===== */
-function metalHit(pan,vol){
- if(!audio())return;var t=AC.currentTime,out=panOut(pan||0);
- [1975,2637,3520,4699].forEach(function(fr,i){
-  var o=AC.createOscillator(),g=AC.createGain();
-  o.type='triangle';o.frequency.value=fr*rand(.94,1.06);
-  g.gain.setValueAtTime((vol||.08)*(.5/(i+1)),t);
-  g.gain.exponentialRampToValueAtTime(.0001,t+.13);
-  o.connect(g);g.connect(out);o.start(t);o.stop(t+.15);});
- var b=AC.createOscillator(),bg=AC.createGain();
- b.type='sine';b.frequency.setValueAtTime(rand(290,360),t);
- b.frequency.exponentialRampToValueAtTime(150,t+.09);
- bg.gain.setValueAtTime((vol||.08)*.7,t);
- bg.gain.exponentialRampToValueAtTime(.0001,t+.11);
- b.connect(bg);bg.connect(out);b.start(t);b.stop(t+.13);
- var n=noiseSrc(),nf=AC.createBiquadFilter();nf.type='highpass';nf.frequency.value=6000;
- var ng=AC.createGain();ng.gain.setValueAtTime((vol||.08)*.4,t);
- ng.gain.exponentialRampToValueAtTime(.0001,t+.03);
- n.connect(nf);nf.connect(ng);ng.connect(out);n.start(t);n.stop(t+.05);}
+function metalHit(pan,vol){if(throttled('metal',80))return;
+ playSnd('icedrop',clamp((vol||.08)*2.6,.1,.6),pan||0,rand(1.18,1.34));}
 var brushedTex2=brushedTex.clone();brushedTex2.needsUpdate=true;
 brushedTex2.wrapS=brushedTex2.wrapT=THREE.RepeatWrapping;brushedTex2.repeat.set(3,1);
 var shakerSteel=new THREE.MeshStandardMaterial({color:0xd2d7db,metalness:.96,
@@ -3183,19 +3271,10 @@ function setMilkStream(ax,ay,az,bx,by,bz){
  milkStream.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),
   new THREE.Vector3(dx/len,dy/len,dz/len));
  milkStream.visible=true;}
-/* 蒸氣聲 */
-function steamSndStart(){if(!audio()||steamNodes)return;var t=AC.currentTime,out=panOut(.45);
- var src=noiseSrc();src.loop=true;
- var f=AC.createBiquadFilter();f.type='bandpass';f.frequency.value=750;f.Q.value=.8;
- var g=AC.createGain();g.gain.setValueAtTime(0,t);
- g.gain.linearRampToValueAtTime(.06,t+.18);
- src.connect(f);f.connect(g);g.connect(out);src.start(t);
- steamNodes={s:src,f:f,g:g};}
-function steamSndStop(){if(!steamNodes||!AC)return;
- var t=AC.currentTime,n=steamNodes;steamNodes=null;
- n.g.gain.cancelScheduledValues(t);n.g.gain.setValueAtTime(n.g.gain.value,t);
- n.g.gain.linearRampToValueAtTime(0,t+.16);
- try{n.s.stop(t+.22);}catch(e){}}
+/* 蒸氣棒打奶泡:真蒸氣棒錄音循環 */
+function steamSndStart(){if(steamNodes)return;
+ steamNodes=loopSnd('steam',.42,.45,1);}
+function steamSndStop(){if(steamNodes){steamNodes.stop();steamNodes=null;}}
 function milkBtnLabel(txt,sub){$('milkBtn').innerHTML=txt+'<small>'+sub+'</small>';}
 function startMilk(){audio();
  if(milkAnim&&milkAnim.phase==='froth'){stopFroth(false);return;}
@@ -3275,7 +3354,7 @@ function updateMilk(dt){
   pitcherFoam.position.y=.6+k*.3;
   pitcherFoam.material.opacity=Math.min(.95,k*1.4);
   pitcherFoam.scale.y=.12+k*.22;
-  if(steamNodes){steamNodes.f.frequency.value=750+900*k;}
+  if(steamNodes&&steamNodes.setRate){steamNodes.setRate(.94+.22*k);}
   A.popT-=dt;
   if(A.popT<=0){A.popT=rand(.06,.2);
    burst(PITCH_REST.x+rand(-.2,.2),1.15+k*.25,PITCH_REST.z+rand(-.2,.2),2,.35);}
@@ -3380,10 +3459,10 @@ newOrder();rebuildLiquid();refreshName();
 var G={day:1,cupsToday:0,dayScores:[],xp:0,level:1,totalStars:0,perfect:0,
  sealedCups:0,shakenCups:0,pearlCups:0,earned:0,bestStreak:0,overflowCups:0,
  winterCups:0,shakerCups:0,milkCups:0,
- upgrades:{pour:0,patience:0,tip:0,seal:0,decor:0,ai:0},rankedCoins:0,rankedMode:false,
- tasksClaimed:{},achDone:{},daily:null,tutSeen:false};
+ upgrades:{pour:0,patience:0,tip:0,seal:0,decor:0,ai:0,craft:0},rankedCoins:0,rankedMode:false,
+ tasksClaimed:{},achDone:{},daily:null,tutSeen:false,hc:null};
 function todayStr(){var d=new Date();return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate();}
-function freshDaily(){return {date:todayStr(),served:0,perfect:0,sealed:0,earned:0,pearl:0,shaken:0,free:0,winter:0,shaker:0,milk:0};}
+function freshDaily(){return {date:todayStr(),served:0,perfect:0,sealed:0,earned:0,pearl:0,shaken:0,free:0,winter:0,shaker:0,milk:0,hand:0,handCup:0};}
 G.daily=freshDaily();
 state.paused=true;state.pourMul=1;state.tipMul=1;state.sealBonus=0;state.patienceMax=150;
 function dayTarget(){return Math.min(10,4+G.day);}
@@ -3391,7 +3470,8 @@ function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;');}
 function syncPause(){
  state.paused=$('menu').classList.contains('show')||
   $('sheet').classList.contains('show')||$('dexModal').classList.contains('show')||
-  $('chatPanel').classList.contains('show');}
+  $('chatPanel').classList.contains('show')||
+  ($('hcModal')&&$('hcModal').classList.contains('show'));}
 function floatText(txt,x,y,size,color){
  var el=document.createElement('div');el.className='floatTxt';el.textContent=txt;
  el.style.left=(x||50)+'%';el.style.top=(y||38)+'%';
@@ -3482,7 +3562,7 @@ setInterval(function(){
  var say=document.createElement('div');say.id='custSay';main.appendChild(say);
  var tag=document.createElement('div');tag.id='specialTag';main.appendChild(tag);
  var btns=document.createElement('div');btns.className='hudBtns';
- btns.innerHTML='<button id="hudMenu">選單</button><button id="hudShop">商店</button><button id="hudTasks">任務</button>'+
+ btns.innerHTML='<button id="hudMenu">選單</button><button id="hudCraft">工坊</button><button id="hudShop">商店</button><button id="hudTasks">任務</button>'+
   '<button id="hudChat">聊天<span class="chatBadge" id="chatBadge"></span></button>';
  $('score').appendChild(btns);
  var ot=document.createElement('button');ot.id='orderToggle';ot.type='button';
@@ -3623,7 +3703,9 @@ var UPGRADES=[
  {id:'seal',name:'青馨符泉封膜升級',icon:'封',color:'#2e7d6b',base:130,desc:'封膜加分 +2 分/級，膜更漂亮更牢。'},
  {id:'decor',name:'店面裝潢',icon:'店',color:'#b07fe8',base:180,desc:'每杯金幣 +8%/級，客人拍照打卡更開心。'},
  {id:'ai',name:'AI搖飲料機',icon:'AI',color:'#2c5a7a',base:300,
-  desc:'一鍵自動搖勻：等級越高搖越快、出杯品質加分越多（Lv.5 約 0.5 秒搖好、+5 分）。在「搖勻・完成」或點場景裡的機器使用。'}];
+  desc:'一鍵自動搖勻：等級越高搖越快、出杯品質加分越多（Lv.5 約 0.5 秒搖好、+5 分）。在「搖勻・完成」或點場景裡的機器使用。'},
+ {id:'craft',name:'手作工坊擴建',icon:'手',color:'#8a6a2a',base:220,
+  desc:'手作工坊同時能做的批數 +1（最多 5 批一起靜置/熬煮），手作材料保鮮也更久。'}];
 function upgradeCost(u){return Math.round(u.base*Math.pow(1.85,G.upgrades[u.id]));}
 function showShop(){
  var html='<p>金幣 <b style="color:#ffd166;font-size:19px">金幣 '+coinText()+'</b>　升級立刻生效，存檔碼會一起保存。</p>'+
@@ -3656,7 +3738,9 @@ var TASK_POOL=[
  {id:'free',name:'自由調製特調',target:2,reward:70,key:'free',unit:'杯'},
  {id:'winter',name:'做冬日熱飲',target:2,reward:90,key:'winter',unit:'杯'},
  {id:'shaker',name:'用雪克杯搖勻',target:2,reward:90,key:'shaker',unit:'杯'},
- {id:'milk',name:'打奶泡拉花',target:2,reward:90,key:'milk',unit:'杯'}];
+ {id:'milk',name:'打奶泡拉花',target:2,reward:90,key:'milk',unit:'杯'},
+ {id:'hand',name:'手作工坊做材料',target:2,reward:110,key:'hand',unit:'批'},
+ {id:'handCup',name:'用手作材料出杯',target:3,reward:120,key:'handCup',unit:'杯'}];
 function dailyTasks(){
  if(!G.daily||G.daily.date!==todayStr()){G.daily=freshDaily();G.tasksClaimed={};}
  var seed=0,s=todayStr();
@@ -3707,6 +3791,12 @@ var ACHS=[
  {id:'rich',name:'小有積蓄',desc:'累計賺取 1000 金幣',reward:150,val:function(){return G.earned;},target:1000},
  {id:'day5',name:'站穩腳步',desc:'營業到第 5 天',reward:200,val:function(){return G.day;},target:5},
  {id:'overflow',name:'溢出來了',desc:'溢出出杯 1 次（吧台濕了）',reward:40,val:function(){return G.overflowCups;},target:1},
+ {id:'hand1',name:'手作新手',desc:'在手作工坊完成 1 批材料',reward:60,
+  val:function(){return (G.hc&&G.hc.made)||0;},target:1},
+ {id:'handQ90',name:'極品手藝',desc:'做出品質 90 以上的極品材料',reward:220,
+  val:function(){return (G.hc&&G.hc.bestQ)||0;},target:90},
+ {id:'hand30',name:'手作大師',desc:'累計完成 30 批手作材料',reward:400,
+  val:function(){return (G.hc&&G.hc.made)||0;},target:30},
  {id:'upgrade',name:'店面升級',desc:'任一升級達到 Lv.3',reward:150,
   val:function(){return Math.max.apply(null,Object.keys(G.upgrades).map(function(k){return G.upgrades[k];}));},target:3}];
 function checkAchievements(){
@@ -3734,6 +3824,7 @@ var TUT=[
  {icon:'泡',color:'#c98a4b',title:'打奶泡：綠色區間按停止',text:'先倒茶進杯子（至少一成半滿），到「搖勻・完成」按「打奶泡」。畫面會跳出一張打奶泡卡：上面是綿密程度條，中後段有一塊綠色區間，下面有一顆很大的「停止」按鈕。指針還沒進綠色區間先不要停（太早是粗泡）；指針一進綠色區間、按鈕變綠寫「現在停止」時，立刻按那顆大按鈕，奶泡最綿密、拉花最漂亮；拖太久會過燙變薄。停好之後奶泡會自動拉花倒進杯子。'},
  {icon:'封',color:'#2e7d6b',title:'雪克杯、封膜、出杯',text:'冰飲可以倒進雪克杯，蓋上搖勻再倒回來（熱飲不行，會噴）。也能直接搖杯子、攪拌、插吸管、封膜。準備好按綠色「出杯」看評分。'},
  {icon:'AI',color:'#2c5a7a',title:'AI搖飲料機與聊天室',text:'商店可以買「AI搖飲料機」並升級：買了之後到「搖勻・完成」按一下就自動搖勻，等級越高搖越快、出杯品質加分越多，也可以直接點場景裡那台機器。主選單和聊天室會顯示現在誰在玩，排行榜上綠點就是在線上的人。聊天室手機上是全螢幕，打完字按大顆「送出」或鍵盤送出都可以。'},
+ {icon:'手',color:'#8a6a2a',title:'手作工坊：自己做材料',text:'主選單或配料頁進「手作工坊」：搓愛玉要畫圈輕搓、抓加水比例、靜置凝固；芋圓要揉麵糰、切塊、下鍋煮到浮起；珍珠要顧火候攪拌不能黏鍋；奶蓋打到綿密、檸檬一層糖一層片醃起來。成品分普通/良好/上等/極品進庫存，會慢慢不新鮮，記得先備貨。加配料時會優先用手作的，品質越好分數與售價越高；客人點「手作限定」時要用夠好的品質，賣價直接 +60%。做壞了有補救，不會整批報銷。'},
  {icon:'店',color:'#b07fe8',title:'經營你的店、保存進度',text:'每天完成目標杯數進入下一天，客人會越來越挑、耐心越來越短。用金幣在商店升級設備，做每日任務和成就賺更多，收集飲料圖鑑。進度保存：主選單「設定・存檔」按「產生並複製存檔碼」，把那串碼存好，換手機或重開時貼回去按「讀取存檔」就接續。排行榜與紀錄都在雲端，開啟遊戲就自動同步，大家互相看到暱稱、金幣、杯數和等級。'}];
 function showTutorial(step){
  step=clamp(step||0,0,TUT.length-1);
@@ -3752,6 +3843,10 @@ function showSettings(){
   '<div class="setRow"><span>畫質<small>手機卡頓就選省電順暢</small></span>'+
   '<select id="qualitySel"><option value="high">高畫質</option>'+
   '<option value="mid" selected>平衡</option><option value="low">省電順暢</option></select></div>'+
+  '<div class="setRow"><span>音效<small>真實錄音取樣：倒水、冰塊、搖杯、收銀</small></span>'+
+  '<span style="display:flex;gap:8px;align-items:center"><select id="soundSel">'+
+  '<option value="on">開</option><option value="off">關</option></select>'+
+  '<input id="soundVol" type="range" min="0" max="100" step="5" style="width:96px" aria-label="音效音量"></span></div>'+
   '<div class="setRow"><span>視角<small>拖曳轉視角，滾輪縮放</small></span>'+
   '<button data-act="camReset">重置視角</button></div>'+
   '<h3>存檔碼（保存進度）</h3>'+
@@ -3773,6 +3868,9 @@ function showSettings(){
   '<div class="sheetBtns"><button data-act="fbUpload">上傳紀錄</button>'+
   '<button data-act="fbDownload">下載紀錄</button>'+
   '<button data-act="fbBoard">雲端排行榜</button></div>'+
+  '<p style="font-size:12px;opacity:.75;line-height:1.6">音效來源：公開授權（CC0）真實錄音，Freesound 作者 '+
+  'edsward、Glitchedtones、clubmydia+、AlaskaRobotics、ssierra1202、lucaslara、'+
+  'markdmurray、Solar01、JarredGibb、editor_adp、ristooooo1、Radio-Brain、tec_studio、lolamadeus、SpaceJoe。</p>'+
   '<h3>危險區</h3><div class="sheetBtns"><button data-act="resetSave">重置全部進度</button></div>';
  openSheet('設定・存檔',html,'settings');
  $('qualitySel').onchange=function(e){
@@ -3815,7 +3913,7 @@ function applySaveData(data){
   G.tutSeen=!!dg.tutSeen;
   if(dg.daily&&dg.daily.date===todayStr()){
    G.daily=freshDaily();
-   ['served','perfect','sealed','earned','pearl','shaken','free','winter','shaker','milk'].forEach(function(k){
+   ['served','perfect','sealed','earned','pearl','shaken','free','winter','shaker','milk','hand','handCup'].forEach(function(k){
     G.daily[k]=num(dg.daily[k],0);});}
   else G.daily=freshDaily();
   if(!G.daily||G.daily.date!==todayStr()){G.daily=freshDaily();G.tasksClaimed={};}
@@ -3836,6 +3934,7 @@ function applySaveData(data){
     if(found){found.count=s.count|0;found.sealedCount=s.sealedCount|0;}
     else if(s.custom)dex.push({tea:s.tea,tops:s.tops,rarity:s.rarity,
      name:s.name,count:s.count|0,sealedCount:s.sealedCount|0,custom:true});});}
+  if(typeof hcApplySave==='function')hcApplySave(dg.hc);
   applyUpgrades();if(isAdmin)applyAdminPerks();refreshHUD();newOrder();updateOrderUI();
   return true;}
 function importSave(){
@@ -3852,8 +3951,8 @@ function resetSave(btn){
  G={day:1,cupsToday:0,dayScores:[],xp:0,level:1,totalStars:0,perfect:0,
   sealedCups:0,shakenCups:0,pearlCups:0,earned:0,bestStreak:0,overflowCups:0,
   winterCups:0,shakerCups:0,milkCups:0,
-  upgrades:{pour:0,patience:0,tip:0,seal:0,decor:0,ai:0},rankedCoins:0,rankedMode:false,
-  tasksClaimed:{},achDone:{},daily:freshDaily(),tutSeen:false};
+  upgrades:{pour:0,patience:0,tip:0,seal:0,decor:0,ai:0,craft:0},rankedCoins:0,rankedMode:false,
+  tasksClaimed:{},achDone:{},daily:freshDaily(),tutSeen:false,hc:hcFresh()};
  for(var i=dex.length-1;i>=0;i--)if(dex[i].custom)dex.splice(i,1);
  dex.forEach(function(e){e.count=0;e.sealedCount=0;});
  try{localStorage.removeItem(LOCAL_BOARD_KEY);}catch(e){}
@@ -4951,7 +5050,8 @@ addEventListener('keydown',function(e){
  if(e.code==='Space'&&!spacePour&&!state.paused){e.preventDefault();spacePour=true;startPour();}
  else if(e.code==='Enter'&&!state.paused){takeSnap();$('serve').click();}
  else if(e.code==='Escape'){
-  if($('chatPanel').classList.contains('show'))closeChat();
+  if($('hcModal')&&$('hcModal').classList.contains('show'))hcCloseWorkshop();
+  else if($('chatPanel').classList.contains('show'))closeChat();
   else if($('sheet').classList.contains('show'))$('sheetClose').click();
   else if($('dexModal').classList.contains('show')){$('dexModal').classList.remove('show');syncPause();}
   else if($('menu').classList.contains('show'))hideMenu();
@@ -4960,6 +5060,1147 @@ addEventListener('keydown',function(e){
   document.querySelectorAll('#tabs button')[+e.code.slice(-1)-1].click();}});
 addEventListener('keyup',function(e){
  if(e.code==='Space'){spacePour=false;stopPour();}});
+/* ================= 手作工坊:自己做材料,品質決定分數與售價 =================
+   搓愛玉/揉芋圓/熬珍珠/煮仙草/打奶蓋/熬黑糖漿/醃檸檬。
+   成品進庫存(會不新鮮),加配料時優先用手作的;
+   客人會點手作限定,品質夠好售價 +60%。做壞有補救,不整批報銷。 */
+var HC=[
+ {id:'aiyu',name:'手洗愛玉',top:'aiyu',icon:'玉',col:'#e8d88a',css:'#c9a83c',
+  cost:30,yield:4,fresh:14,day:1,vessel:'bowl',salvage:0,
+  desc:'愛玉籽裝紗布袋,在水裡輕輕搓出果膠,靜置就凝固成嫩愛玉。',
+  pair:['wintermelon','green','honeylemon','qing'],
+  phases:[
+   {t:'rub',label:'搓愛玉',w:3,need:56,snd:'squish',
+    hint:'手指在盆裡畫圈輕輕搓,把果膠洗出來。太用力會濺出來,穩穩畫圈最好。'},
+   {t:'pour',label:'加水比例',w:2,zone:[76,90],
+    hint:'按住加水,水量停在綠色區間。太多會太稀凝不起來,太少會太硬。'},
+   {t:'settle',label:'靜置凝固',w:2,dur:18,
+    hint:'放著不要動,等它慢慢凝固。可以先去做別批,凝固好再回來收。'}]},
+ {id:'pearl',name:'黑糖珍珠',top:'pearl',icon:'珠',col:'#3a1e0c',css:'#6b3a1a',
+  cost:45,yield:4,fresh:9,day:1,vessel:'pot',salvage:0,
+  desc:'粉圓下鍋熬黑糖,顧火候、勤攪拌,悶透了才Q彈入味。',
+  pair:['brownsugar','milk','thaitea'],
+  phases:[
+   {t:'heat',label:'熬煮珍珠',w:3,dur:26,band:[55,78],snd:'bubbles',
+    hint:'開火熬珍珠:溫度保持在綠色區間,手指在鍋裡畫圈攪拌才不會黏鍋。'},
+   {t:'settle',label:'熄火悶透',w:2,dur:14,
+    hint:'熄火蓋鍋悶著,珍珠中心才會透。可以先做別的,悶好回來撈。'},
+   {t:'float',label:'撈起珍珠',w:2,dur:15,
+    hint:'珍珠一顆顆浮起來了。全部浮起後馬上撈,太早有硬心,太晚會爛掉。'}]},
+ {id:'lemon',name:'蜂蜜醃檸檬',top:'lemon',icon:'檸',col:'#f2d94c',css:'#c9a83c',
+  cost:35,yield:4,fresh:36,day:1,vessel:'jar',salvage:1,
+  desc:'檸檬切片,一層檸檬一層蜂蜜糖,醃出酸甜香氣,放越久越入味。',
+  pair:['honeylemon','green','qing','hotlemon'],
+  phases:[
+   {t:'cut',label:'切檸檬片',w:2,need:8,snd:'chop',
+    hint:'刀子來回移動,在金色刻度線的位置按下切,切得越均勻越好。'},
+   {t:'layer',label:'一層一層醃',w:2,need:8,
+    hint:'一層檸檬片、一層蜂蜜糖輪流疊,不要疊錯順序。'},
+   {t:'settle',label:'醃漬入味',w:3,dur:75,
+    hint:'蓋上蓋子醃著,這批要等比較久。先去忙別的,醃好會提醒你。'}]},
+ {id:'taroball',name:'手工芋圓',top:'taroball',icon:'芋',col:'#b08ac8',css:'#8a6ab8',
+  cost:40,yield:4,fresh:12,day:2,vessel:'board',salvage:0,
+  desc:'芋頭泥加粉揉成麵糰,切塊下鍋,浮起來就是Q彈芋圓。',
+  pair:['milk','grasshot','matcha'],
+  phases:[
+   {t:'knead',label:'揉芋圓麵糰',w:3,need:14,snd:'squish',
+    hint:'手指上下推壓揉麵糰,揉到光滑不黏手。力道穩穩的,不要亂甩。'},
+   {t:'cut',label:'切芋圓塊',w:2,need:8,snd:'chop',
+    hint:'麵糰搓成長條,在金色刻度線的位置按下切,大小一致才煮得均勻。'},
+   {t:'float',label:'下鍋煮浮起',w:3,dur:16,
+    hint:'芋圓下鍋沉底,煮熟會浮起來。全部浮起再多等一下就撈,太晚會糊掉。'}]},
+ {id:'syrup',name:'手熬黑糖漿',top:null,icon:'糖',col:'#5c2e10',css:'#8a4d1e',
+  cost:32,yield:5,fresh:30,day:2,vessel:'pot',salvage:1,
+  desc:'黑糖加水慢慢熬到濃稠掛杯,淋進鮮奶就是虎紋。熬過頭會苦。',
+  pair:['brownsugar','milk','thaitea'],
+  phases:[
+   {t:'pour',label:'黑糖加水',w:2,zone:[60,74],
+    hint:'按住加水,停在綠色區間。水太多熬不稠,太少容易燒焦。'},
+   {t:'heat',label:'熬到濃稠',w:3,dur:24,band:[62,85],snd:'bubbles',
+    hint:'小火慢慢熬,溫度保持綠色區間,一直攪拌,黑糖漿才會亮亮掛杯。'}]},
+ {id:'grassjelly',name:'嫩仙草',top:'grassjelly',icon:'仙',col:'#2a1a12',css:'#4a3428',
+  cost:38,yield:4,fresh:12,day:2,vessel:'pot',salvage:1,
+  desc:'仙草汁比例抓準,煮滾後靜置凝固,切出來嫩嫩滑滑。',
+  pair:['milk','wintermelon','grasshot'],
+  phases:[
+   {t:'pour',label:'仙草汁比例',w:2,zone:[70,84],
+    hint:'按住加仙草汁,停在綠色區間。比例對了凝固才嫩。'},
+   {t:'heat',label:'煮仙草',w:2,dur:22,band:[60,82],snd:'bubbles',
+    hint:'邊煮邊攪,溫度保持綠色區間,煮出仙草香。'},
+   {t:'settle',label:'靜置凝固',w:2,dur:20,
+    hint:'倒進盆裡放涼凝固,可以先做別批,好了回來收。'}]},
+ {id:'sweetpotato',name:'手工地瓜圓',top:'sweetpotato',icon:'瓜',col:'#f0a83c',css:'#d98a2e',
+  cost:40,yield:4,fresh:12,day:3,vessel:'board',salvage:0,
+  desc:'地瓜泥揉成金黃麵糰,切塊下鍋,浮起就是香甜地瓜圓。',
+  pair:['milk','grasshot','ginger'],
+  phases:[
+   {t:'knead',label:'揉地瓜麵糰',w:3,need:12,snd:'squish',
+    hint:'手指上下推壓揉麵糰,地瓜泥比較濕,揉到不黏手就對了。'},
+   {t:'cut',label:'切地瓜圓',w:2,need:8,snd:'chop',
+    hint:'在金色刻度線的位置按下切,每塊一樣大。'},
+   {t:'float',label:'下鍋煮浮起',w:3,dur:16,
+    hint:'地瓜圓浮起來就是熟了,全部浮起就撈,不要煮到散掉。'}]},
+ {id:'cheesecap',name:'起司奶蓋',top:'cheesecap',icon:'蓋',col:'#fdf3dc',css:'#c9a86a',
+  cost:48,yield:3,fresh:8,day:3,vessel:'cup',salvage:1,
+  desc:'鮮奶油加起司打到綿密濃稠,浮在茶上鹹香滑順。打過頭會分離。',
+  pair:['green','black','qing','matcha'],
+  phases:[
+   {t:'pour',label:'倒鮮奶油',w:1,zone:[66,80],
+    hint:'按住倒鮮奶油,停在綠色區間,比例對奶蓋才濃。'},
+   {t:'whip',label:'打發奶蓋',w:3,zone:[72,88],snd:'whisk',
+    hint:'手指快速畫圈打發,泡沫進到綠色區間就按停止。打過頭會油水分離!'}]}];
+function hcDef(id){return HC.filter(function(r){return r.id===id;})[0];}
+function hcFresh(){return {inv:{},batches:[],skill:{},dex:{},
+ made:0,bestQ:0,prefer:true};}
+function hcEnsure(){if(!G.hc||typeof G.hc!=='object')G.hc=hcFresh();
+ if(!G.hc.inv)G.hc.inv={};if(!Array.isArray(G.hc.batches))G.hc.batches=[];
+ if(!G.hc.skill)G.hc.skill={};if(!G.hc.dex)G.hc.dex={};
+ if(G.hc.prefer===undefined)G.hc.prefer=true;return G.hc;}
+function hcApplySave(h){
+ G.hc=hcFresh();if(!h||typeof h!=='object')return;
+ var num=function(v,d){v=+v;return isFinite(v)?Math.max(0,Math.floor(v)):d;};
+ G.hc.made=num(h.made,0);G.hc.bestQ=clamp(num(h.bestQ,0),0,100);
+ G.hc.prefer=h.prefer!==false;
+ if(h.inv)HC.forEach(function(r){
+  var arr=Array.isArray(h.inv[r.id])?h.inv[r.id]:[];
+  G.hc.inv[r.id]=arr.slice(0,24).map(function(s){
+   return {q:clamp(num(s&&s.q,50),1,100),born:num(s&&s.born,0)};});});
+ if(h.skill)HC.forEach(function(r){var sk=h.skill[r.id];
+  if(sk)G.hc.skill[r.id]={xp:num(sk.xp,0)};});
+ if(h.dex)HC.forEach(function(r){var d=h.dex[r.id];
+  if(d)G.hc.dex[r.id]={made:num(d.made,0),best:clamp(num(d.best,0),0,100)};});
+ if(Array.isArray(h.batches))G.hc.batches=h.batches.slice(0,5)
+  .filter(function(b){return b&&hcDef(b.id);})
+  .map(function(b){var def=hcDef(b.id);
+   b.pi=clamp(num(b.pi,0),0,def.phases.length-1);
+   b.scores=Array.isArray(b.scores)?b.scores.slice(0,4)
+    .map(function(v){return clamp(num(v,50),0,100);}):[];
+   if(!b.ps||typeof b.ps!=='object')b.ps={};
+   b.done=!!b.done;b.salvaged=!!b.salvaged;b.inSalvage=!!b.inSalvage;
+   b.quality=clamp(num(b.quality,0),0,100);
+   if(def.phases[b.pi].t==='settle'&&b.ps.endAt){
+    var remain=b.ps.endAt-Date.now();
+    if(remain>def.phases[b.pi].dur*1000)b.ps.endAt=Date.now()+def.phases[b.pi].dur*1000;}
+   return b;});}
+function hcTier(q){return q>=90?{n:'極品',c:'q4',score:5,price:.22}:
+ q>=75?{n:'上等',c:'q3',score:4,price:.16}:
+ q>=55?{n:'良好',c:'q2',score:3,price:.10}:
+ q>=35?{n:'普通',c:'q1',score:2,price:.05}:
+ {n:'次級',c:'q0',score:1,price:.02};}
+function hcSkillLv(id){var sk=hcEnsure().skill[id];
+ var xp=sk?sk.xp:0;return xp>=420?5:xp>=260?4:xp>=150?3:xp>=70?2:1;}
+function hcUnlocked(r){return !!isAdmin||G.day>=r.day;}
+function hcStock(id){hcEnsure();return G.hc.inv[id]||[];}
+function hcPots(){return 2+Math.min(3,(G.upgrades&&G.upgrades.craft)||0);}
+function hcFreshLimit(r){return r.fresh+((G.upgrades&&G.upgrades.craft)||0)*2;}
+/* 保鮮:放太久就不新鮮了,自動清掉並提醒 */
+function hcExpireCheck(quiet){
+ hcEnsure();var gone=[];
+ HC.forEach(function(r){var arr=G.hc.inv[r.id];if(!arr||!arr.length)return;
+  var lim=hcFreshLimit(r),keep=arr.filter(function(s){
+   return state.done-(s.born||0)<=lim;});
+  if(keep.length<arr.length){gone.push(r.name+' x'+(arr.length-keep.length));
+   G.hc.inv[r.id]=keep;}});
+ if(gone.length&&!quiet){
+  floatText('手作材料不新鮮了:'+gone.join('、'),50,24,20,'#ff9d8a');
+  hcRefreshUI();}
+ return gone;}
+/* 從庫存拿一份:手作限定訂單拿最好的,平常拿最舊的先用 */
+function hcTake(id){
+ if(isAdmin)return {q:96,admin:true};
+ var arr=hcStock(id);if(!arr.length)return null;
+ var handOrder=state.order&&state.order.hand&&state.order.hand.id===id&&!state.free;
+ var idx=0;
+ if(handOrder){var best=-1;
+  arr.forEach(function(s,i){if(s.q>best){best=s.q;idx=i;}});}
+ return arr.splice(idx,1)[0];}
+/* 加配料時優先用手作庫存 */
+var _addTopping=addTopping;
+addTopping=function(id){
+ var before=state.toppings[id]||0;
+ _addTopping(id);
+ if((state.toppings[id]||0)<=before)return;
+ var def=HC.filter(function(r){return r.top===id;})[0];
+ if(!def)return;
+ hcEnsure();hcExpireCheck(true);
+ if(!G.hc.prefer&&!isAdmin)return;
+ var s=hcTake(def.id);
+ if(!s){hcRefreshUI();return;}
+ if(!state.hcUsed)state.hcUsed=[];
+ state.hcUsed.push({id:def.id,q:s.q});
+ var tier=hcTier(s.q);
+ setStatus('手作'+def.name.replace(/^手[工洗熬]/,'')+'('+tier.n+' '+s.q+')已加入'+
+  (isAdmin?'・管理員極品無限':'・庫存剩 '+hcStock(def.id).length+' 份'));
+ refreshName();hcRefreshUI();};
+/* 黑糖漿:淋進杯子,底部虎紋染色 */
+function hcApplySyrup(){
+ audio();hcEnsure();hcExpireCheck(true);
+ if(state.busy){setStatus('等這杯處理完再淋黑糖漿');return;}
+ if(state.sealed){setStatus('已封膜,黑糖漿淋不進去了');return;}
+ if(state.fill<.1){setStatus('先倒茶或鮮奶進杯子,再淋黑糖漿');return;}
+ if(state.hcSyrup){setStatus('這杯已經淋過黑糖漿了');return;}
+ if(!isAdmin&&!hcStock('syrup').length){
+  setStatus('沒有手熬黑糖漿庫存,去手作工坊熬一鍋');openWorkshop('syrup');return;}
+ var s=hcTake('syrup');if(!s)return;
+ state.hcSyrup=s.q;
+ if(!state.hcUsed)state.hcUsed=[];
+ state.hcUsed.push({id:'syrup',q:s.q});
+ playSnd('pour',.4,-.2,.8);
+ floatText('虎紋黑糖漿('+hcTier(s.q).n+' '+s.q+')',50,34,22);
+ setStatus('淋上手熬黑糖漿('+hcTier(s.q).n+' '+s.q+'),杯壁虎紋出來了');
+ rebuildLiquid();refreshName();hcRefreshUI();}
+var _effLiquidColor=effLiquidColor;
+effLiquidColor=function(tea,depthFrac,out){
+ _effLiquidColor(tea,depthFrac,out);
+ if(state.hcSyrup){
+  var amt=Math.min(.55,.18+state.hcSyrup/220)*(1-depthFrac*.78);
+  out.lerp(_tintCol.setHex(0x4a2408),amt);}
+ return out;};
+/* 飲料名:用了手作材料就掛手作/黑糖 */
+var _drinkName=drinkName;
+drinkName=function(){
+ var n=_drinkName();
+ if(state.hcSyrup&&n.indexOf('黑糖')<0)n='黑糖'+n;
+ if(state.hcUsed&&state.hcUsed.length&&n.indexOf('手作')!==0)n='手作'+n;
+ return n;};
+var _resetCup=resetCup;
+resetCup=function(){_resetCup();state.hcUsed=[];state.hcSyrup=0;};
+/* 出杯:手作品質加分與售價,手作限定訂單另外算 */
+function hcServeBonus(det){
+ hcEnsure();hcExpireCheck(true);
+ var used=state.hcUsed||[],scoreAdd=0,mul=1;
+ if(used.length){
+  var byId={};
+  used.forEach(function(u){(byId[u.id]=byId[u.id]||[]).push(u.q);});
+  Object.keys(byId).forEach(function(id){
+   var def=hcDef(id),qs=byId[id];
+   var best=Math.max.apply(null,qs),tier=hcTier(best);
+   var pts=Math.min(8,tier.score+(qs.length-1));
+   scoreAdd+=pts;mul+=tier.price+(qs.length-1)*.04;
+   det.push(def.name+'('+tier.n+' '+best+') +'+pts+
+    ' 分・售價 +'+Math.round((tier.price+(qs.length-1)*.04)*100)+'%');});
+  scoreAdd=Math.min(10,scoreAdd);mul=Math.min(1.75,mul);
+  if(G.daily)G.daily.handCup=(G.daily.handCup||0)+1;}
+ if(!state.free&&state.order&&state.order.hand){
+  var hand=state.order.hand,def2=hcDef(hand.id);
+  var got=used.filter(function(u){return u.id===hand.id;});
+  var bestQ=got.length?Math.max.apply(null,got.map(function(u){return u.q;})):0;
+  if(bestQ>=hand.minQ){
+   scoreAdd+=6;mul=Math.min(2.3,mul*1.6);
+   det.push('手作限定達成('+def2.name+' '+hcTier(bestQ).n+' '+bestQ+') +6 分・售價 +60%');
+   if(G.daily)G.daily.handCup=(G.daily.handCup||0)+1;
+  }else{
+   scoreAdd-=8;
+   det.push(got.length?
+    '手作限定品質不夠(要'+hcTier(hand.minQ).n+' '+hand.minQ+' 以上,這杯 '+bestQ+') -8':
+    '手作限定沒用'+def2.name+' -8');}}
+ return {score:scoreAdd,mul:mul};}
+/* 客人點手作限定 */
+var _newOrderHc=newOrder;
+newOrder=function(){
+ _newOrderHc();
+ hcEnsure();hcExpireCheck(true);
+ var o=state.order;if(!o)return;
+ var unlocked=HC.filter(hcUnlocked);
+ var chance=(G.day>=2||G.hc.made>0)?.3:(state.done>=3?.12:0);
+ if(!unlocked.length||Math.random()>=chance)return;
+ var r=pick(unlocked);
+ var teaId=pick(r.pair);
+ o.tea=teaById(teaId);
+ o.tops=r.top?[r.top]:[];
+ if(Math.random()<.35){var extra=pick(TOPS).id;
+  if(o.tops.indexOf(extra)<0&&extra!=='cheesecap')o.tops.push(extra);}
+ o.temp=o.tea.hot?'hot':(Math.random()<.12?'warm':'ice');
+ o.ice=o.temp==='ice'?pick([0,2,4,4,7]):0;
+ o.milk=false;o.special=null;
+ var minQ=G.day>=5?pick([65,75,75]):G.day>=3?pick([55,65,75]):pick([55,55,65]);
+ o.hand={id:r.id,minQ:minQ};
+ state.patienceMax=(state.patienceMax||120)+50;
+ state.patience=1;lastOrderSig='';updateOrderUI();};
+var _updateOrderUIHc=updateOrderUI;
+updateOrderUI=function(){
+ _updateOrderUIHc();
+ if(state.free||!state.order||!state.order.hand)return;
+ var hand=state.order.hand,def=hcDef(hand.id);
+ var tag=$('specialTag');
+ tag.style.display='block';
+ tag.textContent='手作限定:'+def.name+'('+hcTier(hand.minQ).n+' '+hand.minQ+
+  ' 以上)・售價 +60%';
+ $('want').textContent=$('want').textContent.replace(/・手作限定$/,'')+'・手作限定';
+ $('custSay').textContent='「聽說你們家手作的特別厲害,我要'+def.name+
+  ','+hcTier(hand.minQ).n+'以上喔。庫存不夠就先去工坊做,我等你。」';};
+
+/* ===== 工坊操作 ===== */
+var hcSelRecipe='aiyu',hcSelBatch=-1,hcRaf=0,hcLastT=0,hcLoop=null,hcLoopName='';
+var hcPtr={down:false,x:0,y:0,ang:null,lastT:0,speed:0};
+function hcCurBatch(){hcEnsure();
+ return hcSelBatch>=0?G.hc.batches[hcSelBatch]:null;}
+function hcCurPhase(b){return b?hcDef(b.id).phases[b.pi]:null;}
+function hcSetLoop(name,vol){
+ if(hcLoopName===name){if(hcLoop)hcLoop.setVol(vol);return;}
+ if(hcLoop){hcLoop.stop();hcLoop=null;}
+ hcLoopName=name||'';
+ if(name)hcLoop=loopSnd(name,vol,0,1);}
+function openWorkshop(recipeId){
+ audio();hcEnsure();hcExpireCheck(true);
+ if(recipeId&&hcDef(recipeId))hcSelRecipe=recipeId;
+ /* 有進行中的批就先看它,靜置好的優先 */
+ var idx=-1;
+ G.hc.batches.forEach(function(b,i){
+  if(idx<0&&hcPhaseReady(b))idx=i;});
+ if(idx<0&&G.hc.batches.length)idx=0;
+ hcSelBatch=idx;
+ if(idx>=0)hcSelRecipe=G.hc.batches[idx].id;
+ $('hcModal').classList.add('show');syncPause();
+ hcResizeCanvas();hcRenderAll();
+ hcLastT=performance.now();
+ cancelAnimationFrame(hcRaf);hcRaf=requestAnimationFrame(hcTick);}
+function hcCloseWorkshop(){
+ $('hcModal').classList.remove('show');
+ hcSetLoop('');cancelAnimationFrame(hcRaf);
+ syncPause();hcRefreshUI();}
+function hcPhaseReady(b){
+ if(b.done)return true;
+ var ph=hcCurPhase(b);
+ return ph&&ph.t==='settle'&&b.ps.endAt&&Date.now()>=b.ps.endAt;}
+function hcInitPhase(b){
+ var def=hcDef(b.id),ph=def.phases[b.pi],lv=hcSkillLv(b.id);
+ var widen=1+(lv-1)*.07;
+ b.ps={};
+ if(ph.t==='rub')b.ps={prog:0,good:0,splash:0,speed:0};
+ else if(ph.t==='knead')b.ps={dist:0,good:0,speed:0,lastY:null};
+ else if(ph.t==='pour'||ph.t==='whip'){
+  var c=(ph.zone[0]+ph.zone[1])/2,half=(ph.zone[1]-ph.zone[0])/2*widen;
+  b.ps={level:0,foam:0,holding:false,penalty:0,speed:0,
+   zone:[Math.round(c-half),Math.round(c+half)]};}
+ else if(ph.t==='settle')b.ps={endAt:Date.now()+ph.dur*1000,notified:false};
+ else if(ph.t==='heat')b.ps={temp:32,fire:1,elapsed:0,inBand:0,stick:0,speed:0};
+ else if(ph.t==='cut')b.ps={cuts:0,acc:[],marker:0,dir:1};
+ else if(ph.t==='float')b.ps={t:0};
+ else if(ph.t==='layer')b.ps={layer:0,next:'a',errors:0};
+ hcSetLoop('');}
+function hcStartBatch(id){
+ var def=hcDef(id);hcEnsure();
+ if(!hcUnlocked(def)){floatText(def.name+' 第 '+def.day+' 天解鎖',50,26,22,'#ff9d8a');return;}
+ if(G.hc.batches.length>=hcPots()){
+  floatText('工坊同時最多做 '+hcPots()+' 批,先完成一批或去商店擴建',50,26,20,'#ff9d8a');return;}
+ if(hcStock(id).length>=24){
+  floatText(def.name+'庫存滿了(24 份),先用掉一些',50,26,22,'#ff9d8a');return;}
+ if(!canAfford(def.cost)){
+  floatText('金幣不夠買材料(需要 '+def.cost+')',50,26,22,'#ff9d8a');return;}
+ spendCoins(def.cost);
+ var b={id:id,pi:0,scores:[],ps:{},done:false,salvaged:false,
+  inSalvage:false,quality:0,created:Date.now()};
+ hcInitPhase(b);
+ G.hc.batches.push(b);
+ hcSelBatch=G.hc.batches.length-1;hcSelRecipe=id;
+ playSnd('coins',.3,.2,1);
+ floatText('開始做'+def.name+(isAdmin?'(管理員材料不扣錢)':'(材料金幣 -'+def.cost+')'),50,22,21);
+ refreshHUD();hcRenderAll();}
+function hcPhaseScore(b){
+ var def=hcDef(b.id),ph=def.phases[b.pi],ps=b.ps;
+ if(ph.t==='rub'){
+  var ratio=ps.prog>0?ps.good/ps.prog:0;
+  return clamp(Math.round(58+42*ratio-ps.splash*7),5,100);}
+ if(ph.t==='knead'){
+  var ratio2=ps.dist>0?ps.good/ps.dist:0;
+  return clamp(Math.round(60+40*ratio2),5,100);}
+ if(ph.t==='pour'||ph.t==='whip'){
+  var v=ph.t==='pour'?ps.level:ps.foam;
+  var lo=ps.zone[0],hi=ps.zone[1],c=(lo+hi)/2;
+  if(v>=lo&&v<=hi)
+   return clamp(Math.round(90+10*(1-Math.abs(v-c)/Math.max(1,(hi-lo)/2))-(ps.penalty||0)),5,100);
+  var dist=v<lo?lo-v:v-hi;
+  return clamp(Math.round(88-dist*2.4-(ps.penalty||0)),5,100);}
+ if(ph.t==='settle'){
+  var over=(Date.now()-ps.endAt)/1000;
+  if(over>=0)return over<=45?100:clamp(Math.round(100-(over-45)*.9),40,100);
+  return clamp(Math.round(95-(-over/ph.dur)*58),32,95);}
+ if(ph.t==='heat'){
+  return clamp(Math.round(18+82*(ps.inBand/Math.max(1,ph.dur))-ps.stick),5,100);}
+ if(ph.t==='cut'){
+  if(!ps.acc.length)return 30;
+  return clamp(Math.round(ps.acc.reduce(function(a,v){return a+v;},0)/ps.acc.length),5,100);}
+ if(ph.t==='float'){
+  var allAt=ph.dur*.82,t=ps.t;
+  if(t<allAt)return clamp(Math.round(42+48*(t/allAt)),20,90);
+  if(t<=allAt+5)return 100;
+  return clamp(Math.round(100-(t-allAt-5)*6),25,100);}
+ if(ph.t==='layer')return clamp(100-ps.errors*13,20,100);
+ return 60;}
+function hcCompletePhase(){
+ var b=hcCurBatch();if(!b||b.done)return;
+ var def=hcDef(b.id),ph=def.phases[b.pi];
+ var score=hcPhaseScore(b);
+ hcSetLoop('');
+ if(b.inSalvage){
+  b.quality=clamp(Math.round(b.quality+(100-b.quality)*.62*score/100),1,100);
+  b.inSalvage=false;b.done=true;
+  floatText('補救完成!品質拉回 '+b.quality+'('+hcTier(b.quality).n+')',50,24,24);
+  playSnd('bell',.5,0,1.05);hcRenderAll();return;}
+ b.scores[b.pi]=score;
+ floatText(ph.label+' '+score+' 分'+(score>=90?'・太厲害了':score>=75?'・很好':score>=55?'・還可以':'・有點可惜'),
+  50,24,23,score>=55?'#ffd166':'#ff9d8a');
+ if(score>=75)playSnd('bell',.35,0,1.12);
+ if(b.pi<def.phases.length-1){
+  b.pi++;hcInitPhase(b);
+  var nph=def.phases[b.pi];
+  if(nph.t==='settle')
+   floatText(nph.label+'中,可以關掉工坊先做別的,好了會提醒',50,30,19);
+ }else{
+  var tw=0,sum=0;
+  def.phases.forEach(function(p,i){tw+=p.w;sum+=p.w*(b.scores[i]||50);});
+  b.quality=clamp(Math.round(sum/tw),1,100);
+  b.done=true;
+  playSnd('bell',.55,0,1);
+  if(b.quality>=90)confetti(50);}
+ hcRenderAll();}
+function hcSalvage(){
+ var b=hcCurBatch();if(!b||!b.done||b.salvaged)return;
+ var def=hcDef(b.id),cost=Math.round(def.cost*.4);
+ if(!canAfford(cost)){floatText('金幣不夠補救(需要 '+cost+')',50,26,22,'#ff9d8a');return;}
+ spendCoins(cost);
+ b.salvaged=true;b.inSalvage=true;b.done=false;
+ b.pi=def.salvage;hcInitPhase(b);
+ /* 補救版比較短:搓揉/揉麵需求減半,熬煮時間縮短 */
+ var ph=def.phases[b.pi];
+ if(ph.t==='rub')b.ps.needMul=.5;
+ if(ph.t==='knead')b.ps.needMul=.5;
+ if(ph.t==='heat')b.ps.durMul=.6;
+ floatText('補救:'+ph.label+'再來一次(金幣 -'+cost+')',50,24,22);
+ refreshHUD();hcRenderAll();}
+function hcCollect(){
+ var b=hcCurBatch();if(!b||!b.done)return;
+ var def=hcDef(b.id),lv=hcSkillLv(b.id);
+ var servings=def.yield+(lv>=3?1:0)+(lv>=5?1:0)+(b.quality>=90?1:0);
+ hcEnsure();
+ if(!G.hc.inv[b.id])G.hc.inv[b.id]=[];
+ for(var i=0;i<servings;i++)
+  G.hc.inv[b.id].push({q:b.quality,born:state.done});
+ G.hc.made++;G.hc.bestQ=Math.max(G.hc.bestQ,b.quality);
+ if(!G.hc.skill[b.id])G.hc.skill[b.id]={xp:0};
+ G.hc.skill[b.id].xp+=10+Math.round(b.quality/4);
+ if(!G.hc.dex[b.id])G.hc.dex[b.id]={made:0,best:0};
+ G.hc.dex[b.id].made++;
+ G.hc.dex[b.id].best=Math.max(G.hc.dex[b.id].best,b.quality);
+ if(G.daily)G.daily.hand=(G.daily.hand||0)+1;
+ G.hc.batches.splice(hcSelBatch,1);
+ hcSelBatch=G.hc.batches.length?0:-1;
+ if(hcSelBatch>=0)hcSelRecipe=G.hc.batches[0].id;
+ var newLv=hcSkillLv(def.id);
+ floatText(def.name+'('+hcTier(b.quality).n+' '+b.quality+')入庫 x'+servings+
+  (newLv>lv?'・手藝升級 Lv.'+newLv:''),50,24,24);
+ playSnd('coins',.45,.15,1);
+ if(typeof checkAchievements==='function')checkAchievements();
+ refreshHUD();hcRenderAll();hcRefreshUI();}
+function hcDiscard(){
+ var b=hcCurBatch();if(!b)return;
+ G.hc.batches.splice(hcSelBatch,1);
+ hcSelBatch=G.hc.batches.length?0:-1;
+ hcSetLoop('');hcRenderAll();}
+/* ===== 工坊畫面 ===== */
+function hcRenderAll(){
+ if(!$('hcModal').classList.contains('show'))return;
+ hcEnsure();
+ $('hcCoins').textContent='金幣 '+coinText()+
+  '・同時可做 '+G.hc.batches.length+'/'+hcPots()+' 批';
+ /* 配方 chips */
+ var html='';
+ HC.forEach(function(r){
+  var locked=!hcUnlocked(r),stock=isAdmin?'∞':hcStock(r.id).length;
+  var ready=G.hc.batches.some(function(b){return b.id===r.id&&hcPhaseReady(b);});
+  html+='<button data-hc-recipe="'+r.id+'" class="'+
+   (hcSelRecipe===r.id&&hcSelBatch<0?'on':'')+(locked?' locked':'')+'">'+
+   r.name+'<small>'+(locked?'第 '+r.day+' 天解鎖':
+    '庫存 '+stock+' 份・材料 '+r.cost+' 金幣')+
+   (ready?' <span class="hcReady">●可收</span>':'')+'</small></button>';});
+ $('hcRecipes').innerHTML=html;
+ $('hcRecipes').querySelectorAll('[data-hc-recipe]').forEach(function(btn){
+  btn.onclick=function(){audio();hcSelRecipe=btn.dataset.hcRecipe;
+   var idx=G.hc.batches.findIndex(function(b){return b.id===hcSelRecipe;});
+   hcSelBatch=idx;hcSetLoop('');hcRenderAll();};});
+ /* 進行中的批 */
+ var bh='';
+ G.hc.batches.forEach(function(b,i){
+  var def=hcDef(b.id),ph=def.phases[b.pi];
+  var st=b.done?'完成!品質 '+b.quality+'('+hcTier(b.quality).n+')':
+   ph.t==='settle'?(hcPhaseReady(b)?'<span class="hcReady">● '+ph.label+'好了,可收</span>':
+    ph.label+'中…剩 '+Math.max(0,Math.ceil((b.ps.endAt-Date.now())/1000))+' 秒'):
+   ph.label+'進行中';
+  bh+='<button class="hcBatch'+(i===hcSelBatch?' on':'')+'" data-hc-batch="'+i+'">'+
+   '<b>'+def.name+'</b> 第 '+(i+1)+' 批<br>'+st+'</button>';});
+ $('hcBatches').innerHTML=bh;
+ $('hcBatches').querySelectorAll('[data-hc-batch]').forEach(function(btn){
+  btn.onclick=function(){audio();hcSelBatch=+btn.dataset.hcBatch;
+   hcSelRecipe=G.hc.batches[hcSelBatch].id;hcSetLoop('');hcRenderAll();};});
+ hcRenderSide();}
+function hcInvHtml(id){
+ var def=hcDef(id);
+ if(isAdmin)return '<b>'+def.name+'庫存</b>:管理員全部解鎖,極品無限供應。';
+ var arr=hcStock(id);
+ if(!arr.length)return '<b>'+def.name+'庫存</b>:0 份。先做一批備著,'+
+  '客人點手作限定才來得及。保鮮約 '+hcFreshLimit(def)+' 杯內用完。';
+ var qs=arr.map(function(s){
+  var left=hcFreshLimit(def)-(state.done-(s.born||0));
+  return '<span class="hcQ '+hcTier(s.q).c+'">'+hcTier(s.q).n+' '+s.q+'</span>'+
+   '<small>(剩'+Math.max(0,left)+'杯)</small>';}).join('、');
+ return '<b>'+def.name+'庫存 '+arr.length+' 份</b>:'+qs+
+  '<br>加配料時優先用最舊的,手作限定訂單自動用最好的。';}
+function hcRenderSide(){
+ var b=hcCurBatch(),def=hcDef(hcSelRecipe);
+ var lv=hcSkillLv(def.id);
+ $('hcTitle').innerHTML=def.name+
+  '<span class="hcLv">手藝 Lv.'+lv+(lv>=5?'・大師':lv>=3?'・產量 +1':'')+'</span>';
+ $('hcDesc').textContent=def.desc+
+  ' 一批約 '+def.yield+' 份,材料 '+def.cost+' 金幣,保鮮約 '+
+  hcFreshLimit(def)+' 杯。';
+ var steps='';
+ def.phases.forEach(function(p,i){
+  var cls='',txt=p.label;
+  if(b&&b.id===def.id){
+   if(b.done||i<b.pi||(b.inSalvage&&i!==b.pi&&b.scores[i]!==undefined)){
+    cls='done';txt=p.label+(b.scores[i]!==undefined?' '+b.scores[i]:'');}
+   else if(i===b.pi)cls='now';}
+  steps+='<span class="'+cls+'">'+txt+'</span>';});
+ $('hcSteps').innerHTML=steps;
+ $('hcInv').innerHTML=hcInvHtml(def.id);
+ hcRenderBtns();hcUpdateMeters(true);}
+function hcBtn(label,sub,cls,fn,disabled){
+ var btn=document.createElement('button');
+ btn.innerHTML=label+(sub?'<small>'+sub+'</small>':'');
+ if(cls)btn.className=cls;btn.disabled=!!disabled;
+ btn.onclick=function(){audio();fn();};
+ return btn;}
+function hcRenderBtns(){
+ var box=$('hcBtns');box.innerHTML='';
+ var b=hcCurBatch(),def=hcDef(hcSelRecipe);
+ if(!b||b.id!==def.id){
+  var locked=!hcUnlocked(def);
+  box.appendChild(hcBtn(locked?'第 '+def.day+' 天解鎖':'開始做'+def.name,
+   locked?'先把店開到第 '+def.day+' 天':
+   '材料金幣 '+def.cost+(isAdmin?'(管理員不扣)':'')+'・約 '+def.yield+' 份',
+   'hcMainBtn',function(){hcStartBatch(def.id);},locked));
+  if(def.id==='syrup'&&(isAdmin||hcStock('syrup').length))
+   box.appendChild(hcBtn('淋黑糖漿到杯子','手作限定或想加虎紋時用','hcGo',
+    function(){hcCloseWorkshop();hcApplySyrup();}));
+  $('hcHint').textContent=locked?
+   def.name+'還沒解鎖,營業到第 '+def.day+' 天就能學。':
+   '按「開始做」進工坊步驟:'+def.phases.map(function(p){return p.label;}).join(' → ')+
+   '。靜置的步驟可以同時做別批。';
+  $('hcPhaseTag').textContent=def.name;
+  return;}
+ var ph=def.phases[b.pi];
+ $('hcPhaseTag').textContent=(b.inSalvage?'補救・':'')+ph.label;
+ if(b.done){
+  var tier=hcTier(b.quality);
+  $('hcHint').innerHTML='這批'+def.name+'完成!品質 <b class="hcQ '+tier.c+'">'+
+   tier.n+' '+b.quality+'</b>。'+
+   (b.quality>=90?'極品!客人會搶著點。':
+    b.quality>=75?'上等好貨,售價明顯比較高。':
+    b.quality>=55?'品質不錯,可以入庫了。':
+    '品質有點可惜,可以補救拉回來,或直接入庫用。');
+  box.appendChild(hcBtn('入庫','約 '+(def.yield+(hcSkillLv(def.id)>=3?1:0))+
+   ' 份進庫存','hcGo',hcCollect));
+  if(!b.salvaged&&b.quality<88)
+   box.appendChild(hcBtn('補救這批','金幣 '+Math.round(def.cost*.4)+
+    '・'+def.phases[def.salvage].label+'再來一次','hcMainBtn',hcSalvage));
+  box.appendChild(hcBtn('倒掉','材料錢拿不回來','',hcDiscard));
+  return;}
+ $('hcHint').textContent=ph.hint;
+ if(ph.t==='pour'){
+  var hold=hcBtn('按住加'+(def.id==='cheesecap'?'鮮奶油':def.id==='grassjelly'?'仙草汁':'水'),
+   '停在綠色區間放開','hcMainBtn',function(){});
+  hold.addEventListener('pointerdown',function(e){e.preventDefault();
+   b.ps.holding=true;hcSetLoop('pour',.45);});
+  var stopHold=function(){b.ps.holding=false;hcSetLoop('');};
+  hold.addEventListener('pointerup',stopHold);
+  hold.addEventListener('pointerleave',stopHold);
+  hold.addEventListener('pointercancel',stopHold);
+  box.appendChild(hold);
+  box.appendChild(hcBtn('倒掉一點','太滿時用,品質小扣','',function(){
+   b.ps.level=Math.max(0,b.ps.level-16);b.ps.penalty=(b.ps.penalty||0)+4;
+   playSnd('splash',.3,0,1);hcUpdateMeters(true);}));
+  box.appendChild(hcBtn('就這樣,下一步','確認比例','hcGo',hcCompletePhase));}
+ else if(ph.t==='whip'){
+  box.appendChild(hcBtn('■ 停止打發','泡沫進綠色區間就按','hcGo',hcCompletePhase));}
+ else if(ph.t==='settle'){
+  box.appendChild(hcBtn('收起來,下一步','凝固/醃好再收品質最好','hcGo',hcCompletePhase));
+  box.appendChild(hcBtn('先放著,做別批','關掉工坊也沒關係,好了提醒你','',
+   function(){hcCloseWorkshop();
+    setStatus(def.name+ph.label+'中,好了會提醒你回工坊收');}));}
+ else if(ph.t==='heat'){
+  [['熄火',0],['小火',1],['中火',2],['大火',3]].forEach(function(f){
+   var btn=hcBtn(f[0],'','hcFire'+(b.ps.fire===f[1]?' on':''),
+    function(){b.ps.fire=f[1];hcRenderBtns();});
+   box.appendChild(btn);});}
+ else if(ph.t==='cut'){
+  box.appendChild(hcBtn('切!','刀到金色刻度線就按','hcMainBtn',hcDoCut));}
+ else if(ph.t==='float'){
+  box.appendChild(hcBtn('撈起!','全部浮起後馬上撈','hcGo',hcCompletePhase));}
+ else if(ph.t==='layer'){
+  box.appendChild(hcBtn('放檸檬片','','hcMainBtn',function(){hcDoLayer('a');}));
+  box.appendChild(hcBtn('撒蜂蜜糖','','hcMainBtn',function(){hcDoLayer('b');}));}
+ else if(ph.t==='rub'||ph.t==='knead'){
+  box.appendChild(hcBtn(ph.t==='rub'?'在盆裡畫圈搓':'上下推壓揉',
+   '直接用手指在左邊畫面操作','',function(){}));}
+ box.appendChild(hcBtn('放棄這批','材料錢拿不回來','',hcDiscard));}
+function hcDoCut(){
+ var b=hcCurBatch();if(!b)return;
+ var ph=hcCurPhase(b);if(!ph||ph.t!=='cut')return;
+ var target=(b.ps.cuts+1)/(ph.need+1);
+ var err=Math.abs(b.ps.marker-target);
+ var score=clamp(Math.round(100-err*430),10,100);
+ b.ps.acc.push(score);b.ps.cuts++;
+ playSnd('chop',.55,rand(-.2,.2),rand(.95,1.08));
+ floatText(score>=90?'切得漂亮!':score>=70?'不錯':score>=45?'有點歪':'歪了…',
+  50,30,20,score>=70?'#ffd166':'#ff9d8a');
+ if(b.ps.cuts>=ph.need)hcCompletePhase();
+ else hcUpdateMeters(true);}
+function hcDoLayer(which){
+ var b=hcCurBatch();if(!b)return;
+ var ph=hcCurPhase(b);if(!ph||ph.t!=='layer')return;
+ if(which!==b.ps.next){
+  b.ps.errors++;
+  floatText(which==='a'?'順序錯了:現在要撒蜂蜜糖':'順序錯了:現在要放檸檬片',
+   50,30,20,'#ff9d8a');
+  playSnd('lidpop',.3,0,.8);return;}
+ b.ps.layer++;b.ps.next=which==='a'?'b':'a';
+ playSnd(which==='a'?'jelly':'coins',.32,rand(-.2,.2),1.1);
+ if(b.ps.layer>=ph.need)hcCompletePhase();
+ else{hcUpdateMeters(true);
+  $('hcHint').textContent='疊了 '+b.ps.layer+'/'+ph.need+' 層,下一層:'+
+   (b.ps.next==='a'?'檸檬片':'蜂蜜糖')+'。';}}
+/* 儀表 */
+function hcMeterHtml(label,pct,zone,cls,valText){
+ var z=zone?'<div class="hcZone" style="left:'+zone[0]+'%;width:'+
+  (zone[1]-zone[0])+'%"></div>':'';
+ return '<div class="hcMeter"><div class="hcMLab"><span>'+label+'</span><span>'+
+  (valText||'')+'</span></div><div class="hcTrack">'+z+
+  '<div class="hcFill '+(cls||'')+'" style="width:'+clamp(pct,0,100)+'%"></div>'+
+  '</div></div>';}
+function hcUpdateMeters(force){
+ var b=hcCurBatch(),box=$('hcMeters');
+ if(!b||b.id!==hcSelRecipe){box.innerHTML='';return;}
+ if(b.done){box.innerHTML=hcMeterHtml('這批品質',b.quality,null,
+  b.quality>=75?'':'bad',hcTier(b.quality).n+' '+b.quality);return;}
+ var ph=hcCurPhase(b),ps=b.ps,html='';
+ if(ph.t==='rub'){
+  var need=ph.need*(ps.needMul||1);
+  html=hcMeterHtml('搓揉進度',ps.prog/need*100,null,'',
+   Math.floor(ps.prog/6.283)+' / '+Math.round(need/6.283)+' 圈')+
+   hcMeterHtml('力道',clamp(ps.speed/5.5*100,0,100),[15,65],
+   ps.speed>4?'bad':'',ps.speed>4?'太用力了!':ps.speed>.7?'剛剛好':'再畫圈');}
+ else if(ph.t==='knead'){
+  var needD=ph.need*260*(ps.needMul||1);
+  html=hcMeterHtml('揉麵進度',ps.dist/needD*100,null,'',
+   Math.floor(ps.dist/260)+' / '+Math.round(ph.need*(ps.needMul||1))+' 下')+
+   hcMeterHtml('力道',clamp(ps.speed/1100*100,0,100),[22,80],'',
+   ps.speed>950?'太猛了':ps.speed>240?'剛剛好':'上下推壓');}
+ else if(ph.t==='pour'){
+  html=hcMeterHtml('水量比例',ps.level,ps.zone,
+   ps.level>ps.zone[1]+12?'bad':'',Math.round(ps.level)+'%');}
+ else if(ph.t==='whip'){
+  html=hcMeterHtml('奶蓋泡沫',ps.foam,ps.zone,
+   ps.foam>ps.zone[1]+10?'bad':'',Math.round(ps.foam)+'%');}
+ else if(ph.t==='settle'){
+  var remain=Math.max(0,(ps.endAt-Date.now())/1000);
+  var pct=clamp(100-remain/ph.dur*100,0,100);
+  html=hcMeterHtml(ph.label,pct,null,'',
+   remain>0?'剩 '+Math.ceil(remain)+' 秒':'好了!可以收');}
+ else if(ph.t==='heat'){
+  var dur=ph.dur*(ps.durMul||1);
+  html=hcMeterHtml('鍋子溫度',ps.temp,ph.band,
+   ps.temp>ph.band[1]+12?'bad':'hot',Math.round(ps.temp)+'°')+
+   hcMeterHtml('熬煮進度',ps.elapsed/dur*100,null,'',
+   Math.ceil(Math.max(0,dur-ps.elapsed))+' 秒')+
+   hcMeterHtml('黏鍋風險',ps.stick,null,ps.stick>35?'bad':'',
+   ps.stick>35?'快黏鍋了,快攪!':'勤攪拌就不黏');}
+ else if(ph.t==='cut'){
+  html=hcMeterHtml('切塊進度',ps.cuts/ph.need*100,null,'',
+   ps.cuts+' / '+ph.need+' 刀');}
+ else if(ph.t==='float'){
+  var allAt=ph.dur*.82;
+  html=hcMeterHtml('浮起進度',clamp(ps.t/allAt*100,0,100),null,'',
+   ps.t<allAt?'還在煮…':ps.t<=allAt+5?'全部浮起了,快撈!':'煮太久了!');}
+ else if(ph.t==='layer'){
+  html=hcMeterHtml('疊層進度',ps.layer/ph.need*100,null,'',
+   ps.layer+' / '+ph.need+' 層');}
+ if(force||box._hcHtml!==html){box.innerHTML=html;box._hcHtml=html;}}
+
+/* ===== 工坊即時邏輯 ===== */
+function hcTick(now){
+ if(!$('hcModal').classList.contains('show'))return;
+ var dt=Math.min(.05,(now-hcLastT)/1000);hcLastT=now;
+ var b=hcCurBatch();
+ if(b&&!b.done&&b.id===hcSelRecipe){
+  var ph=hcCurPhase(b),ps=b.ps;
+  if(ph.t==='pour'&&ps.holding){
+   ps.level=Math.min(125,ps.level+dt*27);
+   if(ps.level>=125){ps.holding=false;hcSetLoop('');}}
+  else if(ph.t==='heat'){
+   var dur=ph.dur*(ps.durMul||1);
+   ps.elapsed+=dt;
+   var fireRate=[-7,4.5,11,20][ps.fire];
+   ps.temp=clamp(ps.temp+(fireRate-(ps.temp-26)*.055)*dt,16,112);
+   if(ps.temp>=ph.band[0]&&ps.temp<=ph.band[1])ps.inBand+=dt;
+   var stirring=hcPtr.down&&ps.speed>1.1;
+   if(ps.temp>ph.band[1])ps.stick+=dt*(ps.temp-ph.band[1])*.16;
+   else ps.stick-=dt*1.6;
+   if(stirring){ps.stick-=dt*7;
+    ps.temp+=( (ph.band[0]+ph.band[1])/2-ps.temp)*dt*.35;}
+   ps.stick=clamp(ps.stick,0,70);
+   ps.speed*=Math.pow(.12,dt);
+   hcSetLoop('bubbles',clamp(.12+ps.temp/160,0,.62));
+   if(ps.elapsed>=dur){hcCompletePhase();}}
+  else if(ph.t==='cut'){
+   ps.marker+=ps.dir*dt*(.5+ps.cuts*.045);
+   if(ps.marker>1){ps.marker=1;ps.dir=-1;}
+   if(ps.marker<0){ps.marker=0;ps.dir=1;}}
+  else if(ph.t==='float'){
+   ps.t+=dt;
+   if(ps.t>ph.dur*.82+13)hcCompletePhase();}
+  else if(ph.t==='whip'){
+   if(!hcPtr.down)ps.foam=Math.max(0,ps.foam-dt*1.1);
+   ps.speed*=Math.pow(.1,dt);
+   if(ps.foam>112){floatText('打過頭分離了!',50,28,22,'#ff9d8a');
+    hcCompletePhase();}}
+  else if(ph.t==='rub'||ph.t==='knead'){
+   ps.speed*=Math.pow(.08,dt);
+   if(hcLoop)hcLoop.setVol(clamp(ps.speed*.14,0,.5));}
+  else if(ph.t==='settle'){
+   if(Date.now()>=ps.endAt&&!ps.notified){
+    ps.notified=true;playSnd('bell',.5,0,1);
+    floatText(hcDef(b.id).name+ph.label+'好了,可以收了',50,24,23);
+    hcRenderAll();}}
+  hcUpdateMeters(false);}
+ hcDraw(now/1000);
+ hcRaf=requestAnimationFrame(hcTick);}
+/* 指標操作:畫圈搓/攪/打發,上下揉麵 */
+function hcCanvasPos(e){
+ var r=$('hcCanvas').getBoundingClientRect();
+ return {x:e.clientX-r.left,y:e.clientY-r.top,w:r.width,h:r.height};}
+function hcPointer(e,phase){
+ var b=hcCurBatch();if(!b||b.done)return;
+ var ph=hcCurPhase(b);if(!ph)return;
+ var p=hcCanvasPos(e),cx=p.w/2,cy=p.h*.54;
+ var now=performance.now();
+ if(phase==='down'){
+  hcPtr.down=true;hcPtr.x=p.x;hcPtr.y=p.y;
+  hcPtr.ang=Math.atan2(p.y-cy,p.x-cx);hcPtr.lastT=now;
+  if(ph.t==='cut')hcDoCut();
+  if(ph.t==='pour'){b.ps.holding=true;hcSetLoop('pour',.45);}
+  if(ph.t==='rub'||ph.t==='knead')hcSetLoop('squish',.25);
+  if(ph.t==='whip')hcSetLoop('whisk',.3);
+  return;}
+ if(phase==='up'){
+  hcPtr.down=false;hcPtr.ang=null;
+  if(ph.t==='pour'){b.ps.holding=false;hcSetLoop('');}
+  if(ph.t==='rub'||ph.t==='knead'||ph.t==='whip')hcSetLoop('');
+  return;}
+ if(!hcPtr.down)return;
+ var dt=Math.max(8,now-hcPtr.lastT)/1000;hcPtr.lastT=now;
+ var ang=Math.atan2(p.y-cy,p.x-cx);
+ var dAng=ang-(hcPtr.ang==null?ang:hcPtr.ang);
+ while(dAng>Math.PI)dAng-=Math.PI*2;
+ while(dAng<-Math.PI)dAng+=Math.PI*2;
+ hcPtr.ang=ang;
+ var distC=Math.hypot(p.x-cx,p.y-cy);
+ var angSpeed=Math.abs(dAng)/dt;
+ if(ph.t==='rub'&&distC>24){
+  var need=ph.need*(b.ps.needMul||1);
+  b.ps.prog+=Math.abs(dAng);
+  b.ps.speed=b.ps.speed*.6+angSpeed*.4;
+  if(angSpeed>=.8&&angSpeed<=3.6)b.ps.good+=Math.abs(dAng);
+  if(angSpeed>4.6)b.ps.splash+=dt*2.2;
+  if(b.ps.prog>=need)hcCompletePhase();}
+ else if(ph.t==='heat'&&distC>20){
+  b.ps.speed=b.ps.speed*.6+angSpeed*.4;}
+ else if(ph.t==='whip'&&distC>20){
+  b.ps.speed=b.ps.speed*.6+angSpeed*.4;
+  if(angSpeed>2.1)b.ps.foam=Math.min(118,b.ps.foam+(angSpeed-1.5)*dt*6.4);
+  if(hcLoop)hcLoop.setVol(clamp(angSpeed*.11,0,.55));}
+ else if(ph.t==='knead'){
+  var dy=Math.abs(p.y-hcPtr.y);
+  var needD=ph.need*260*(b.ps.needMul||1);
+  b.ps.dist+=dy;
+  var spd=dy/dt;
+  b.ps.speed=b.ps.speed*.6+spd*.4;
+  if(spd>=240&&spd<=980)b.ps.good+=dy;
+  if(b.ps.dist>=needD)hcCompletePhase();}
+ hcPtr.x=p.x;hcPtr.y=p.y;}
+/* ===== 工坊畫面繪製 ===== */
+function hcResizeCanvas(){
+ var c=$('hcCanvas'),r=c.parentElement.getBoundingClientRect();
+ var dpr=Math.min(devicePixelRatio||1,2);
+ c.width=Math.max(280,r.width)*dpr;c.height=Math.max(260,r.height)*dpr;}
+function hcRand(i){var x=Math.sin(i*127.1+311.7)*43758.5453;
+ return x-Math.floor(x);}
+function hcDraw(t){
+ var c=$('hcCanvas');if(!c.width)hcResizeCanvas();
+ var g=c.getContext('2d'),W=c.width,H=c.height;
+ var dpr=Math.min(devicePixelRatio||1,2);
+ g.clearRect(0,0,W,H);
+ /* 檯面 */
+ g.fillStyle='#4a3420';g.fillRect(0,H*.78,W,H*.22);
+ g.fillStyle='rgba(255,220,170,.08)';g.fillRect(0,H*.78,W,3*dpr);
+ var def=hcDef(hcSelRecipe),b=hcCurBatch();
+ var ph=b&&b.id===def.id&&!b.done?hcCurPhase(b):null;
+ var ps=b?b.ps:{};
+ var cx=W/2,cy=H*.54,R=Math.min(W,H)*.34;
+ /* 內容液面/狀態 */
+ var level=.62,firm=0,foamH=0;
+ if(ph&&ph.t==='pour')level=clamp(ps.level/115,.06,1);
+ if(ph&&ph.t==='settle')firm=clamp(1-Math.max(0,(ps.endAt-Date.now())/1000)/ph.dur,0,1);
+ if(b&&b.done)firm=1;
+ if(ph&&ph.t==='whip')foamH=clamp(ps.foam/100,0,1.15);
+ var col=def.col;
+ function vessel(){
+  if(def.vessel==='pot'){
+   g.fillStyle='#3c4147';
+   g.beginPath();g.moveTo(cx-R*1.12,cy-R*.72);
+   g.lineTo(cx+R*1.12,cy-R*.72);g.lineTo(cx+R*.92,cy+R*.86);
+   g.quadraticCurveTo(cx,cy+R*1.02,cx-R*.92,cy+R*.86);
+   g.closePath();g.fill();
+   g.fillStyle='#565d64';g.fillRect(cx-R*1.16,cy-R*.8,R*2.32,R*.13);
+   g.strokeStyle='#2c3034';g.lineWidth=5*dpr;
+   [-1,1].forEach(function(s){g.beginPath();
+    g.arc(cx+s*R*1.18,cy-R*.42,R*.17,-1.2,1.2,s<0);g.stroke();});
+   /* 火焰 */
+   var fire=ph&&ph.t==='heat'?ps.fire:0;
+   if(fire>0){for(var i=0;i<7;i++){
+     var fx=cx-R*.8+i*R*.27,fh=R*(.22+fire*.13)*(0.8+0.35*Math.sin(t*11+i*2.1));
+     var gr=g.createLinearGradient(0,cy+R*1.15,0,cy+R*1.15-fh);
+     gr.addColorStop(0,'rgba(60,140,255,.9)');
+     gr.addColorStop(.55,'rgba(255,150,50,.9)');
+     gr.addColorStop(1,'rgba(255,210,90,0)');
+     g.fillStyle=gr;g.beginPath();
+     g.moveTo(fx-R*.1,cy+R*1.16);
+     g.quadraticCurveTo(fx,cy+R*1.16-fh,fx+R*.1,cy+R*1.16);
+     g.fill();}}
+  }else if(def.vessel==='jar'){
+   g.fillStyle='rgba(220,238,244,.20)';
+   g.strokeStyle='rgba(230,245,250,.65)';g.lineWidth=3*dpr;
+   var jw=R*1.25,jh=R*1.95;
+   g.beginPath();
+   if(g.roundRect)g.roundRect(cx-jw/2,cy-jh/2,jw,jh,18*dpr);
+   else g.rect(cx-jw/2,cy-jh/2,jw,jh);
+   g.fill();g.stroke();
+   g.fillStyle='#8a6a2a';g.fillRect(cx-jw/2-4*dpr,cy-jh/2-14*dpr,jw+8*dpr,16*dpr);
+  }else if(def.vessel==='board'&&ph&&(ph.t==='knead'||ph.t==='cut')){
+   g.fillStyle='#9a6c3c';
+   g.beginPath();g.ellipse(cx,cy+R*.62,R*1.5,R*.34,0,0,6.29);g.fill();
+   g.fillStyle='#b0824c';
+   g.beginPath();g.ellipse(cx,cy+R*.56,R*1.5,R*.34,0,0,6.29);g.fill();
+  }else{
+   /* 碗/杯 */
+   g.fillStyle=def.vessel==='cup'?'rgba(220,238,244,.28)':'#e8dcc4';
+   g.beginPath();g.moveTo(cx-R*1.14,cy-R*.62);
+   g.quadraticCurveTo(cx-R*1.02,cy+R*.72,cx,cy+R*.8);
+   g.quadraticCurveTo(cx+R*1.02,cy+R*.72,cx+R*1.14,cy-R*.62);
+   g.closePath();g.fill();
+   g.fillStyle=def.vessel==='cup'?'rgba(255,255,255,.35)':'#c9b48c';
+   g.beginPath();g.ellipse(cx,cy-R*.62,R*1.14,R*.24,0,0,6.29);g.fill();}
+ }
+ function contents(){
+  var topY=cy+R*.55-level*R*1.05;
+  if(def.vessel==='board'&&ph&&(ph.t==='knead'||ph.t==='cut')){
+   if(ph.t==='knead'){
+    var sq=1+Math.sin((ps.dist||0)/130)*.1;
+    g.fillStyle=col;
+    g.beginPath();g.ellipse(cx,cy+R*.34,R*.92*sq,R*.5/sq,0,0,6.29);g.fill();
+    g.fillStyle='rgba(255,255,255,.20)';
+    g.beginPath();g.ellipse(cx-R*.3,cy+R*.14,R*.42,R*.18,-.4,0,6.29);g.fill();
+   }else{
+    var sw=R*2.1,sh=R*.42,sx=cx-sw/2,sy=cy+R*.18;
+    g.fillStyle=col;
+    g.beginPath();
+    if(g.roundRect)g.roundRect(sx,sy,sw,sh,sh/2);else g.rect(sx,sy,sw,sh);
+    g.fill();
+    for(var i=1;i<=ph.need;i++){
+     var gx=sx+sw*i/(ph.need+1);
+     var cutDone=i<=ps.cuts;
+     g.strokeStyle=cutDone?'rgba(36,22,16,.85)':'rgba(255,209,102,.95)';
+     g.lineWidth=(cutDone?3:2.4)*dpr;
+     g.setLineDash(cutDone?[]:[6*dpr,5*dpr]);
+     g.beginPath();g.moveTo(gx,sy-R*.28);g.lineTo(gx,sy+sh+R*.12);g.stroke();
+     g.setLineDash([]);}
+    /* 刀 */
+    var mx=sx+sw*ps.marker;
+    g.fillStyle='#d7dde2';
+    g.beginPath();g.moveTo(mx,sy-R*.62);g.lineTo(mx+R*.34,sy-R*.62);
+    g.lineTo(mx+R*.3,sy-R*.05);g.lineTo(mx,sy+R*.02);g.closePath();g.fill();
+    g.fillStyle='#5c3a1e';g.fillRect(mx+R*.3,sy-R*.66,R*.42,R*.13);}
+   return;}
+  if(def.vessel==='jar'){
+   var jw=R*1.25,jh=R*1.95,jx=cx-jw/2,jy=cy+jh/2;
+   var layers=ph&&ph.t==='layer'?ps.layer:
+    (b&&b.done)||ph&&ph.t==='settle'?8:0;
+   for(var li=0;li<layers;li++){
+    var ly=jy-8*dpr-(li+1)*(jh*.105);
+    if(li%2===0){g.fillStyle='#f2d94c';
+     g.beginPath();g.ellipse(cx,ly,jw*.4,jh*.045,0,0,6.29);g.fill();
+     g.strokeStyle='#d9a832';g.lineWidth=2.4*dpr;g.stroke();
+     g.strokeStyle='rgba(255,255,255,.75)';g.lineWidth=1.4*dpr;
+     for(var sg=0;sg<6;sg++){g.beginPath();g.moveTo(cx,ly);
+      g.lineTo(cx+Math.cos(sg*1.047)*jw*.38,ly+Math.sin(sg*1.047)*jh*.042);
+      g.stroke();}}
+    else{g.fillStyle='rgba(232,155,60,.82)';
+     g.fillRect(jx+5*dpr,ly-jh*.02,jw-10*dpr,jh*.045);}}
+   if(ph&&ph.t==='cut'){
+    var sw2=R*1.9,sx2=cx-sw2/2,sy2=cy+R*.3;
+    g.fillStyle='#f2d94c';
+    g.beginPath();g.ellipse(cx,sy2,sw2/2,R*.4,0,0,6.29);g.fill();
+    g.strokeStyle='#fff3c9';g.lineWidth=3*dpr;
+    g.beginPath();g.ellipse(cx,sy2,sw2/2.25,R*.32,0,0,6.29);g.stroke();
+    for(var ci=1;ci<=ph.need;ci++){
+     var gx2=sx2+sw2*ci/(ph.need+1);
+     g.strokeStyle=ci<=ps.cuts?'rgba(120,80,10,.9)':'rgba(255,209,102,.95)';
+     g.lineWidth=2.4*dpr;g.setLineDash(ci<=ps.cuts?[]:[6*dpr,5*dpr]);
+     g.beginPath();g.moveTo(gx2,sy2-R*.55);g.lineTo(gx2,sy2+R*.45);g.stroke();
+     g.setLineDash([]);}
+    var mx2=sx2+sw2*ps.marker;
+    g.fillStyle='#d7dde2';g.beginPath();
+    g.moveTo(mx2,sy2-R*.85);g.lineTo(mx2+R*.34,sy2-R*.85);
+    g.lineTo(mx2+R*.3,sy2-R*.2);g.lineTo(mx2,sy2-R*.12);
+    g.closePath();g.fill();
+    g.fillStyle='#5c3a1e';g.fillRect(mx2+R*.3,sy2-R*.89,R*.42,R*.13);}
+   return;}
+  /* 一般液體內容 */
+  g.save();
+  g.beginPath();g.ellipse(cx,cy-R*.62,R*1.1,R*.23,0,0,6.29);g.clip();
+  g.fillStyle=col;g.globalAlpha=def.id==='aiyu'?.55+firm*.4:.94;
+  g.fillRect(cx-R*1.2,topY,R*2.4,cy+R-topY);
+  g.globalAlpha=1;
+  /* 液面波紋 */
+  g.strokeStyle='rgba(255,255,255,.4)';g.lineWidth=2*dpr;
+  for(var wi=0;wi<3;wi++){g.beginPath();
+   for(var wx=-10;wx<=10;wx++){
+    var px=cx+wx*R*.11;
+    var py=topY+6*dpr+wi*9*dpr+Math.sin(t*3+wx*.8+wi*2)*2.4*dpr;
+    if(wx===-10)g.moveTo(px,py);else g.lineTo(px,py);}
+   g.stroke();}
+  g.restore();
+  g.fillStyle=col;g.globalAlpha=def.id==='aiyu'?.4+firm*.45:.9;
+  g.beginPath();g.ellipse(cx,topY,R*(.55+level*.5),R*.15,0,0,6.29);g.fill();
+  g.globalAlpha=1;
+  /* 愛玉籽/果膠 */
+  if(ph&&ph.t==='rub'){
+   for(var si=0;si<26;si++){
+    var sa=hcRand(si)*6.28+t*(.5+ (ps.speed||0)*.35)*(si%2?1:-1);
+    var sr=R*(.2+hcRand(si+40)*.72);
+    g.fillStyle='rgba(90,64,20,.75)';
+    g.beginPath();g.arc(cx+Math.cos(sa)*sr,topY+Math.sin(sa)*R*.11,
+     2.6*dpr,0,6.29);g.fill();}}
+  /* 加水水柱 */
+  if(ph&&ph.t==='pour'&&ps.holding){
+   g.strokeStyle='rgba(170,220,250,.85)';g.lineWidth=6*dpr;
+   g.beginPath();g.moveTo(cx+R*.55,cy-R*1.55);
+   g.quadraticCurveTo(cx+R*.5,cy-R*.8,cx+R*.34,topY);g.stroke();
+   g.fillStyle='rgba(200,235,255,.9)';
+   for(var di=0;di<8;di++){g.beginPath();
+    g.arc(cx+R*.34+(hcRand(di+Math.floor(t*9))-.5)*R*.3,
+     topY-hcRand(di+7)*R*.16,2.2*dpr,0,6.29);g.fill();}}
+  /* 熬煮泡泡與蒸氣 */
+  if(ph&&ph.t==='heat'){
+   var heatK=clamp(ps.temp/100,0,1);
+   for(var bi=0;bi<22;bi++){
+    var bx=cx+(hcRand(bi)-.5)*R*1.7;
+    var by=topY-((t*(.25+heatK*.8)+hcRand(bi+30))%1)*R*.1;
+    g.strokeStyle='rgba(255,240,210,.65)';g.lineWidth=1.6*dpr;
+    g.beginPath();g.arc(bx,by,(2+hcRand(bi+60)*5*heatK)*dpr,0,6.29);g.stroke();}
+   g.strokeStyle='rgba(255,255,255,.32)';g.lineWidth=3*dpr;
+   for(var st2=0;st2<3;st2++){g.beginPath();
+    var sx3=cx+(st2-1)*R*.45;
+    g.moveTo(sx3,topY-R*.18);
+    g.bezierCurveTo(sx3-R*.14,topY-R*.5,sx3+R*.14,topY-R*.78,
+     sx3+Math.sin(t*2+st2)*R*.08,topY-R*1.05);g.stroke();}}
+  /* 浮起的圓子/珍珠 */
+  if(ph&&ph.t==='float'){
+   for(var fi=0;fi<14;fi++){
+    var floatAt=ph.dur*(.3+hcRand(fi)*.5);
+    var fk=clamp((ps.t-floatAt)/1.6,0,1);
+    var fx2=cx+(hcRand(fi+20)-.5)*R*1.55;
+    var fy=lerp(cy+R*.42,topY+4*dpr,fk)+Math.sin(t*2.4+fi)*2*dpr*fk;
+    g.fillStyle=col;g.beginPath();
+    g.arc(fx2,fy,R*.115,0,6.29);g.fill();
+    g.fillStyle='rgba(255,255,255,.35)';g.beginPath();
+    g.arc(fx2-R*.035,fy-R*.04,R*.035,0,6.29);g.fill();}}
+  /* 奶蓋泡沫 */
+  if(ph&&ph.t==='whip'||def.id==='cheesecap'&&b&&b.done){
+   var fh=foamH*R*.62;
+   g.fillStyle='#fffaf0';
+   for(var fo=0;fo<9;fo++){
+    var fox=cx+(fo-4)*R*.2;
+    var foy=topY-fh*(0.75+0.3*Math.sin(fo*1.7+t*2));
+    g.beginPath();g.arc(fox,foy,R*(.17+foamH*.09),0,6.29);g.fill();}
+   g.fillStyle='rgba(255,255,255,.85)';
+   g.beginPath();g.ellipse(cx,topY-fh*.55,R*.85,R*.2,0,0,6.29);g.fill();}
+  /* 凝固裂紋/切塊感 */
+  if(firm>.75&&(def.id==='aiyu'||def.id==='grassjelly')){
+   g.strokeStyle='rgba(255,255,255,.35)';g.lineWidth=1.8*dpr;
+   for(var gi=0;gi<4;gi++){g.beginPath();
+    g.moveTo(cx-R*.7+gi*R*.45,topY-R*.06);
+    g.lineTo(cx-R*.55+gi*R*.45,topY+R*.09);g.stroke();}}
+  /* 手指畫圈軌跡 */
+  if(hcPtr.down&&(ph&&(ph.t==='rub'||ph.t==='heat'||ph.t==='whip'))){
+   g.strokeStyle='rgba(255,209,102,.8)';g.lineWidth=3*dpr;
+   g.setLineDash([7*dpr,6*dpr]);
+   g.beginPath();g.ellipse(cx,cy-R*.1,R*.72,R*.3,0,0,6.29);g.stroke();
+   g.setLineDash([]);}
+ }
+ vessel();contents();
+ /* 完成品質標籤 */
+ if(b&&b.done){
+  g.fillStyle='rgba(24,16,10,.88)';
+  var tw2=R*1.7;
+  g.beginPath();
+  if(g.roundRect)g.roundRect(cx-tw2/2,cy-R*1.62,tw2,R*.42,14*dpr);
+  else g.rect(cx-tw2/2,cy-R*1.62,tw2,R*.42);
+  g.fill();
+  g.strokeStyle='#ffd166';g.lineWidth=2*dpr;g.stroke();
+  g.fillStyle='#ffd166';g.textAlign='center';
+  g.font='900 '+Math.round(R*.24)+'px "PingFang TC",sans-serif';
+  g.fillText(hcTier(b.quality).n+' '+b.quality,cx,cy-R*1.34);}}
+/* ===== 配料頁/主選單庫存顯示 ===== */
+function hcRefreshUI(){
+ hcEnsure();hcExpireCheck(true);
+ var bar=$('hcBar');
+ if(bar){
+  var summary=HC.filter(function(r){return hcUnlocked(r);}).map(function(r){
+   var n=isAdmin?'∞':hcStock(r.id).length;
+   return r.name.replace(/^手[工洗熬]/,'')+' '+n;}).join('・');
+  var ready=G.hc.batches.filter(hcPhaseReady).length;
+  bar.innerHTML='';
+  var open=document.createElement('button');
+  open.className='hcOpen';
+  open.innerHTML='手作工坊'+(ready?' ●'+ready+'批可收':'')+
+   '<small style="display:block;font-size:11px;opacity:.85">搓愛玉・揉芋圓・熬珍珠</small>';
+  open.onclick=function(){openWorkshop();};
+  var prefer=document.createElement('button');
+  prefer.className='hcPrefer'+(G.hc.prefer?' on':'');
+  prefer.textContent='手作優先:'+(G.hc.prefer?'開':'關');
+  prefer.onclick=function(){audio();G.hc.prefer=!G.hc.prefer;
+   setStatus(G.hc.prefer?'加配料時優先用手作庫存,品質加分又賣更貴':
+    '手作優先關閉:先用市售配料,手作庫存留著');
+   hcRefreshUI();};
+  var syrup=document.createElement('button');
+  syrup.textContent='淋黑糖漿'+(isAdmin?' ∞':' x'+hcStock('syrup').length);
+  syrup.onclick=hcApplySyrup;
+  var stock=document.createElement('div');
+  stock.className='hcStock';
+  stock.textContent='手作庫存:'+summary;
+  bar.appendChild(open);bar.appendChild(prefer);
+  bar.appendChild(syrup);bar.appendChild(stock);}
+ /* 配料按鈕庫存徽章 */
+ var grid=$('topGrid');
+ if(grid)grid.querySelectorAll('button').forEach(function(btn,i){
+  var t=TOPS[i];if(!t)return;
+  var def=HC.filter(function(r){return r.top===t.id;})[0];
+  var old=btn.querySelector('.hcBadge');if(old)old.remove();
+  if(!def||!hcUnlocked(def))return;
+  var arr=hcStock(def.id);
+  if(!isAdmin&&!arr.length)return;
+  var best=isAdmin?96:Math.max.apply(null,arr.map(function(s){return s.q;}));
+  var badge=document.createElement('span');
+  badge.className='hcBadge '+hcTier(best).c;
+  badge.textContent='手作'+(isAdmin?'∞':arr.length)+'・'+hcTier(best).n;
+  btn.appendChild(badge);});
+ var sub=$('craftSub');
+ if(sub){
+  var total=HC.reduce(function(a,r){return a+hcStock(r.id).length;},0);
+  var ready2=G.hc.batches.filter(hcPhaseReady).length;
+  sub.textContent=isAdmin?'管理員:全部解鎖・極品材料無限':
+   ready2?ready2+' 批手作材料好了,回工坊收':
+   total?'庫存共 '+total+' 份・品質決定售價':
+   '搓愛玉・揉芋圓・熬珍珠,品質決定售價';}}
+var _refreshHUDHc=refreshHUD;
+refreshHUD=function(){_refreshHUDHc();hcRefreshUI();};
+/* 圖鑑:手作配方分類 */
+var _renderDexHc=renderDex;
+renderDex=function(){
+ if(dexFilter!=='hand'){_renderDexHc();return;}
+ hcEnsure();
+ var made=HC.filter(function(r){return G.hc.dex[r.id]&&G.hc.dex[r.id].made>0;}).length;
+ $('dexProgress').textContent='手作配方已完成 '+made+' / '+HC.length+' 種';
+ $('dexBarFill').style.width=(made/HC.length*100)+'%';
+ var html='';
+ HC.forEach(function(r){
+  var d=G.hc.dex[r.id],locked=!d||!d.made;
+  var steps=r.phases.map(function(p){return p.label;}).join(' → ');
+  html+='<div class="dexCard '+(locked?'locked':'r-rare')+'">'+
+   '<div class="dexCup"><div class="dexLiq" style="background:'+
+   (locked?'#5a5a5a':r.col)+'"></div></div>'+
+   '<div class="dexName">'+(locked?'？？？':r.name)+'</div>'+
+   '<div class="dexRar">手作配方・手藝 Lv.'+hcSkillLv(r.id)+'</div>'+
+   '<div class="dexRecipe">'+steps+'</div>'+
+   '<div class="dexCount">'+(locked?
+    (hcUnlocked(r)?'去手作工坊做一批解鎖':'第 '+r.day+' 天解鎖'):
+    '做過 '+d.made+' 批・最佳 '+hcTier(d.best).n+' '+d.best+
+    '・庫存 '+(isAdmin?'∞':hcStock(r.id).length)+' 份')+'</div></div>';});
+ /* 手作限定飲品也列在這 */
+ dex.filter(function(e){return e.hand;}).forEach(function(e){
+  var tea=teaById(e.tea),locked=!e.count&&!isAdmin;
+  html+='<div class="dexCard '+RARITY[e.rarity].cls+(locked?' locked':'')+'">'+
+   '<div class="dexCup"><div class="dexLiq" style="background:'+
+   (locked?'#5a5a5a':tea.css)+'"></div></div>'+
+   '<div class="dexName">'+(locked?'？？？':esc(e.name))+'</div>'+
+   '<div class="dexRar">'+RARITY[e.rarity].name+'・手作限定</div>'+
+   '<div class="dexRecipe">'+tea.name+'＋'+e.tops.map(topName).join('＋')+'</div>'+
+   '<div class="dexCount">'+(locked?'照配方用手作材料調一杯解鎖':
+    '做過 '+e.count+' 杯')+'</div></div>';});
+ $('dexGrid').innerHTML=html;};
+/* 設定:音效開關與音量 */
+var _showSettingsHc=showSettings;
+showSettings=function(){_showSettingsHc();
+ var sel=$('soundSel'),vol=$('soundVol');
+ if(sel)sel.value=soundCfg.on?'on':'off';
+ if(vol)vol.value=Math.round(soundCfg.vol*100);};
+document.addEventListener('change',function(e){
+ if(e.target.id==='soundSel'){
+  soundCfg.on=e.target.value==='on';saveSoundCfg();
+  if(AC)applyVolume();
+  if(soundCfg.on){audio();playSnd('bell',.45,0,1);}}
+ if(e.target.id==='soundVol'){
+  soundCfg.vol=clamp(+e.target.value/100,0,1);saveSoundCfg();
+  if(AC)applyVolume();}});
+/* 入口與事件 */
+$('btnCraft').onclick=function(){openWorkshop();};
+$('hcBtnFin').onclick=function(){openWorkshop();};
+var hudCraftBtn=$('hudCraft');
+if(hudCraftBtn)hudCraftBtn.onclick=function(){openWorkshop();};
+$('hcClose').onclick=function(){audio();hcCloseWorkshop();};
+$('hcModal').addEventListener('click',function(e){
+ if(e.target===$('hcModal'))hcCloseWorkshop();});
+var hcCanvasEl=$('hcCanvas');
+hcCanvasEl.addEventListener('pointerdown',function(e){
+ e.preventDefault();audio();
+ try{hcCanvasEl.setPointerCapture(e.pointerId);}catch(err){}
+ hcPointer(e,'down');});
+hcCanvasEl.addEventListener('pointermove',function(e){
+ if(hcPtr.down){e.preventDefault();hcPointer(e,'move');}});
+['pointerup','pointercancel'].forEach(function(ev){
+ hcCanvasEl.addEventListener(ev,function(e){hcPointer(e,'up');});});
+addEventListener('resize',function(){
+ if($('hcModal').classList.contains('show'))hcResizeCanvas();});
+/* 靜置完成提醒(工坊關著也提醒)+保鮮檢查 */
+setInterval(function(){
+ hcEnsure();
+ var changed=false;
+ G.hc.batches.forEach(function(b){
+  var ph=hcCurPhase(b);
+  if(ph&&ph.t==='settle'&&!b.done&&Date.now()>=b.ps.endAt&&!b.ps.notified){
+   b.ps.notified=true;changed=true;
+   floatText(hcDef(b.id).name+ph.label+'好了,回手作工坊收',50,22,22);
+   if(AC&&soundCfg.on)playSnd('bell',.45,0,1);
+   setStatus(hcDef(b.id).name+'好了,點配料頁「手作工坊」收起來');}});
+ if(changed)hcRefreshUI();
+ if($('hcModal').classList.contains('show')){
+  /* 靜置倒數與可收狀態即時更新 */
+  var b2=hcCurBatch();
+  if(b2&&hcCurPhase(b2)&&hcCurPhase(b2).t==='settle')hcRenderAll();}
+},1000);
+hcEnsure();hcRefreshUI();
+
 /* 啟動 */
 applyUpgrades();refreshHUD();newOrder();updateOrderUI();showMenu();
 
