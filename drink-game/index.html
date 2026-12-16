@@ -239,6 +239,14 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px soli
 #nickSave{flex:0 0 auto;font-weight:900;font-size:15px;padding:11px 18px;border-radius:12px;
  background:linear-gradient(180deg,#ffd166,#e89b3c);color:#331c04;border-color:#ffe9b3}
 #nickHint{font-size:12px;opacity:.8;font-weight:700;margin-top:7px}
+#googleRow{display:flex;align-items:center;gap:10px;margin-top:12px;max-width:460px;flex-wrap:wrap}
+#btnGoogle{display:inline-flex;align-items:center;gap:9px;font-weight:900;font-size:15px;
+ padding:11px 18px;border-radius:12px;background:#fff;color:#1f1f1f;border:1px solid #dadce0;cursor:pointer}
+#btnGoogle .gMark{font-weight:900;font-size:17px;line-height:1;
+ background:linear-gradient(90deg,#4285f4 0 25%,#ea4335 25% 50%,#fbbc05 50% 75%,#34a853 75%);
+ -webkit-background-clip:text;background-clip:text;color:transparent}
+#googleHint{font-size:12px;opacity:.85;font-weight:700}
+@media (max-width:760px){#googleRow{margin-left:auto;margin-right:auto;justify-content:center}#googleHint{text-align:center}}
 @media (max-width:760px){#nickRow{margin-left:auto;margin-right:auto}#nickHint{text-align:center}}
 /* 通用彈窗 */
 #sheet{position:fixed;inset:0;z-index:45;display:none;background:rgba(10,6,3,.72);backdrop-filter:blur(4px);
@@ -468,7 +476,7 @@ button.on{background:#d99a35}
  #collapseBtn{padding:4px 10px}
 }
 
-/* 打奶泡綿密程度條 + Firebase env 設定 */
+/* 打奶泡綿密程度條 + 雲端紀錄 */
 #milkGauge{display:none;margin-top:8px;flex:0 0 auto}
 #milkGauge.show{display:block}
 #milkGauge .mgLab{display:flex;justify-content:space-between;font-size:12px;font-weight:800;color:#ffd166;margin-bottom:4px}
@@ -490,6 +498,75 @@ button.on{background:#d99a35}
 .rulesBox{font-size:11.5px;line-height:1.6;opacity:.85;background:rgba(0,0,0,.3);border-radius:12px;
  padding:10px 12px;white-space:pre-wrap;word-break:break-all;user-select:text;-webkit-user-select:text}
 @media (max-width:560px){.envGrid{grid-template-columns:1fr}}
+
+/* ===== 內測修復:訂單卡不擋杯 / 打奶泡大停止鈕 / 排行榜標示 ===== */
+#order{position:relative;max-width:min(360px,44vw);padding:9px 12px}
+#order .want{font-size:17px}
+#custSay{display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden}
+#orderToggle{position:absolute;top:6px;right:6px;min-height:28px;padding:2px 10px;
+ font-size:11.5px;font-weight:900;border-radius:999px;background:rgba(255,209,102,.16);
+ color:#ffd166;border-color:rgba(255,209,102,.55);z-index:2}
+#orderMain{padding-right:64px}
+body.order-collapsed #custSay{display:none}
+body.order-collapsed #custAvatar{width:34px;height:34px;font-size:15px}
+body.order-collapsed #order .want{font-size:15.5px}
+body.order-collapsed #order{padding:7px 10px}
+@media (max-aspect-ratio:999/1000){
+ #order{max-width:56vw}
+ #score{max-width:40vw}
+ .hudBtns button{min-height:29px;padding:3px 8px;font-size:11px}
+}
+@media (min-aspect-ratio:1/1) and (max-height:620px){
+ #custSay{display:none}
+ #order .want{font-size:15.5px}
+}
+#milkHud{position:fixed;z-index:28;display:none;width:236px;padding:13px 14px 12px;
+ background:rgba(27,19,13,.94);border:1.5px solid rgba(255,209,102,.65);
+ border-radius:18px;box-shadow:0 16px 44px rgba(0,0,0,.6)}
+#milkHud.show{display:block}
+#milkHud .mhTitle{font-size:15px;font-weight:900;color:#ffd166}
+#milkHudHint{font-size:13px;font-weight:800;line-height:1.45;margin:3px 0 9px;min-height:19px}
+#milkHudTrack{position:relative;height:22px;border-radius:99px;overflow:hidden;
+ background:rgba(255,255,255,.14);border:1px solid rgba(255,209,102,.45)}
+#milkHudSweet{position:absolute;top:0;bottom:0;left:50%;width:31%;
+ background:rgba(55,224,138,.75);border-left:2px solid #b8ecc2;border-right:2px solid #b8ecc2}
+#milkHudSweet span{position:absolute;inset:0;display:grid;place-items:center;
+ font-size:11px;font-weight:900;color:#06280f;letter-spacing:.06em;white-space:nowrap}
+#milkHudFill{position:absolute;top:0;bottom:0;left:0;width:0;
+ background:linear-gradient(90deg,#fff3df,#ffd166,#ff8a5c);opacity:.9}
+#milkHudNeedle{position:absolute;top:-2px;bottom:-2px;left:0;width:4px;margin-left:-2px;
+ background:#fff;border-radius:2px;box-shadow:0 0 8px rgba(0,0,0,.65)}
+.mhScale{display:flex;justify-content:space-between;font-size:11px;font-weight:800;
+ opacity:.85;margin-top:4px}
+.mhScale b{color:#7fe3a8}
+#milkStop{width:100%;min-height:66px;margin-top:10px;font-size:27px;font-weight:900;
+ letter-spacing:.08em;border-radius:16px;color:#2a1503;
+ background:linear-gradient(180deg,#ffd166,#e07f2e);border:2px solid #ffe9b3}
+#milkHud.in-zone{border-color:#37e08a;box-shadow:0 0 0 3px rgba(55,224,138,.45),0 16px 44px rgba(0,0,0,.6)}
+#milkHud.in-zone #milkStop{background:linear-gradient(180deg,#7fe3a8,#2e9e57);
+ color:#06280f;border-color:#d2ffe0;animation:milkPulse .45s ease-in-out infinite alternate}
+@keyframes milkPulse{from{transform:scale(1)}to{transform:scale(1.045)}}
+@media (prefers-reduced-motion:reduce){#milkHud.in-zone #milkStop{animation:none}}
+#milkBtn.frothing{font-size:19px;font-weight:900}
+@media (min-aspect-ratio:1/1){
+ #milkHud{right:calc(var(--sideW) + 24px);bottom:22px}
+}
+@media (max-aspect-ratio:999/1000){
+ #milkHud{right:8px;top:31%;width:142px;padding:11px 11px 10px}
+ #milkHud .mhTitle{font-size:13.5px}
+ #milkHudHint{font-size:12px}
+ #milkHudSweet span{font-size:10px}
+ #milkStop{min-height:60px;font-size:23px}
+}
+.boardBadge{display:inline-block;font-weight:900;font-size:13px;border-radius:999px;
+ padding:4px 13px;margin-bottom:8px}
+.boardBadge.local{background:rgba(255,209,102,.16);color:#ffd166;
+ border:1px solid rgba(255,209,102,.6)}
+.boardBadge.cloud{background:rgba(55,224,138,.16);color:#7fe3a8;
+ border:1px solid rgba(55,224,138,.6)}
+.saveSteps{background:rgba(255,243,223,.06);border:1px solid rgba(255,243,223,.16);
+ border-radius:14px;padding:11px 15px;line-height:1.75;font-weight:700}
+#btnBoard small{display:block;font-size:11.5px;font-weight:800;opacity:.85;margin-top:2px}
 </style>
 </head>
 <body>
@@ -577,6 +654,13 @@ button.on{background:#d99a35}
     <div id="dexGrid"></div>
   </div>
 </div>
+<div id="milkHud" role="alertdialog" aria-label="打奶泡停止控制">
+ <div class="mhTitle">打奶泡中</div>
+ <div id="milkHudHint">等指針進到綠色區間</div>
+ <div id="milkHudTrack"><div id="milkHudSweet"><span>綠色區間</span></div><div id="milkHudFill"></div><div id="milkHudNeedle"></div></div>
+ <div class="mhScale"><span>粗泡</span><b>綠色區間按停</b><span>過燙</span></div>
+ <button id="milkStop">■ 停止</button>
+</div>
 <div id="dayBar"><div class="dTitle" id="dayTitle">第 1 天營業</div>
  <div id="dayPips"></div><div id="xpWrap"><div id="xpFill"></div></div>
  <div id="xpText">店長 Lv.1</div></div>
@@ -597,7 +681,9 @@ button.on{background:#d99a35}
    <div id="nickRow"><label for="nickInput">暱稱</label>
     <input id="nickInput" maxlength="16" placeholder="取個暱稱上排行榜" autocomplete="off">
     <button id="nickSave">儲存</button></div>
-   <div id="nickHint">排行榜會顯示這個名字，存在這台裝置，綁了 Firebase 也會同步上去。</div>
+   <div id="nickHint">排行榜會顯示這個名字，會同步到雲端排行。</div>
+   <div id="googleRow"><button id="btnGoogle"><span class="gMark">G</span><span id="btnGoogleText">用 Google 登入</span></button>
+    <span id="googleHint">登入後進度存到雲端存檔，換裝置也能接續；不登入也能玩。</span></div>
   </div>
   <div id="menuRight">
    <div class="menuCupWrap"><div class="menuStraw"></div>
@@ -613,7 +699,7 @@ button.on{background:#d99a35}
      <button id="btnDexMenu">飲料圖鑑</button>
      <button id="btnTut">新手教學</button>
      <button id="btnSet">設定・存檔</button>
-     <button id="btnBoard" style="grid-column:1/-1">排行榜</button>
+     <button id="btnBoard" style="grid-column:1/-1">排行榜<small id="boardMode">雲端排行</small></button>
     </div>
    </div>
    <div id="menuFoot">拖曳轉視角 · 點機器也能操作 · 雪克杯在「搖勻・完成」裡，點了就搖</div>
@@ -787,7 +873,7 @@ try{var pm=new THREE.PMREMGenerator(renderer);
 scene.add(new THREE.HemisphereLight(0xffe2bd,0x241610,.46));
 var key=new THREE.SpotLight(0xffd2a0,205,30,.62,.6,1.6);
 key.position.set(4.5,9,5.5);key.castShadow=true;
-key.shadow.mapSize.set(isMobile?512:1024,isMobile?512:1024);key.shadow.radius=6;key.shadow.bias=-.0004;scene.add(key);
+key.shadow.mapSize.set(isMobile?512:1024,isMobile?512:1024);key.shadow.radius=6;key.shadow.bias=-.0002;key.shadow.normalBias=.025;scene.add(key);
 key.target.position.set(0,1.5,0);scene.add(key.target);
 var rim=new THREE.PointLight(0xa8c8e0,17,18,1.8);rim.position.set(-5,5,-3);scene.add(rim);
 var warm=new THREE.PointLight(0xffab52,23,16,1.8);warm.position.set(0,6.4,2.5);scene.add(warm);
@@ -871,7 +957,7 @@ function bottle(x,y,z,color,s){
   new THREE.MeshPhysicalMaterial({color:color,roughness:.12,transparent:true,opacity:.92,
    clearcoat:.7,clearcoatRoughness:.2,envMapIntensity:1.35}));
  m.position.set(x,y,z);m.scale.setScalar(s||1);m.castShadow=true;scene.add(m);
- var lab=new THREE.Mesh(new THREE.CylinderGeometry(.245,.245,.34,18,1,true),
+ var lab=new THREE.Mesh(new THREE.CylinderGeometry(.254,.254,.34,18,1,true),
   new THREE.MeshStandardMaterial({color:0xf0e2c6,roughness:.92,bumpMap:grainTex,bumpScale:.006,side:THREE.DoubleSide}));
  lab.position.set(x,y+.4*(s||1),z);lab.scale.setScalar(s||1);scene.add(lab);}
 [3.1,5.15].forEach(function(sy,si){
@@ -994,7 +1080,7 @@ var scaleTex=canvasTex(256,256,function(g,w,h){g.clearRect(0,0,w,h);
  g.fillStyle='rgba(255,255,255,.85)';g.font='700 22px sans-serif';
  for(var i=0;i<5;i++){var y=40+i*46;g.fillRect(30,y,i%2?34:56,4);
   g.fillText(String(500-i*100),100,y+8);}});
-var scale=new THREE.Mesh(new THREE.CylinderGeometry(1.005,.9,2.2,48,1,true,-.5,1),
+var scale=new THREE.Mesh(new THREE.CylinderGeometry(1.022,.917,2.2,48,1,true,-.5,1),
  new THREE.MeshBasicMaterial({map:scaleTex,transparent:true,opacity:.55,depthWrite:false}));
 scale.position.y=1.75;scale.renderOrder=13;cupGroup.add(scale);
 
@@ -1035,7 +1121,7 @@ var sleeveTex=canvasTex(512,256,function(g,w,h){
  g.fillStyle='rgba(168,52,38,.88)';g.font='700 25px "DFKai-SB","KaiTi",serif';
  g.fillText('冬日',0,-4);g.fillText('限定',0,26);g.restore();});
 sleeveTex.wrapS=THREE.RepeatWrapping;
-var sleeveProfile=[[.905,.82],[.93,1.26],[.965,1.72]]
+var sleeveProfile=[[.93,.82],[.955,1.26],[.99,1.72]]
  .map(function(p2){return new THREE.Vector2(p2[0],p2[1]);});
 var sleeve=new THREE.Mesh(new THREE.LatheGeometry(sleeveProfile,64),
  new THREE.MeshStandardMaterial({map:sleeveTex,bumpMap:sleeveTex,bumpScale:.012,
@@ -2103,14 +2189,15 @@ function makeLabel(text,w,h,bg,fg){
   g.font='700 '+Math.min(ch*.5,cw/(text.length+.6))+'px "PingFang TC","Microsoft JhengHei",sans-serif';
   g.fillText(text,cw/2,ch/2+2);});
  var m=new THREE.Mesh(new THREE.PlaneGeometry(w,h),
-  new THREE.MeshStandardMaterial({map:tex,roughness:.55}));
+  new THREE.MeshStandardMaterial({map:tex,roughness:.55,polygonOffset:true,
+   polygonOffsetFactor:-2,polygonOffsetUnits:-2}));
  return m;}
 function registerMachine(group,action){
  group.userData.action=action;scene.add(group);machineRoots.push(group);return group;}
 
 /* 冰箱 */
 (function(){
- var g=new THREE.Group();g.position.set(-6.85,0,-3.15);
+ var g=new THREE.Group();g.position.set(-7.08,0,-3.15);
  mBox(g,1.95,5.3,1.5,steelDark,0,2.65,0);
  var inner=mBox(g,1.6,4.5,.1,new THREE.MeshStandardMaterial({
   color:0xdff2ff,roughness:.4,emissive:0x9fc8dd,emissiveIntensity:.55}),0,2.55,.62);
@@ -2124,28 +2211,32 @@ function registerMachine(group,action){
     color:pick(canCols),roughness:.3,metalness:.5}),
     -.6+i*.3,sy+.24,.45,14);can.castShadow=false;}}
  fridgeDoor=new THREE.Group();fridgeDoor.position.set(-.92,0,.78);g.add(fridgeDoor);
- var doorFrame=mBox(fridgeDoor,1.84,4.9,.09,steel,.92,2.6,0);
+ mBox(fridgeDoor,1.84,.34,.09,steel,.92,4.88,0);
+ mBox(fridgeDoor,1.84,.34,.09,steel,.92,.32,0);
+ mBox(fridgeDoor,.2,4.9,.09,steel,.1,2.6,0);
+ mBox(fridgeDoor,.2,4.9,.09,steel,1.74,2.6,0);
  var doorGlass=new THREE.Mesh(new THREE.PlaneGeometry(1.45,4.2),
   new THREE.MeshPhysicalMaterial({color:0xcfeaff,transparent:true,opacity:.2,
    roughness:.06,depthWrite:false,envMapIntensity:1.6}));
  doorGlass.position.set(.92,2.6,.06);doorGlass.renderOrder=8;fridgeDoor.add(doorGlass);
  var handle2=mCyl(fridgeDoor,.035,.035,1.5,chrome,1.68,2.6,.14,12);
- var lab=makeLabel('冷藏冰箱',1.5,.42,'#1f4d40','#fdf6e3');
- lab.position.set(0,5.55,.4);g.add(lab);
+ var lab=makeLabel('冷藏冰箱',1.35,.3,'#1f4d40','#fdf6e3');
+ lab.position.set(0,5.13,.78);g.add(lab);
  registerMachine(g,'fridge');})();
 /* 製冰機 */
 (function(){
- var g=new THREE.Group();g.position.set(-5.05,0,-3.0);
+ var g=new THREE.Group();g.position.set(-4.95,0,-3.0);
  mBox(g,1.75,2.7,1.35,steel,0,1.35,0);
  mBox(g,1.75,.22,1.4,steelDark,0,2.8,0);
- var win=mBox(g,1.25,1.15,.06,new THREE.MeshStandardMaterial({
-  color:0x16242e,roughness:.15,metalness:.3}),0,1.95,.69);
- win.castShadow=false;
+ var win=mBox(g,1.25,1.15,.04,new THREE.MeshPhysicalMaterial({
+  color:0xbfe4f2,roughness:.08,transparent:true,opacity:.34,depthWrite:false,
+  envMapIntensity:1.5}),0,1.95,.72);
+ win.castShadow=false;win.renderOrder=8;
  var iceChunkMat=new THREE.MeshStandardMaterial({color:0xdff2ff,roughness:.25,
   transparent:true,opacity:.9,emissive:0x5a86a0,emissiveIntensity:.35});
  for(var i=0;i<(isMobile?10:20);i++){
   var ch=new THREE.Mesh(new THREE.DodecahedronGeometry(rand(.09,.16),0),iceChunkMat);
-  ch.position.set(rand(-.5,.5),rand(1.5,2.35),.66);
+  ch.position.set(rand(-.5,.5),rand(1.5,2.35),.52);
   ch.rotation.set(rand(0,3),rand(0,3),rand(0,3));g.add(ch);}
  mBox(g,.95,.55,.3,steelDark,0,.95,.72);
  mBox(g,.7,.34,.06,darkMetal,0,.9,.9);
@@ -2157,14 +2248,16 @@ function registerMachine(group,action){
  registerMachine(g,'iceMachine');})();
 /* 果糖機 */
 (function(){
- var g=new THREE.Group();g.position.set(-3.6,0,-3.0);
+ var g=new THREE.Group();g.position.set(-3.78,0,-3.0);
  mBox(g,1.15,2.25,1.1,whitePlastic,0,1.12,0);
  mBox(g,1.15,.5,1.12,tealPlastic,0,2.45,0);
- fructoseTank=mCyl(g,.34,.34,.85,new THREE.MeshPhysicalMaterial({
-  color:0xf0a83e,transparent:true,opacity:.72,roughness:.15,depthWrite:false}),
-  0,1.78,.28,24);
+ mBox(g,.78,1.02,.06,darkMetal,0,1.78,.56);
+ fructoseTank=mCyl(g,.27,.27,.85,new THREE.MeshPhysicalMaterial({
+  color:0xf0a83e,transparent:true,opacity:.78,roughness:.15,depthWrite:false}),
+  0,1.78,.66,24);
  fructoseTank.renderOrder=6;
- mCyl(g,.36,.36,.08,steelDark,0,2.24,.28,24);
+ mCyl(g,.29,.29,.08,steelDark,0,2.24,.66,24);
+ mCyl(g,.29,.29,.07,steelDark,0,1.32,.66,24);
  var disp=mBox(g,.62,.34,.05,new THREE.MeshStandardMaterial({
   color:0x0d2b22,emissive:0x2ee6a8,emissiveIntensity:.8,roughness:.3}),0,1.12,.57);
  disp.castShadow=false;
@@ -2184,16 +2277,16 @@ function teaUrn(x,teaId,label,action){
  mCyl(g,.2,.26,.22,steelDark,0,2.54,0,20);
  var sight=mCyl(g,.055,.055,1.3,new THREE.MeshStandardMaterial({
   color:tea.color,transparent:true,opacity:.85,roughness:.15,emissive:tea.color,
-  emissiveIntensity:.25}),.48,1.35,.42,12);
+  emissiveIntensity:.25}),.53,1.35,.47,12);
  sight.castShadow=false;
  mCyl(g,.045,.045,.5,chrome,0,.72,.72,12).rotation.x=Math.PI/2.4;
  var tap=mBox(g,.16,.3,.16,brass,0,.88,.66);
  var lab=makeLabel(label,.95,.4,'#241610','#e8b45a');
- lab.position.set(0,1.72,.64);g.add(lab);
+ lab.position.set(0,1.72,.69);g.add(lab);
  mBox(g,1.0,.42,.9,steelDark,0,.21,0);
  registerMachine(g,action);}
-teaUrn(-2.35,'black','錫蘭紅茶','urnBlack');
-teaUrn(1.35,'green','茉香綠茶','urnGreen');
+teaUrn(-2.55,'black','錫蘭紅茶','urnBlack');
+teaUrn(1.55,'green','茉香綠茶','urnGreen');
 (function(){
  var g=new THREE.Group();g.position.set(-1.2,0,-3.05);
  mBox(g,1.05,.5,.95,steelDark,0,.25,0);
@@ -2205,10 +2298,10 @@ teaUrn(1.35,'green','茉香綠茶','urnGreen');
   var a=rand(0,6.283),r=rand(0,.42);
   var p=new THREE.Mesh(new THREE.SphereGeometry(rand(.05,.075),10,8),pearlMat);
   p.position.set(Math.cos(a)*r,1.38+rand(0,.03),Math.sin(a)*r);g.add(p);}
- var lid=mCyl(g,.58,.58,.07,steelDark,.42,1.5,-.3,36);
+ var lid=mCyl(g,.58,.58,.07,steelDark,.6,1.56,-.34,36);
  lid.rotation.z=.5;
  var knob=new THREE.Mesh(new THREE.SphereGeometry(.07,12,10),darkMetal);
- knob.position.set(.3,1.62,-.3);g.add(knob);
+ knob.position.set(.48,1.68,-.34);g.add(knob);
  var lab=makeLabel('珍珠鍋',.9,.36,'#2a1408','#f7cf6a');
  lab.position.set(0,.25,.5);g.add(lab);
  for(var s=0;s<6;s++){
@@ -2242,15 +2335,15 @@ teaUrn(1.35,'green','茉香綠茶','urnGreen');
     var y=112+k*128+Math.sin(x/w*12.56)*10;
     if(x===0)gr.moveTo(x,y);else gr.lineTo(x,y);}
    gr.stroke();}});
- rollTex.wrapS=rollTex.wrapT=THREE.RepeatWrapping;rollTex.repeat.set(2,1);
+ rollTex.wrapS=rollTex.wrapT=THREE.RepeatWrapping;rollTex.repeat.set(1,1);
  var roll=mCyl(g,.42,.42,1.7,new THREE.MeshStandardMaterial({
   map:rollTex,roughness:.5}),0,5.42,-.55,36);
  roll.rotation.z=Math.PI/2;
  mCyl(g,.07,.07,2.0,chrome,0,5.42,-.55,12).rotation.z=Math.PI/2;
  var sheet=new THREE.Mesh(new THREE.PlaneGeometry(1.55,1.15),
-  new THREE.MeshStandardMaterial({map:rollTex,transparent:true,opacity:.92,
-   roughness:.5,side:THREE.DoubleSide}));
- sheet.position.set(0,4.78,.08);sheet.rotation.x=.5;g.add(sheet);
+  new THREE.MeshStandardMaterial({color:0xfdf6e3,transparent:true,opacity:.88,
+   roughness:.5,side:THREE.DoubleSide,depthWrite:false}));
+ sheet.position.set(0,4.64,.38);sheet.rotation.x=.38;sheet.renderOrder=6;g.add(sheet);
  sealPlate=new THREE.Group();sealPlate.position.set(0,4.42,0);g.add(sealPlate);
  var plate=mCyl(sealPlate,1.06,1.06,.16,steelDark,0,0,0,48);
  var plateFace=mCyl(sealPlate,.98,.98,.05,new THREE.MeshStandardMaterial({
@@ -2268,7 +2361,7 @@ teaUrn(1.35,'green','茉香綠茶','urnGreen');
   color:0xd93a5c,roughness:.35}),1.24,2.22,-.12,20);
  bigBtn.rotation.x=Math.PI/2;bigBtn.rotation.y=-.35;
  var lab=makeLabel('封膜機',1.3,.44,'#1f4d40','#fdf6e3');
- lab.position.set(0,4.72,.24);g.add(lab);
+ lab.position.set(0,4.72,.27);g.add(lab);
  registerMachine(g,'sealer');})();
 /* 搖搖機 */
 (function(){
@@ -2303,7 +2396,7 @@ function drawPos(lastDrink){
  g.strokeStyle='#2e7d6b';g.lineWidth=6;g.strokeRect(12,12,w-24,h-24);
  posTex.needsUpdate=true;}
 (function(){
- var g=new THREE.Group();g.position.set(2.75,0,1.55);g.rotation.y=-.38;
+ var g=new THREE.Group();g.position.set(3.55,0,2.0);g.rotation.y=-.42;
  mBox(g,1.35,.32,1.05,steelDark,0,.16,0);
  posDrawer=mBox(g,1.15,.2,.85,darkMetal,0,.42,.12);
  mBox(g,.5,.05,.08,chrome,0,.42,.58);
@@ -2317,7 +2410,7 @@ function drawPos(lastDrink){
  registerMachine(g,'pos');})();
 /* 小道具:塑膠杯塔 + 吸管筒 */
 (function(){
- var g=new THREE.Group();g.position.set(-3.15,0,1.15);
+ var g=new THREE.Group();g.position.set(-4.35,0,.72);
  for(var i=0;i<6;i++){
   var cup=mCyl(g,.3,.22,.62,new THREE.MeshPhysicalMaterial({
    color:0xffffff,transparent:true,opacity:.32,roughness:.15,depthWrite:false}),
@@ -2379,7 +2472,7 @@ shakerGroup.rotation.y=SHAKER_REST.ry;
   g.font='700 30px "PingFang TC",sans-serif';g.textAlign='center';
   g.fillStyle='rgba(40,44,48,.66)';g.fillText('雪 克 杯',0,10);g.restore();});
  var marks=new THREE.Mesh(
-  new THREE.CylinderGeometry(.735,.625,1.32,40,1,true,-.48,.96),
+  new THREE.CylinderGeometry(.754,.644,1.32,40,1,true,-.48,.96),
   new THREE.MeshBasicMaterial({map:markTex,transparent:true,opacity:.85,depthWrite:false}));
  marks.position.y=1.06;marks.renderOrder=6;shakerGroup.add(marks);})();
 var shakerLiqGeo=new THREE.CylinderGeometry(.68,.56,1,40);
@@ -2660,7 +2753,7 @@ var foamDome=new THREE.Mesh(new THREE.SphereGeometry(1,48,16,0,6.283,0,1.35),
  new THREE.MeshStandardMaterial({color:0xfbf3e2,roughness:.5,transparent:true,opacity:.32,depthWrite:false}));
 foamDome.renderOrder=7;foamGroup.add(foamDome);
 /* 不鏽鋼奶泡壺 */
-var pitcher=new THREE.Group(),PITCH_REST={x:2.35,z:1.05};
+var pitcher=new THREE.Group(),PITCH_REST={x:2.05,z:1.12};
 (function(){
  var prof=[[0,0],[.34,0],[.44,.06],[.5,.3],[.52,.72],[.47,1.02],[.5,1.08],[.44,1.08],[.42,.78],[.4,.3],[0,.24]]
   .map(function(q){return new THREE.Vector2(q[0],q[1]);});
@@ -2679,7 +2772,7 @@ pitcherFoam.position.y=.6;pitcherFoam.scale.y=.12;pitcher.add(pitcherFoam);
 pitcher.position.set(PITCH_REST.x,0,PITCH_REST.z);pitcher.rotation.y=.5;
 registerMachine(pitcher,'milk');
 /* 蒸氣機 + 蒸氣棒 */
-var boiler=new THREE.Group();boiler.position.set(3.35,0,.15);boiler.rotation.y=-.5;
+var boiler=new THREE.Group();boiler.position.set(5.3,0,-.5);boiler.rotation.y=-.35;
 mBox(boiler,1.15,1.5,1.0,steel,0,.75,0);
 mBox(boiler,1.2,.16,1.05,steelDark,0,1.56,0);
 var boilerLab=makeLabel('蒸氣機',.85,.32,'#3a2410','#ffe9c4');
@@ -2687,7 +2780,7 @@ boilerLab.position.set(0,1.02,.52);boiler.add(boilerLab);
 var gaugeM=mCyl(boiler,.14,.14,.06,brass,-.32,1.34,.5,20);gaugeM.rotation.x=Math.PI/2;
 var knobM=mCyl(boiler,.09,.09,.12,darkMetal,.34,1.36,.5,16);knobM.rotation.x=Math.PI/2;
 registerMachine(boiler,'milk');
-var wand=new THREE.Group();wand.position.set(3.05,1.45,.55);wand.rotation.z=.38;scene.add(wand);
+var wand=new THREE.Group();wand.position.set(4.92,1.45,.05);wand.rotation.z=.38;scene.add(wand);
 var wandTube=new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3([
  new THREE.Vector3(0,0,0),new THREE.Vector3(-.34,.16,.16),
  new THREE.Vector3(-.62,.02,.34),new THREE.Vector3(-.72,-.55,.44)]),24,.035,10),chrome);
@@ -2730,9 +2823,14 @@ function startMilk(){audio();
  $('milkGauge').classList.add('show');$('milkFill').style.width='0%';
  $('milkHint').textContent='在綠色區間按停，奶泡最綿密';
  $('milkBtn').classList.add('frothing');
- milkBtnLabel('停！拉花倒入','看準綠色區間');
+ milkBtnLabel('■ 停止','指針進綠色區間就按');
+ var hud=$('milkHud');hud.classList.add('show');hud.classList.remove('in-zone');
+ hud.dataset.zone='';
+ $('milkHudFill').style.width='0%';$('milkHudNeedle').style.left='0%';
+ $('milkHudHint').textContent='等指針進到綠色區間，再按下面大顆「停止」';
+ $('milkStop').textContent='■ 停止';
  steamSndStart();clink(.07,.45);
- setStatus('蒸氣棒打奶泡中…盯著綿密程度條，綠色區間按停');}
+ setStatus('打奶泡中：指針進綠色區間，按畫面上的大顆「停止」');}
 function stopFroth(auto){
  var k=clamp(milkAnim.t/MILK_DUR,0,1),q,label;
  if(k<.5){q=.5;label='打太短了，粗泡';}
@@ -2741,6 +2839,7 @@ function stopFroth(auto){
  milkAnim.phase='pour';milkAnim.t=0;milkAnim.q=q;milkAnim.label=label;
  steamSndStop();hissSnd(.3,.45,.06);
  $('milkGauge').classList.remove('show');
+ $('milkHud').classList.remove('show','in-zone');
  $('milkBtn').classList.remove('frothing');
  milkBtnLabel('拉花倒入中…','奶泡浮在液面上');
  setStatus(label+'，拉花倒入中…');splashSnd(.2,.08);}
@@ -2753,9 +2852,11 @@ function resetMilk(){milkAnim=null;steamSndStop();
  if(typeof pitcherFoam!=='undefined'){
   pitcherFoam.material.opacity=0;pitcherMilk.position.y=.62;}
  var g=$('milkGauge');if(g)g.classList.remove('show');
+ var hud2=$('milkHud');if(hud2)hud2.classList.remove('show','in-zone');
  var b=$('milkBtn');if(b){b.classList.remove('frothing');
   b.innerHTML='打奶泡<small>蒸氣棒打綿密奶泡</small>';}}
 $('milkBtn').onclick=startMilk;
+$('milkStop').onclick=function(){audio();startMilk();};
 function updateMilk(dt){
  var amt=state.milkFoam||0;
  if(amt>.02&&state.fill>.04){
@@ -2773,7 +2874,15 @@ function updateMilk(dt){
  if(A.phase==='froth'){
   var k=clamp(A.t/MILK_DUR,0,1);
   $('milkFill').style.width=(k*100)+'%';
-  $('milkHint').textContent=k<.5?'還在粗泡階段…':k<=.81?'現在！按停最綿密':'過燙了，快停！';
+  $('milkHudFill').style.width=(k*100)+'%';
+  $('milkHudNeedle').style.left=(k*100)+'%';
+  var zone=k<.5?'early':k<=.81?'sweet':'late',hud3=$('milkHud');
+  if(hud3.dataset.zone!==zone){hud3.dataset.zone=zone;
+   hud3.classList.toggle('in-zone',zone==='sweet');
+   $('milkHudHint').textContent=zone==='early'?'還在粗泡階段，先不要停…':
+    zone==='sweet'?'就是現在！按大顆「停止」':'過燙了，快按停止！';
+   $('milkStop').textContent=zone==='sweet'?'■ 現在停止！':'■ 停止';}
+  $('milkHint').textContent=k<.5?'還在粗泡階段…':k<=.81?'現在！按停止最綿密':'過燙了，快停！';
   wand.rotation.z=lerp(wand.rotation.z,Math.sin(time*31)*.02,Math.min(1,dt*7));
   pitcher.position.x=PITCH_REST.x+Math.sin(time*27)*.008;
   pitcherMilk.position.y=.62+k*.3;
@@ -2970,10 +3079,10 @@ var cust3d=new THREE.Group(),custBodyMat,custHairMat,custEyes=[];
  [-1,1].forEach(function(s){
   var arm=new THREE.Mesh(new THREE.CapsuleGeometry(.13,.55,5,12),custBodyMat);
   arm.position.set(s*.62,1.25,.12);arm.rotation.z=s*.55;arm.castShadow=true;cust3d.add(arm);});
- cust3d.position.set(-3.55,-.55,2.35);cust3d.rotation.y=.42;
+ cust3d.position.set(-4.45,-1.18,4.5);cust3d.rotation.y=.42;
  scene.add(cust3d);})();
 setInterval(function(){
- cust3d.position.y=-.55+Math.sin(time*2.1)*.045;
+ cust3d.position.y=-1.18+Math.sin(time*2.1)*.045;
  cust3d.rotation.y=.42+Math.sin(time*.7)*.07;
  var blink=(time%3.7)<.11?.15:1;
  custEyes.forEach(function(e){e.scale.y=blink;});},50);
@@ -2988,6 +3097,16 @@ setInterval(function(){
  var btns=document.createElement('div');btns.className='hudBtns';
  btns.innerHTML='<button id="hudMenu">選單</button><button id="hudShop">商店</button><button id="hudTasks">任務</button>';
  $('score').appendChild(btns);
+ var ot=document.createElement('button');ot.id='orderToggle';ot.type='button';
+ ot.textContent='收起';ot.setAttribute('aria-label','收起或展開訂單卡');
+ order.appendChild(ot);
+ ot.onclick=function(){audio();
+  var c=document.body.classList.toggle('order-collapsed');
+  ot.textContent=c?'展開':'收起';
+  setStatus(c?'訂單卡收起了，杯子完整露出；點「展開」看客人說的話':
+   '訂單卡展開，點「收起」就不擋杯子');};
+ if(innerWidth<760||innerHeight<560){
+  document.body.classList.add('order-collapsed');ot.textContent='展開';}
  var dm=document.createElement('div');dm.id='dayMini';
  dm.style.cssText='font-size:11.5px;font-weight:900;color:#ffd166;margin-top:3px';
  $('score').insertBefore(dm,btns);})();
@@ -3203,11 +3322,12 @@ function showAch(){
  openSheet('成就',html,'ach');}
 /* 教學 */
 var TUT=[
- {icon:'單',color:'#e07f2e',title:'看客人的單',text:'左上角是客人點的飲料：茶底、配料、糖度、冰量。金色標籤是特殊需求（封膜／搖勻／插吸管），做到有額外金幣。耐心條跑完會扣分。'},
+ {icon:'單',color:'#e07f2e',title:'看客人的單',text:'左上角是客人點的飲料：茶底、配料、糖度、冰量，寫「＋奶泡」就要另外打奶泡。金色標籤是特殊需求（封膜／搖勻／插吸管），做到有額外金幣。訂單卡擋到杯子時，點卡片右上角「收起」就縮小，點「展開」看客人說的話。耐心條跑完會扣分。'},
  {icon:'茶',color:'#8a3b12',title:'選茶底，按住倒茶',text:'下方「茶底・熱飲」選一種，按住橘色按鈕倒入玻璃杯。冬天有熱可可、薑茶、桂圓紅棗、熱檸檬、紅豆湯，熱飲會冒蒸氣、套紙套。倒太滿會沿杯壁溢出來弄濕吧台——小心！也可以直接點場景裡的茶桶和水龍頭。'},
  {icon:'料',color:'#3a9a83',title:'加配料與冰塊',text:'珍珠椰果會緩緩沉底，檸檬薄荷浮在液面，冰塊約九成浸入。布丁是撕開封膜整顆滑下來，搖勻或攪拌後會攪爛成碎布丁。每杯飲料都會自動取名字。'},
- {icon:'封',color:'#2e7d6b',title:'雪克杯、封膜、出杯',text:'冰飲可以倒進雪克杯，蓋上搖勻再倒回來（熱飲不行，會噴）。奶茶、抹茶拿鐵、熱可可能打奶泡：按「打奶泡」蒸氣棒開始打，在綿密程度條的綠色區間按停，奶泡最綿密、拉花最漂亮，太早粗泡、太晚過燙。也能直接搖杯子、攪拌、插吸管、封膜。準備好按綠色「出杯」看評分。'},
- {icon:'店',color:'#b07fe8',title:'經營你的店',text:'每天完成目標杯數進入下一天，客人會越來越挑、耐心越來越短。用金幣在商店升級設備，做每日任務和成就賺更多，收集飲料圖鑑。'}];
+ {icon:'泡',color:'#c98a4b',title:'打奶泡：綠色區間按停止',text:'先倒茶進杯子（至少一成半滿），到「搖勻・完成」按「打奶泡」。畫面會跳出一張打奶泡卡：上面是綿密程度條，中後段有一塊綠色區間，下面有一顆很大的「停止」按鈕。指針還沒進綠色區間先不要停（太早是粗泡）；指針一進綠色區間、按鈕變綠寫「現在停止」時，立刻按那顆大按鈕，奶泡最綿密、拉花最漂亮；拖太久會過燙變薄。停好之後奶泡會自動拉花倒進杯子。'},
+ {icon:'封',color:'#2e7d6b',title:'雪克杯、封膜、出杯',text:'冰飲可以倒進雪克杯，蓋上搖勻再倒回來（熱飲不行，會噴）。也能直接搖杯子、攪拌、插吸管、封膜。準備好按綠色「出杯」看評分。'},
+ {icon:'店',color:'#b07fe8',title:'經營你的店、保存進度',text:'每天完成目標杯數進入下一天，客人會越來越挑、耐心越來越短。用金幣在商店升級設備，做每日任務和成就賺更多，收集飲料圖鑑。進度保存：主選單「設定・存檔」按「產生並複製存檔碼」，把那串碼存好，換手機或重開時貼回去按「讀取存檔」就接續。排行榜與紀錄都在雲端，開啟遊戲就自動同步，大家互相看到暱稱、金幣、杯數和等級。'}];
 function showTutorial(step){
  step=clamp(step||0,0,TUT.length-1);
  var t=TUT[step],dots='';
@@ -3227,32 +3347,25 @@ function showSettings(){
   '<option value="mid" selected>平衡</option><option value="low">省電順暢</option></select></div>'+
   '<div class="setRow"><span>視角<small>拖曳轉視角，滾輪縮放</small></span>'+
   '<button data-act="camReset">重置視角</button></div>'+
-  '<h3>存檔碼</h3><p>把存檔碼複製保存，下次貼回來就能接續進度（金幣、關卡、升級、圖鑑、成就都在裡面）。</p>'+
-  '<textarea id="saveBox" placeholder="按「產生存檔碼」取得，或貼上舊存檔碼後按「讀取存檔」"></textarea>'+
-  '<div class="sheetBtns"><button class="btnMain" data-act="exportSave">產生存檔碼</button>'+
+  '<h3>存檔碼（保存進度）</h3>'+
+  '<div class="saveSteps">1. 按「產生並複製存檔碼」<br>'+
+  '2. 把那串碼貼到備忘錄或傳給自己存好<br>'+
+  '3. 換手機／換瀏覽器／清資料後，把碼貼回下面，按「讀取存檔」<br>'+
+  '金幣、天數、升級、圖鑑、成就、任務都在裡面。沒存碼又清掉瀏覽器資料，進度就找不回來。</div>'+
+  '<textarea id="saveBox" placeholder="按「產生並複製存檔碼」取得，或把舊存檔碼貼在這裡再按「讀取存檔」"></textarea>'+
+  '<div class="sheetBtns"><button class="btnMain" data-act="exportSave">產生並複製存檔碼</button>'+
   '<button class="btnSub" data-act="importSave">讀取存檔</button></div>'+
-  '<h3>雲端同步（Firebase Realtime Database）</h3>'+
-  '<p>把你的 Firebase config 填進來，存檔、圖鑑、排行榜就會同步到你的 RTDB。'+
-  'env 只存在這台裝置的瀏覽器裡，不會寫進遊戲檔案；沒填就離線玩，一樣能用存檔碼。</p>'+
+  '<h3>雲端排行榜與紀錄</h3>'+
+  '<p>雲端紀錄已啟用，不用另外設定。你的暱稱、金幣、杯數和等級會自動同步到雲端排行榜，'+
+  '用 Google 登入後進度會存到雲端存檔，換裝置登入同一個帳號就能接續；也可以用上面的存檔碼。</p>'+
   '<div class="envGrid">'+
   '<label class="wide">玩家暱稱（排行榜顯示）<input id="envPlayerName" value="'+escAttr(nickName())+'" placeholder="培根茶飲店長"></label>'+
-  '<label class="wide">databaseURL（必填）<input id="envDatabaseURL" value="'+escAttr(fbEnv.databaseURL||'')+'" placeholder="https://你的專案-default-rtdb.firebaseio.com"></label>'+
-  '<label>apiKey<input id="envApiKey" value="'+escAttr(fbEnv.apiKey||'')+'" placeholder="AIza..."></label>'+
-  '<label>authDomain<input id="envAuthDomain" value="'+escAttr(fbEnv.authDomain||'')+'" placeholder="你的專案.firebaseapp.com"></label>'+
-  '<label>projectId<input id="envProjectId" value="'+escAttr(fbEnv.projectId||'')+'" placeholder="你的專案"></label>'+
-  '<label>storageBucket<input id="envStorageBucket" value="'+escAttr(fbEnv.storageBucket||'')+'" placeholder="你的專案.appspot.com"></label>'+
-  '<label>messagingSenderId<input id="envSenderId" value="'+escAttr(fbEnv.messagingSenderId||'')+'" placeholder="1234567890"></label>'+
-  '<label>appId<input id="envAppId" value="'+escAttr(fbEnv.appId||'')+'" placeholder="1:123...:web:..."></label>'+
   '</div>'+
   '<div id="fbStatus">'+esc(fbStatusText())+'</div>'+
-  '<div class="sheetBtns"><button class="btnMain" data-act="fbSave">儲存 env 並連線</button>'+
-  '<button data-act="fbClear">清除 env</button></div>'+
-  '<div class="sheetBtns"><button data-act="fbUpload">上傳存檔</button>'+
-  '<button data-act="fbDownload">下載存檔</button>'+
-  '<button data-act="fbBoard">排行榜</button></div>'+
-  '<p>RTDB 規則要允許讀寫 saves 與 leaderboard（自己玩可以先這樣，之後再加 Auth 收緊）：</p>'+
-  '<div class="rulesBox">{"rules":{"saves":{"$uid":{".read":true,".write":true}},'+
-  '"leaderboard":{".read":true,"$uid":{".write":true}}}}</div>'+
+  '<div class="sheetBtns"><button class="btnMain" data-act="fbSave">儲存暱稱</button></div>'+
+  '<div class="sheetBtns"><button data-act="fbUpload">上傳紀錄</button>'+
+  '<button data-act="fbDownload">下載紀錄</button>'+
+  '<button data-act="fbBoard">雲端排行榜</button></div>'+
   '<h3>危險區</h3><div class="sheetBtns"><button data-act="resetSave">重置全部進度</button></div>';
  openSheet('設定・存檔',html,'settings');
  $('qualitySel').onchange=function(e){
@@ -3336,13 +3449,33 @@ function resetSave(btn){
  try{localStorage.removeItem(LOCAL_BOARD_KEY);}catch(e){}
  applyUpgrades();refreshHUD();newOrder();updateOrderUI();resetCup();
  closeSheet();showMenu();floatText('進度已重置，重新開店',50,26,24);}
-/* ===== Firebase RTDB 雲端同步:env 在設定頁填入存本機,金鑰不寫死 ===== */
+/* ===== 雲端同步:預設已綁培根的專案,玩家不用填 ===== */
 var FB_ENV_KEY='baconTeaFirebaseEnv',FB_PID_KEY='baconTeaPlayerId',NICK_KEY='baconTeaNickname',LOCAL_BOARD_KEY='baconTeaLocalBoard';
+/* 預設雲端設定:培根的專案,僅 leaderboard/saves 公開讀寫。
+   所有玩家開啟就自動走雲端排行榜/紀錄同步。 */
+var DEFAULT_FB_ENV={apiKey:'AIzaSyBr9BCczdDDK5E4wLDZfz6MQj1px12lJMU',
+ authDomain:'bacon-drink-game.firebaseapp.com',
+ databaseURL:'https://bacon-drink-game-default-rtdb.firebaseio.com',
+ projectId:'bacon-drink-game',
+ storageBucket:'bacon-drink-game.firebasestorage.app',
+ messagingSenderId:'210874578789',
+ appId:'1:210874578789:web:12aa9ae0d92614eb63938c'};
 var fbEnv={},fbBusy=false,cloudDirty=false,fbLastMsg='',fbBootPending=false;
-try{fbEnv=JSON.parse(localStorage.getItem(FB_ENV_KEY)||'{}')||{};}catch(e){fbEnv={};}
+try{fbEnv=Object.assign({},DEFAULT_FB_ENV,
+ JSON.parse(localStorage.getItem(FB_ENV_KEY)||'{}')||{});}
+catch(e){fbEnv=Object.assign({},DEFAULT_FB_ENV);}
+/* 舊版存下的設定(舊專案或空位址)自動遷移到新預設,
+   免得老玩家被舊設定卡在本機排行;暱稱保留。 */
+if(!fbEnv.databaseURL||fbEnv.projectId==='list-24ab3'){
+ var keepName=fbEnv.playerName;
+ fbEnv=Object.assign({},DEFAULT_FB_ENV);
+ if(keepName)fbEnv.playerName=keepName;
+ try{localStorage.setItem(FB_ENV_KEY,JSON.stringify(fbEnv));}catch(e){}}
+Object.keys(DEFAULT_FB_ENV).forEach(function(k){if(!fbEnv[k])fbEnv[k]=DEFAULT_FB_ENV[k];});
 function escAttr(s){return String(s).replace(/&/g,'&amp;')
  .replace(/"/g,'&quot;').replace(/</g,'&lt;');}
-function fbPlayerId(){var id=null;
+var fbUid=null,fbUserName='';
+function fbPlayerId(){if(fbUid)return fbUid;var id=null;
  try{id=localStorage.getItem(FB_PID_KEY);}catch(e){}
  if(!id){id='p'+Math.random().toString(36).slice(2,9)+Date.now().toString(36);
   try{localStorage.setItem(FB_PID_KEY,id);}catch(e){}}
@@ -3381,9 +3514,8 @@ function boardRowHtml(r,i,isMe){
   ' · 第 '+(+r.day||1)+' 天 · 星星 '+(+r.totalStars||0)+
   ' · 圖鑑 '+(+r.dexCount||0)+' 款</p></div></div>';}
 function fbStatusText(){
- if(!fbReady())return '離線模式：還沒填 Firebase env，進度用存檔碼保存。'+
-  '填好 databaseURL 就能雲端同步存檔、圖鑑與排行榜。';
- return '已綁定 RTDB：'+fbBase()+'（玩家：'+fbName()+'）'+
+ if(!fbReady())return '目前是本機紀錄，雲端尚未連上。';
+ return '雲端紀錄已啟用（玩家：'+fbName()+'）'+
   (fbLastMsg?'　'+fbLastMsg:'');}
 function fbSetStatus(msg,ok){fbLastMsg=msg||'';
  var el=$('fbStatus');if(!el)return;
@@ -3398,10 +3530,10 @@ function fbFetch(path,method,body){
   signal:ctl?ctl.signal:undefined}).then(function(r){
    if(timer)clearTimeout(timer);
    if(!r.ok)throw new Error('HTTP '+r.status+
-    (r.status===401||r.status===403?'（RTDB 規則擋住了，檢查 rules）':''));
+    (r.status===401||r.status===403?'（雲端暫時無法存取）':''));
    return r.json();});}
 function fbUpload(manual){
- if(!fbReady()){if(manual)fbSetStatus('先填 databaseURL 再上傳',false);
+ if(!fbReady()){if(manual)fbSetStatus('雲端尚未連上，暫時無法上傳',false);
   return Promise.resolve(false);}
  if(fbBusy)return Promise.resolve(false);
  fbBusy=true;
@@ -3420,15 +3552,16 @@ function fbUpload(manual){
   return true;
  }).catch(function(e){fbBusy=false;
   fbSetStatus('上傳失敗：'+e.message,false);
-  if(manual)floatText('上傳失敗，檢查 env 與 RTDB 規則',50,26,22,'#ff9d8a');
+  if(manual)floatText('上傳失敗，檢查一下網路',50,26,22,'#ff9d8a');
   return false;});}
 function fbDownload(auto){
- if(!fbReady()){if(!auto)fbSetStatus('先填 databaseURL 再下載',false);return;}
+ if(!fbReady()){if(!auto)fbSetStatus('雲端尚未連上，暫時無法下載',false);return;}
  if(fbBusy)return;fbBusy=true;
  fbFetch('saves/'+fbPlayerId(),'GET').then(function(payload){
   fbBusy=false;fbBootPending=false;
   if(!payload||!payload.data){
-   fbSetStatus('雲端還沒有你的存檔，按「上傳存檔」建立',null);
+   if(fbUid){fbSetStatus('雲端還沒有你的存檔，正在建立雲端存檔…',null);fbUpload(false);return;}
+   fbSetStatus('雲端還沒有你的存檔，按「上傳紀錄」建立',null);
    if(!auto)floatText('雲端還沒有存檔',50,26,22);
    return;}
   if(applySaveData(payload.data)){
@@ -3440,7 +3573,7 @@ function fbDownload(auto){
   }else fbSetStatus('雲端存檔格式不正確',false);
  }).catch(function(e){fbBusy=false;fbBootPending=false;
   fbSetStatus('下載失敗：'+e.message,false);
-  if(!auto)floatText('下載失敗，檢查 env 與 RTDB 規則',50,26,22,'#ff9d8a');});}
+  if(!auto)floatText('下載失敗，檢查一下網路',50,26,22,'#ff9d8a');});}
 function fbSaveEnv(){
  var get=function(id){var el=$(id);return el?el.value.trim():'';};
  var env={apiKey:get('envApiKey'),authDomain:get('envAuthDomain'),
@@ -3449,35 +3582,38 @@ function fbSaveEnv(){
   messagingSenderId:get('envSenderId'),appId:get('envAppId'),
   playerName:get('envPlayerName')||'培根茶飲店長'};
  if(env.databaseURL&&!/^https:\/\//.test(env.databaseURL)){
-  fbSetStatus('databaseURL 要以 https:// 開頭',false);return;}
+  fbSetStatus('雲端設定不正確',false);return;}
+ Object.keys(DEFAULT_FB_ENV).forEach(function(k){
+  if(!env[k]&&DEFAULT_FB_ENV[k])env[k]=DEFAULT_FB_ENV[k];});
  fbEnv=env;
  try{localStorage.setItem(FB_ENV_KEY,JSON.stringify(env));
   localStorage.setItem(NICK_KEY,env.playerName);}catch(e){}
  var nickInp=$('nickInput');if(nickInp)nickInp.value=env.playerName;
  if(!fbReady()){
-  fbSetStatus('env 已存本機，但 databaseURL 是空的，仍是離線模式',false);return;}
- fbSetStatus('env 已存本機，連線測試中…',null);
+  fbSetStatus('暱稱已儲存，目前是本機紀錄',false);return;}
+ fbSetStatus('暱稱已儲存，雲端同步中…',null);
  fbFetch('leaderboard','GET').then(function(){
   fbSetStatus('連線成功，正在上傳存檔…',true);
   return fbUpload(false);
  }).then(function(ok){
-  if(ok)floatText('Firebase 已綁定，雲端同步開',50,26,24);
+  if(ok)floatText('雲端同步已開啟',50,26,24);
  }).catch(function(e){
   fbSetStatus('連線失敗：'+e.message+
-   '。確認 databaseURL 正確、RTDB 已建立且 rules 允許讀寫',false);});}
-function fbClearEnv(){fbEnv={};fbLastMsg='';
+   '。檢查一下網路再試一次',false);});}
+function fbClearEnv(){fbEnv=Object.assign({},DEFAULT_FB_ENV);fbLastMsg='';
  try{localStorage.removeItem(FB_ENV_KEY);}catch(e){}
- showSettings();floatText('env 已清除，回到離線模式',50,26,22);}
+ showSettings();floatText('已回到雲端紀錄',50,26,22);}
 function showLeaderboard(){
  if(!fbReady()){
   openSheet('本機排行榜',
-   '<p>還沒綁 Firebase，先看本機排行榜。去「設定・存檔」填入 Firebase env（databaseURL）後，'+
-   '內測玩家就能在同一個排行榜互相看到暱稱、金幣、杯數和等級。</p>'+
+   '<span class="boardBadge local">本機排行 · 雲端未啟用</span>'+
+   '<p>雲端暫時連不上，所以現在是<b>本機排行</b>，只看得到自己的成績。'+
+   '網路恢復後重新整理，就會變回大家一起的<b>雲端排行</b>。</p>'+
    boardRowHtml(localBoardRow(),0,true)+
-   '<div class="sheetBtns"><button class="btnMain" data-act="openSettings">去設定 env</button></div>',
+   '<div class="sheetBtns"><button class="btnMain" data-act="fbBoard">重新整理</button></div>',
    'board');
   return;}
- openSheet('排行榜','<p>讀取中…</p>','board');
+ openSheet('雲端排行榜','<span class="boardBadge cloud">雲端排行</span><p>讀取中…</p>','board');
  fbFetch('leaderboard','GET').then(function(data){
   var rows=[],pid=fbPlayerId();
   if(data)Object.keys(data).forEach(function(k){
@@ -3490,19 +3626,81 @@ function showLeaderboard(){
   rows.sort(function(a,b){return b.coins-a.coins||b.cups-a.cups||
    b.totalStars-a.totalStars;});
   rows=rows.slice(0,20);
-  var html='<p>依金幣排名，出杯、升級後會自動同步到排行榜。</p>';
+  var html='<span class="boardBadge cloud">雲端排行</span>'+
+   '<p>依金幣排名，出杯、升級後會自動同步到雲端排行榜。</p>';
   rows.forEach(function(r,i){html+=boardRowHtml(r,i,r.id===pid);});
-  html+='<div class="sheetBtns"><button data-act="openSettings">設定 env</button>'+
+  html+='<div class="sheetBtns"><button data-act="openSettings">設定</button>'+
    '<button class="btnMain" data-act="fbBoard">重新整理</button></div>';
-  if(currentSheet==='board')openSheet('排行榜',html,'board');
+  if(currentSheet==='board')openSheet('雲端排行榜',html,'board');
  }).catch(function(e){
   if(currentSheet==='board')openSheet('本機排行榜',
+   '<span class="boardBadge local">本機排行 · 雲端讀取失敗</span>'+
    '<p>雲端排行榜讀取失敗（'+esc(e.message)+'），先顯示本機成績。'+
-   '確認 databaseURL 與 RTDB rules 後再重新整理。</p>'+
+   '檢查一下網路後再重新整理。</p>'+
    boardRowHtml(localBoardRow(),0,true)+
-   '<div class="sheetBtns"><button data-act="openSettings">去設定 env</button>'+
+   '<div class="sheetBtns"><button data-act="openSettings">去設定</button>'+
    '<button class="btnMain" data-act="fbBoard">重新整理</button></div>',
    'board');});}
+/* Google 登入:登入後進度存到自己的雲端存檔並自動載入,未登入照樣能玩 */
+var gAuth=null,gAuthLoading=null;
+function gLoadScript(src){return new Promise(function(res,rej){
+ var el=document.createElement('script');el.src=src;el.onload=res;el.onerror=rej;
+ document.head.appendChild(el);});}
+function gEnsureAuth(){
+ if(gAuth)return Promise.resolve(gAuth);
+ if(gAuthLoading)return gAuthLoading;
+ var base='https://www.gstatic.com/firebasejs/10.14.1/';
+ gAuthLoading=gLoadScript(base+'firebase-app-compat.js')
+  .then(function(){return gLoadScript(base+'firebase-auth-compat.js');})
+  .then(function(){
+   if(!firebase.apps.length)firebase.initializeApp({
+    apiKey:fbEnv.apiKey,authDomain:fbEnv.authDomain,databaseURL:fbEnv.databaseURL,
+    projectId:fbEnv.projectId,storageBucket:fbEnv.storageBucket,
+    messagingSenderId:fbEnv.messagingSenderId,appId:fbEnv.appId});
+   gAuth=firebase.auth();
+   gAuth.getRedirectResult().catch(function(){});
+   gAuth.onAuthStateChanged(function(user){gOnUser(user);});
+   return gAuth;})
+  .catch(function(e){gAuthLoading=null;throw e;});
+ return gAuthLoading;}
+function gUpdateUI(){
+ var t=$('btnGoogleText'),h=$('googleHint');if(!t)return;
+ if(fbUid){t.textContent='已登入：'+(fbUserName||'Google 帳號')+'（點此登出）';
+  if(h)h.textContent='進度會自動存到雲端存檔，換裝置登入同一個帳號就能接續。';}
+ else{t.textContent='用 Google 登入';
+  if(h)h.textContent='登入後進度存到雲端存檔，換裝置也能接續；不登入也能玩。';}}
+function gOnUser(user){
+ var wasUid=fbUid;
+ fbUid=user?user.uid:null;
+ fbUserName=user?(user.displayName||''):'' ;
+ gUpdateUI();
+ if(user&&fbUid!==wasUid){
+  if(fbUserName&&!nickName()){var gn=fbUserName.trim().slice(0,16);
+   try{localStorage.setItem(NICK_KEY,gn);}catch(e){}
+   fbEnv.playerName=gn;var gi=$('nickInput');if(gi)gi.value=gn;}
+  floatText('Google 登入成功，正在載入雲端存檔',50,26,24);
+  var tries=0;
+  (function load(){if(fbBusy&&tries++<12){setTimeout(load,500);return;}
+   fbBootPending=false;fbDownload(true);})();}
+ if(!user&&wasUid)floatText('已登出，進度改存這台裝置',50,26,22);}
+function gToggle(){
+ audio();
+ if(fbUid){gEnsureAuth().then(function(a){return a.signOut();})
+   .catch(function(){floatText('登出失敗，檢查一下網路',50,26,22,'#ff9d8a');});return;}
+ var t=$('btnGoogleText');if(t)t.textContent='登入中…';
+ gEnsureAuth().then(function(a){
+  var provider=new firebase.auth.GoogleAuthProvider();
+  return a.signInWithPopup(provider).catch(function(e){
+   if(e&&(e.code==='auth/popup-blocked'||e.code==='auth/operation-not-supported-in-this-environment'))
+    return a.signInWithRedirect(provider);
+   throw e;});
+ }).catch(function(e){
+  gUpdateUI();
+  if(e&&e.code==='auth/popup-closed-by-user')return;
+  floatText('Google 登入失敗，檢查一下網路再試一次',50,26,22,'#ff9d8a');});}
+var btnG=$('btnGoogle');if(btnG)btnG.onclick=gToggle;
+/* 開遊戲就靜默檢查登入狀態,已登入自動載入雲端存檔 */
+setTimeout(function(){gEnsureAuth().catch(function(){});},1200);
 /* 進度有變動就自動同步(出杯/升級/領任務都會走到 refreshHUD) */
 setInterval(function(){saveLocalBoard();
  if(cloudDirty&&fbReady()&&!fbBusy&&!fbBootPending)fbUpload(false);},4000);
@@ -3641,6 +3839,11 @@ function nextDay(){
 /* 主選單 */
 function showMenu(){refreshHUD();var inp=$('nickInput');
  if(inp&&document.activeElement!==inp)inp.value=nickName();
+ var bm=$('boardMode');if(bm)bm.textContent=fbReady()?
+  '雲端排行':'本機排行（雲端未連上）';
+ var nh=$('nickHint');if(nh)nh.textContent=fbReady()?
+  '排行榜會顯示這個名字，會同步到雲端排行。':
+  '排行榜會顯示這個名字。目前雲端未連上，先顯示本機排行。';
  $('menu').classList.add('show');syncPause();}
 $('nickSave').onclick=function(){audio();setNickname($('nickInput').value);};
 $('nickInput').addEventListener('keydown',function(e){
