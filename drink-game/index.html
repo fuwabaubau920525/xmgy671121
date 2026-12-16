@@ -2156,7 +2156,7 @@ function resetCup(){
 $('dumpBtn').onclick=function(){audio();if(state.busy){setStatus('等這杯處理完再倒掉');return;}splashSnd();resetCup();};
 
 /* 訂單 */
-var GUESTS=['小明','開餡','宥廷','霏','Juliet','小胖人','藍莓','Winston','培根本人','路過的客人'];
+var GUESTS=['阿珍','老王','小美','學生小安','上班族','阿伯','鄰居太太','外送員','店長自己','路過的客人'];
 function winterTopPool(tea){
  var ids=['pearl','pudding','coconut','taroball','sweetpotato','grassjelly',
   'redbeans','mungbean','peanut','taropaste','fenguo'];
@@ -3517,15 +3517,15 @@ function confetti(n){
   (function(el){setTimeout(function(){el.remove();},4200);})(c);}}
 /* 客人檔案與對話 */
 var GUEST_INFO={
- '小明':{c:'#e8912d',hello:'培根！今天也來一杯好喝的，拜託不要溢出來喔。',good:'就是這個味道！明天還來！',bad:'嗯……這杯有點微妙。'},
- '開餡':{c:'#4db6e2',hello:'快快快，等等還要打遊戲，照單做就好。',good:'可以喔，這杯有料。',bad:'欸這跟我點的不一樣吧？'},
- '宥廷':{c:'#3a9a83',hello:'慢慢來沒關係，品質最重要。',good:'好喝，封膜也封得很漂亮。',bad:'沒關係，下次再加油。'},
- '霏':{c:'#b07fe8',hello:'狐語霏來巡店啦，給我一杯招牌的。',good:'哇，這杯可以上直播推薦！',bad:'嗚，這杯先不要上鏡頭好了。'},
- 'Juliet':{c:'#d93a5c',hello:'Hi! 今天想喝點特別的，照單調給我吧。',good:'Perfect! 超好喝！',bad:'Hmm… maybe next time.'},
- '小胖人':{c:'#f0b93e',hello:'培根培根，我要大杯一點、料多一點！',good:'讚啦！這杯我給滿分！',bad:'培根你是不是偷工減料……'},
- '藍莓':{c:'#5a6ee8',hello:'不要問我為什麼叫藍莓，照單做。',good:'哼，還不錯嘛。',bad:'我就知道會這樣。'},
- 'Winston':{c:'#37b8a2',hello:'又分享好東西喔——這次換你分享好喝的。',good:'這杯值得分享出去。',bad:'這杯我先不分享了。'},
- '培根本人':{c:'#e07f2e',hello:'自己調給自己喝，標準要最高。',good:'不愧是我，調得真好。',bad:'自己都嫌棄自己了。'},
+ '阿珍':{c:'#e8912d',hello:'老闆，今天也來一杯好喝的，拜託不要溢出來喔。',good:'就是這個味道！明天還來！',bad:'嗯……這杯有點微妙。'},
+ '老王':{c:'#4db6e2',hello:'快快快，等等還要趕車，照單做就好。',good:'可以喔，這杯有料。',bad:'欸這跟我點的不一樣吧？'},
+ '小美':{c:'#3a9a83',hello:'慢慢來沒關係，品質最重要。',good:'好喝，封膜也封得很漂亮。',bad:'沒關係，下次再加油。'},
+ '學生小安':{c:'#b07fe8',hello:'下課來買一杯，給我一杯招牌的。',good:'哇，這杯可以拍照打卡！',bad:'嗚，這杯先不要拍照好了。'},
+ '上班族':{c:'#d93a5c',hello:'午休時間不多，今天想喝點特別的，照單調給我吧。',good:'太好了，下午有精神了！',bad:'嗯…下次再試試好了。'},
+ '阿伯':{c:'#f0b93e',hello:'少年仔，我要大杯一點、料多一點！',good:'讚啦！這杯我給滿分！',bad:'是不是偷工減料啊……'},
+ '鄰居太太':{c:'#5a6ee8',hello:'住隔壁的啦，照單做就好。',good:'哼，還不錯嘛。',bad:'我就知道會這樣。'},
+ '外送員':{c:'#37b8a2',hello:'跑單路過買一杯，這次換我喝好喝的。',good:'這杯值得推薦給同事。',bad:'這杯我先不推薦了。'},
+ '店長自己':{c:'#e07f2e',hello:'自己調給自己喝，標準要最高。',good:'不愧是我，調得真好。',bad:'自己都嫌棄自己了。'},
  '路過的客人':{c:'#8a9a5b',hello:'第一次來，聽說這家很厲害。',good:'真的厲害，會再來！',bad:'嗯……跟聽說的不太一樣。'}};
 function guestInfo(n){return GUEST_INFO[n]||GUEST_INFO['路過的客人'];}
 /* 3D 客人角色(站在吧台前,隨訂單換色) */
@@ -4510,20 +4510,45 @@ var chatMsgs={},chatOpen=false,chatUnread=0,chatES=null,chatLoaded=false,
 function chatName(){var n=nickName();if(n)return n;
  var g=String(fbUserName||'').trim().slice(0,16);
  return g===DEFAULT_NAME?'':g;}
-function chatFetch(path,method,body,query){
+function chatFetch(path,method,body,query,noAuth){
  var ctl=window.AbortController?new AbortController():null;
  var timer=ctl?setTimeout(function(){ctl.abort();},9000):null;
  var qs=[];if(query)qs.push(query);
- /* 管理員刪訊息帶上登入憑證,雲端規則收緊時也刪得掉 */
- if(method==='DELETE'&&fbIdToken)
+ /* 寫入(發言/刪訊息)帶上登入憑證:雲端規則要求管理員標籤
+    必須有管理員帳號憑證,沒帶會被擋下送不出去 */
+ if(!noAuth&&method&&method!=='GET'&&fbIdToken)
   qs.push('auth='+encodeURIComponent(fbIdToken));
  return fetch(fbBase()+'/'+path+'.json'+(qs.length?'?'+qs.join('&'):''),
   {method:method||'GET',headers:{'Content-Type':'application/json'},
   body:body===undefined?undefined:JSON.stringify(body),
   signal:ctl?ctl.signal:undefined}).then(function(r){
    if(timer)clearTimeout(timer);
-   if(!r.ok)throw new Error('HTTP '+r.status);
+   if(!r.ok){var e=new Error('HTTP '+r.status);e.status=r.status;throw e;}
    return r.json();});}
+/* 送出前先更新登入憑證,避免憑證過期被雲端擋下 */
+function chatToken(){
+ try{
+  if(typeof gAuth!=='undefined'&&gAuth&&gAuth.currentUser&&
+   gAuth.currentUser.getIdToken)
+   return gAuth.currentUser.getIdToken().then(function(t){
+    if(t)fbIdToken=t;}).catch(function(){});
+ }catch(e){}
+ return Promise.resolve();}
+/* 發一則訊息:先帶憑證(管理員標籤)送;若被雲端明確拒絕
+   (HTTP 錯誤,代表沒寫進去),自動拿掉管理員標籤與憑證重送一次,
+   確保訊息一定送得出去,不會卡在送出失敗 */
+function chatPostRaw(payload){
+ return chatToken().then(function(){
+  return chatFetch('chat','POST',payload);
+ }).then(function(r){
+  return {key:r&&r.name,payload:payload};
+ }).catch(function(e){
+  var rejected=e&&typeof e.status==='number';
+  if(!rejected||(!payload.admin&&!fbIdToken))throw e;
+  var p2={name:payload.name,text:payload.text,at:payload.at,pid:payload.pid};
+  if(payload.sys)p2.sys=true;
+  return chatFetch('chat','POST',p2,undefined,true).then(function(r){
+   return {key:r&&r.name,payload:p2};});});}
 function chatTime(at){var d=new Date(+at||Date.now()),now=new Date();
  var hh=('0'+d.getHours()).slice(-2),mm=('0'+d.getMinutes()).slice(-2);
  var sameDay=d.getFullYear()===now.getFullYear()&&
@@ -4673,8 +4698,8 @@ function chatAnnounce(){
  var msg={name:chatName(),text:'進來了',sys:true,at:Date.now(),
   pid:fbPlayerId()};
  if(isAdmin)msg.admin=true;
- chatFetch('chat','POST',msg).then(function(r){
-  if(r&&r.name&&!chatMsgs[r.name]){chatMsgs[r.name]=msg;renderChat(true);}
+ chatPostRaw(msg).then(function(r){
+  if(r.key&&!chatMsgs[r.key]){chatMsgs[r.key]=r.payload;renderChat(true);}
  }).catch(function(){chatAnnounced=false;});}
 function chatOnNameReady(){chatRefreshWho();presenceBeat();fetchPresence();
  if(chatOpen)chatAnnounce();}
@@ -4712,7 +4737,9 @@ function chatPrune(){
  if(!isAdmin)return;
  var now=Date.now();
  if(now-chatPruneAt<90000)return;chatPruneAt=now;
- chatFetch('chat','GET',undefined,'shallow=true').then(function(data){
+ chatToken().then(function(){
+  return chatFetch('chat','GET',undefined,'shallow=true');
+ }).then(function(data){
   var keys=Object.keys(data||{}).sort();
   if(keys.length<=170)return;
   var old=keys.slice(0,keys.length-130);
@@ -4720,9 +4747,9 @@ function chatPrune(){
    return chatFetch('chat/'+k,'DELETE').catch(function(){});}));
  }).catch(function(){});}
 function chatPost(key,payload){
- chatFetch('chat','POST',payload).then(function(r){
+ chatPostRaw(payload).then(function(r){
   delete chatMsgs[key];
-  if(r&&r.name)chatMsgs[r.name]=payload;
+  if(r.key)chatMsgs[r.key]=r.payload;
   renderChat(true);chatShowHint('已送出',false,1600);chatPrune();
  }).catch(function(){
   var m=chatMsgs[key];
@@ -4759,7 +4786,9 @@ function chatSend(){
  chatPost(key,payload);
  inp.focus();}
 function chatAdminDelete(key){
- chatFetch('chat/'+key,'DELETE').then(function(){
+ chatToken().then(function(){
+  return chatFetch('chat/'+key,'DELETE');
+ }).then(function(){
   delete chatMsgs[key];renderChat(false);
   floatText('訊息已刪除',50,26,22);
  }).catch(function(){
