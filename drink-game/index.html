@@ -693,6 +693,34 @@ body.order-collapsed #order{padding:7px 10px}
 .offTag{color:#a08b6d;font-weight:800;font-size:12px}
 #btnRanked{display:none;background:linear-gradient(180deg,#6b4a8a,#452a63);color:#f3eaff;border-color:#b79ae0}
 #btnRanked.show{display:flex}
+/* 管理員自動化 */
+#btnAuto{display:none;background:linear-gradient(180deg,#1f7a5c,#0f4d39);color:#eafff3;border-color:#7fe3a8}
+#btnAuto.show{display:flex}
+#btnAuto.running{background:linear-gradient(180deg,#b03a2e,#7c2118);border-color:#e88a7a;color:#ffe9e3}
+#hudAuto{display:none}
+#hudAuto.show{display:inline-block}
+#hudAuto.running{background:linear-gradient(180deg,#1f7a5c,#0f4d39);color:#eafff3;border-color:#7fe3a8}
+#autoPanel{position:fixed;left:10px;bottom:14px;z-index:26;width:min(238px,64vw);
+ background:rgba(16,34,26,.94);border:1px solid rgba(127,227,168,.55);border-radius:16px;
+ padding:10px 12px;color:#eafff3;box-shadow:0 14px 38px rgba(0,0,0,.55);display:none}
+#autoPanel.show{display:block}
+#autoPanel .apHead{display:flex;align-items:center;gap:7px;font-weight:900;font-size:14.5px}
+#autoPanel .apDot{width:9px;height:9px;border-radius:50%;background:#37e08a;flex:0 0 auto;
+ box-shadow:0 0 8px rgba(55,224,138,.95);animation:apPulse 1.1s ease-in-out infinite}
+#autoPanel.paused .apDot{background:#ffd166;box-shadow:0 0 8px rgba(255,209,102,.9);animation:none}
+@keyframes apPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.45)}}
+#autoPanel .apMsg{font-size:12.5px;font-weight:800;line-height:1.5;margin-top:5px;color:#c9f5da}
+#autoPanel .apStat{font-size:12px;font-weight:800;line-height:1.55;margin-top:3px;color:#ffd166}
+#autoPanel .apCraft{font-size:11.5px;font-weight:700;line-height:1.5;margin-top:2px;opacity:.92}
+#autoPanel .apRow{display:flex;gap:6px;margin-top:9px}
+#autoPanel .apRow button{flex:1;min-height:36px;padding:6px 4px;font-size:12.5px;font-weight:900;border-radius:10px}
+#autoPanel .apSpeed button.on{background:linear-gradient(180deg,#ffd166,#e89b3c);color:#331c04;border-color:#ffe9b3}
+#autoPanel .apStop{background:linear-gradient(180deg,#b03a2e,#7c2118);color:#ffe9e3;border-color:#e88a7a}
+#autoPanel .apFold{flex:0 0 auto!important;padding:6px 9px!important}
+#autoPanel.folded .apBody{display:none}
+@media (max-aspect-ratio:999/1000){
+ #autoPanel{bottom:calc(min(276px,34dvh) + 58px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}}
+@media (prefers-reduced-motion:reduce){#autoPanel .apDot{animation:none}}
 #aiShakeBtn{background:linear-gradient(180deg,#2c5a7a,#173d56);color:#e6f4ff;border-color:#7fc4e8}
 #aiShakeBtn small{display:block}
 #chatOnline{display:flex;align-items:center;gap:7px;flex-wrap:wrap;padding:9px 14px;
@@ -963,6 +991,7 @@ body.order-collapsed #order{padding:7px 10px}
      <button id="btnBoard" style="grid-column:1/-1">排行榜<small id="boardMode">雲端排行</small></button>
      <button id="btnAdmin" style="grid-column:1/-1">管理面板<small>管理員專用</small></button>
      <button id="btnRanked" style="grid-column:1/-1">上榜模式：關<small id="rankedSub">金幣顯示無限，上榜金幣另外算</small></button>
+     <button id="btnAuto" style="grid-column:1/-1">自動化營業<small id="autoSub">管理員專用・自動接單做飲料、做手作、升級，循環賺錢</small></button>
     </div>
    </div>
    <div id="menuFoot">拖曳轉視角 · 點機器也能操作 · 手作材料先備好，客人點手作限定才不慌</div>
@@ -6200,6 +6229,324 @@ setInterval(function(){
   if(b2&&hcCurPhase(b2)&&hcCurPhase(b2).t==='settle')hcRenderAll();}
 },1000);
 hcEnsure();hcRefreshUI();
+
+/* ================= 管理員自動化:自動接單做飲料、做手作、升級 =================
+   只有三組管理員帳號看得到開關。開啟後照訂單選茶底/糖度/冰量、加配料、
+   倒茶、AI搖飲料機搖勻、打奶泡、封膜、插吸管、出杯,結算自動翻到下一位
+   客人,一天做完自動進下一天;同時手作工坊平行補庫存、每日任務自動領、
+   商店升級自動買滿,循環賺錢。可調速度、可暫停/停止,手動操作自動暫停。 */
+var AUTO={on:false,paused:false,speed:1,step:'idle',wait:0,stepT:0,
+ cups:0,startRanked:0,msg:'',craftMsg:'',craft:[],topIdx:0,order:null,
+ lastUi:''};
+function autoPanelEl(){return $('autoPanel');}
+(function buildAutoUI(){
+ var hudBtn=document.createElement('button');hudBtn.id='hudAuto';hudBtn.type='button';
+ hudBtn.textContent='自動化';
+ var btns=document.querySelector('.hudBtns');
+ if(btns)btns.appendChild(hudBtn);
+ var p=document.createElement('div');p.id='autoPanel';
+ p.setAttribute('role','status');p.setAttribute('aria-label','自動化營業狀態');
+ p.innerHTML='<div class="apHead"><span class="apDot"></span><span id="apTitle">自動化營業中</span>'+
+  '<span style="flex:1"></span><button class="apFold" id="apFold" type="button">收起</button></div>'+
+  '<div class="apBody"><div class="apMsg" id="apMsg"></div>'+
+  '<div class="apStat" id="apStat"></div><div class="apCraft" id="apCraft"></div>'+
+  '<div class="apRow apSpeed" id="apSpeed">'+
+  '<button type="button" data-speed="1">慢速</button>'+
+  '<button type="button" data-speed="2">快速</button>'+
+  '<button type="button" data-speed="3">極速</button></div>'+
+  '<div class="apRow"><button type="button" id="apPause">暫停</button>'+
+  '<button type="button" class="apStop" id="apStop">停止自動化</button></div></div>';
+ document.body.appendChild(p);
+ hudBtn.onclick=function(){audio();
+  if(AUTO.on)autoStop('自動化已停止，換你手動調');else autoStart();};
+ var ba=$('btnAuto');
+ if(ba)ba.onclick=function(){audio();
+  if(AUTO.on&&AUTO.paused){hideMenu();autoResume();}
+  else if(AUTO.on)autoStop('自動化已停止');
+  else autoStart();};
+ $('apStop').onclick=function(){audio();autoStop('自動化已停止，換你手動調');};
+ $('apPause').onclick=function(){audio();
+  if(AUTO.paused)autoResume();else autoPause('你按了暫停');};
+ $('apFold').onclick=function(){audio();
+  var f=p.classList.toggle('folded');
+  $('apFold').textContent=f?'展開':'收起';};
+ $('apSpeed').addEventListener('click',function(e){
+  var b=e.target.closest('[data-speed]');if(!b)return;audio();
+  AUTO.speed=+b.dataset.speed||1;
+  AUTO.msg='速度切換為'+(AUTO.speed===1?'慢速':AUTO.speed===2?'快速':'極速');
+  autoRefreshUI(true);});
+})();
+function autoRefreshUI(force){
+ var ba=$('btnAuto'),ha=$('hudAuto'),p=autoPanelEl();
+ if(ba){ba.classList.toggle('show',!!isAdmin);
+  ba.classList.toggle('running',AUTO.on);
+  ba.firstChild.textContent=AUTO.on?
+   (AUTO.paused?'繼續自動化':'停止自動化'):'自動化營業';
+  var sub=$('autoSub');
+  if(sub)sub.textContent=AUTO.on?
+   (AUTO.paused?'自動化暫停中・已自動出杯 '+AUTO.cups+' 杯，點此繼續營業':
+    '自動化營業中・已自動出杯 '+AUTO.cups+' 杯，點此停止'):
+   '管理員專用・自動接單做飲料、做手作、升級，循環賺錢';}
+ if(ha){ha.classList.toggle('show',!!isAdmin);
+  ha.classList.toggle('running',AUTO.on);
+  ha.textContent=AUTO.on?(AUTO.paused?'自動化・暫停中':'自動化・營業中'):'自動化';}
+ if(!p)return;
+ p.classList.toggle('show',AUTO.on);
+ p.classList.toggle('paused',AUTO.paused);
+ if(!AUTO.on)return;
+ var earned=Math.max(0,rankedCoins()-AUTO.startRanked);
+ var sig=[AUTO.paused,AUTO.msg,AUTO.craftMsg,AUTO.cups,earned,AUTO.speed,
+  G.day,G.cupsToday].join('|');
+ if(!force&&sig===AUTO.lastUi)return;
+ AUTO.lastUi=sig;
+ $('apTitle').textContent=AUTO.paused?'自動化暫停中':'自動化營業中';
+ $('apMsg').textContent=AUTO.msg||'準備接單…';
+ $('apStat').textContent='已自動出杯 '+AUTO.cups+' 杯・賺了 '+earned+
+  ' 金幣・第 '+G.day+' 天 '+G.cupsToday+'/'+dayTarget()+' 杯';
+ $('apCraft').textContent=AUTO.craftMsg||'手作工坊：庫存充足';
+ $('apPause').textContent=AUTO.paused?'繼續自動化':'暫停';
+ document.querySelectorAll('#apSpeed button').forEach(function(b){
+  b.classList.toggle('on',+b.dataset.speed===AUTO.speed);});}
+function autoSetStep(step,wait,msg){
+ AUTO.step=step;AUTO.wait=wait||0;AUTO.stepT=0;
+ if(msg)AUTO.msg=msg;autoRefreshUI();}
+function autoStart(){
+ if(!isAdmin){floatText('只有管理員能開自動化',50,26,22,'#ff9d8a');return;}
+ audio();applyAdminPerks();hcEnsure();G.hc.prefer=true;
+ hideMenu();
+ if(state.free){state.free=false;$('modeBtn').textContent='自由調製';newOrder();}
+ AUTO.on=true;AUTO.paused=false;AUTO.cups=0;
+ AUTO.startRanked=rankedCoins();AUTO.craft=[];AUTO.craftMsg='';
+ autoSetStep('prep',.2,'自動化開始，接單做飲料');
+ floatText('自動化營業開始！',50,24,30);
+ setStatus('自動化營業中：自動接單、做飲料、做手作、升級。手動操作會自動暫停');
+ autoRefreshUI(true);}
+function autoStop(msg){
+ if(!AUTO.on){autoRefreshUI(true);return;}
+ AUTO.on=false;AUTO.paused=false;AUTO.step='idle';AUTO.craft=[];
+ stopPour();state.pourMul=1+G.upgrades.pour*.18;
+ if(msg){floatText(msg,50,26,24);setStatus(msg+'（這次自動出杯 '+AUTO.cups+' 杯）');}
+ autoRefreshUI(true);}
+function autoPause(why){
+ if(!AUTO.on||AUTO.paused)return;
+ AUTO.paused=true;stopPour();state.pourMul=1+G.upgrades.pour*.18;
+ AUTO.msg=(why||'手動操作')+'，自動化暫停。按「繼續自動化」接著做';
+ setStatus('自動化暫停中，按左下角「繼續自動化」接著營業');
+ autoRefreshUI(true);}
+function autoResume(){
+ if(!AUTO.on||!AUTO.paused)return;
+ AUTO.paused=false;
+ /* 手動動過杯子就整杯重做,照現在的訂單重新來 */
+ autoSetStep('prep',.2,'繼續自動化，照訂單重新做這杯');
+ autoRefreshUI(true);}
+/* 手動操作自動暫停:點任何操作鈕/輸入框就先停,自動化自己的面板除外 */
+document.addEventListener('pointerdown',function(e){
+ if(!AUTO.on||AUTO.paused)return;
+ var t=e.target;
+ if(t.closest&&t.closest('#autoPanel,#btnAuto,#hudAuto'))return;
+ if(t.closest&&t.closest('button,input,select,textarea,a'))
+  autoPause('你手動操作了');
+},true);
+addEventListener('keydown',function(e){
+ if(!AUTO.on||AUTO.paused)return;
+ if(e.target&&(e.target.tagName==='INPUT'||e.target.tagName==='TEXTAREA'))return;
+ if(e.code==='Space'||e.code==='Enter')autoPause('你手動操作了');});
+/* 自動升級 + 自動領每日任務(不開畫面,直接處理) */
+function autoBetweenCups(){
+ var bought=[];
+ UPGRADES.forEach(function(u){
+  while(G.upgrades[u.id]<5&&canAfford(upgradeCost(u))){
+   spendCoins(upgradeCost(u));G.upgrades[u.id]++;
+   bought.push(u.name+' Lv.'+G.upgrades[u.id]);}});
+ if(bought.length){applyUpgrades();
+  floatText('自動升級：'+bought.join('、'),50,24,24);unlockSnd();}
+ var claimed=0;
+ dailyTasks().forEach(function(t){
+  if(!G.tasksClaimed[t.id]&&(G.daily[t.key]||0)>=t.target){
+   G.tasksClaimed[t.id]=true;addCoins(t.reward);claimed+=t.reward;}});
+ if(claimed){floatText('每日任務完成，自動領取金幣 +'+claimed,50,28,24);
+  unlockSnd();}
+ hcExpireCheck(true);
+ refreshHUD();}
+/* 手作工坊平行補庫存:同時批數照工坊擴建,品質照管理員手藝 */
+function autoCraftTick(dt){
+ hcEnsure();
+ for(var i=AUTO.craft.length-1;i>=0;i--){
+  var job=AUTO.craft[i];job.left-=dt*AUTO.speed;
+  if(job.left>0)continue;
+  AUTO.craft.splice(i,1);
+  var def=hcDef(job.id),lv=hcSkillLv(job.id);
+  var q=clamp(Math.round(88+Math.random()*10+lv),1,100);
+  var servings=def.yield+(lv>=3?1:0)+(lv>=5?1:0)+(q>=90?1:0);
+  if(!G.hc.inv[job.id])G.hc.inv[job.id]=[];
+  for(var s=0;s<servings&&G.hc.inv[job.id].length<24;s++)
+   G.hc.inv[job.id].push({q:q,born:state.done});
+  G.hc.made++;G.hc.bestQ=Math.max(G.hc.bestQ,q);
+  if(!G.hc.skill[job.id])G.hc.skill[job.id]={xp:0};
+  G.hc.skill[job.id].xp+=10+Math.round(q/4);
+  if(!G.hc.dex[job.id])G.hc.dex[job.id]={made:0,best:0};
+  G.hc.dex[job.id].made++;
+  G.hc.dex[job.id].best=Math.max(G.hc.dex[job.id].best,q);
+  if(G.daily)G.daily.hand=(G.daily.hand||0)+1;
+  AUTO.craftMsg='手作工坊：'+def.name+'（'+hcTier(q).n+' '+q+'）入庫 x'+servings;
+  if(q>=95)floatText(def.name+'極品 '+q+' 入庫',50,30,21);
+  if(typeof checkAchievements==='function')checkAchievements();
+  hcRefreshUI();refreshHUD();}
+ while(AUTO.craft.length<hcPots()){
+  var best=null,bestStock=999;
+  HC.forEach(function(r){
+   if(!hcUnlocked(r))return;
+   var inflight=AUTO.craft.filter(function(j){return j.id===r.id;}).length;
+   var stock=hcStock(r.id).length+inflight*r.yield;
+   if(stock<10&&stock<bestStock){best=r;bestStock=stock;}});
+  if(!best)break;
+  spendCoins(best.cost);
+  AUTO.craft.push({id:best.id,left:5});
+  AUTO.craftMsg='手作工坊：正在做'+best.name+'（同時 '+AUTO.craft.length+
+   '/'+hcPots()+' 批）';}
+ if(!AUTO.craft.length&&AUTO.craftMsg.indexOf('正在做')>=0)
+  AUTO.craftMsg='手作工坊：庫存充足';}
+/* 照訂單把操作介面同步好,畫面上看得到選了什麼 */
+function autoSyncControls(o){
+ state.tea=o.tea;setSeason(o.tea.hot?'hot':'cold');
+ teaGrid.querySelectorAll('button').forEach(function(b){
+  b.classList.toggle('on',b.dataset.teaId===o.tea.id);});
+ $('pour').textContent='按住倒'+(o.tea.id==='water'?'水':'茶');
+ state.sugar=o.sugar;
+ document.querySelectorAll('#sugarSeg button').forEach(function(b){
+  b.classList.toggle('on',b.dataset.sugar===o.sugar);});
+ setTemp(o.temp,true);
+ document.querySelectorAll('#iceSeg button').forEach(function(b){
+  b.classList.toggle('on',+b.dataset.ice===o.ice);});
+ state.iceTarget=o.ice;}
+function autoTick(){
+ if(!AUTO.on)return;
+ if(!isAdmin){autoStop('管理員已登出，自動化停止');return;}
+ autoRefreshUI();
+ if(AUTO.paused)return;
+ /* 主選單/聊天/工坊/其他畫面開著就先等,不在背後偷偷做 */
+ if($('menu').classList.contains('show')||
+  $('chatPanel').classList.contains('show')||
+  ($('hcModal')&&$('hcModal').classList.contains('show'))||
+  ($('sheet').classList.contains('show')&&
+   currentSheet!=='result'&&currentSheet!=='day')){
+  AUTO.msg='等你關掉畫面，自動化接著做';autoRefreshUI();return;}
+ var dt=.1;
+ autoCraftTick(dt);
+ /* 速度:封膜/布丁/打奶泡動畫跟著加速 */
+ if(AUTO.speed>1){
+  var extra=dt*(AUTO.speed-1);
+  if(sealAnim)updateSealer(extra);
+  if(pudAnim)updatePuddingAnim(extra);
+  if(milkAnim)updateMilk(extra);
+  if(shakeT>0)shakeT=Math.max(.01,shakeT-extra);}
+ if(AUTO.wait>0){AUTO.wait-=dt*AUTO.speed;return;}
+ AUTO.stepT+=dt;
+ /* 卡住保護:一步超過 30 秒就換下一杯,不會整晚卡死 */
+ if(AUTO.stepT>30&&AUTO.step!=='result'){
+  stopPour();state.busy=false;
+  autoSetStep('prep',.3,'這杯卡住了，換下一杯重新做');return;}
+ var o=AUTO.order;
+ switch(AUTO.step){
+ case 'prep':{
+  if($('sheet').classList.contains('show')&&
+   (currentSheet==='result'||currentSheet==='day')){
+   autoSetStep('result',.4);return;}
+  if($('menu').classList.contains('show')||
+   $('sheet').classList.contains('show')||
+   $('chatPanel').classList.contains('show')||
+   ($('hcModal')&&$('hcModal').classList.contains('show'))){
+   AUTO.msg='等你關掉畫面，自動化接著做';autoRefreshUI();return;}
+  if(state.busy||pudAnim||milkAnim||shakeT>0){
+   AUTO.msg='等這杯處理完…';autoRefreshUI();return;}
+  if(state.free){state.free=false;$('modeBtn').textContent='自由調製';}
+  if(!state.order)newOrder();
+  o=state.order;AUTO.order=o;AUTO.topIdx=0;
+  resetCup();autoSyncControls(o);
+  while(ices.length<o.ice)addIce(true);
+  while(ices.length>o.ice)removeIce();
+  refreshName();updateOrderUI();
+  autoSetStep('tops',.35,'接單：'+o.guest+' 的'+o.tea.name+
+   (o.tops.length?'＋'+o.tops.map(topName).join('＋'):'')+
+   '・'+o.sugar+'・'+(o.temp==='hot'?'熱飲':o.temp==='warm'?'常溫':iceName(o.ice))+
+   (o.hand?'・手作限定':''));
+  break;}
+ case 'tops':{
+  if(pudAnim){AUTO.msg='等布丁滑進杯子…';autoRefreshUI();return;}
+  if(AUTO.topIdx<o.tops.length){
+   var topId=o.tops[AUTO.topIdx++];
+   addTopping(topId);
+   autoSetStep('tops',topId==='pudding'?.4:.45,'加配料：'+topName(topId));
+  }else autoSetStep('pour',.2,'倒'+o.tea.name+'…');
+  break;}
+ case 'pour':{
+  state.pourMul=(1+G.upgrades.pour*.18)*AUTO.speed;
+  if(!state.pouring)startPour();
+  if(state.fill>=.92){
+   stopPour();state.pourMul=1+G.upgrades.pour*.18;
+   var needSyrup=(o.hand&&o.hand.id==='syrup')||o.tea.id==='brownsugar';
+   autoSetStep(needSyrup?'syrup':'shake',.25,
+    needSyrup?'淋手熬黑糖漿…':'AI搖飲料機搖勻…');}
+  break;}
+ case 'syrup':{
+  if(!state.hcSyrup)hcApplySyrup();
+  autoSetStep('shake',.3,'AI搖飲料機搖勻…');
+  break;}
+ case 'shake':{
+  if(state.aiShaken){
+   autoSetStep(o.milk?'milk':'seal',.25,
+    o.milk?'打奶泡拉花…':'送進封膜機…');return;}
+  if(shakeT<=0)startAiShake();
+  if(shakeT<=0&&!state.aiShaken) /* 搖不起來就跳過,不卡住 */
+   autoSetStep(o.milk?'milk':'seal',.2);
+  break;}
+ case 'milk':{
+  if(state.milkFoam>.25&&!milkAnim){
+   autoSetStep('seal',.25,'奶泡打好了，送進封膜機…');return;}
+  if(!milkAnim&&!state.busy)startMilk();
+  else if(milkAnim&&milkAnim.phase==='froth'&&
+   milkAnim.t/MILK_DUR>=.62)startMilk(); /* 綠色區間按停 */
+  break;}
+ case 'seal':{
+  if(state.sealed&&!state.busy){
+   autoSetStep(o.special==='straw'?'straw':'serve',.3,
+    o.special==='straw'?'插上吸管…':'封膜完成，出杯！');return;}
+  if(!state.busy&&!state.sealed)sealCup();
+  break;}
+ case 'straw':{
+  if(!state.straw)$('strawBtn').click();
+  autoSetStep('serve',.35,'出杯！');
+  break;}
+ case 'serve':{
+  if(state.busy)return;
+  takeSnap();$('serve').click();
+  AUTO.cups++;
+  autoSetStep('result',1.15,'出杯完成，看評分…');
+  break;}
+ case 'result':{
+  if($('sheet').classList.contains('show')&&currentSheet==='result'){
+   afterResult();autoSetStep('result',.55);return;}
+  if($('sheet').classList.contains('show')&&currentSheet==='day'){
+   nextDay();
+   autoSetStep('between',.6,'新的一天，繼續自動化營業');return;}
+  autoSetStep('between',.3);
+  break;}
+ case 'between':{
+  autoBetweenCups();
+  autoSetStep('prep',.35,'下一位客人…');
+  break;}
+ default:
+  autoSetStep('prep',.2);
+ }}
+setInterval(autoTick,100);
+/* 登入狀態變了就同步開關顯示;管理員登出自動停 */
+var _refreshHUDauto=refreshHUD;
+refreshHUD=function(){_refreshHUDauto();
+ if(AUTO.on&&!isAdmin)autoStop('管理員已登出，自動化停止');
+ autoRefreshUI();};
+var _applyAdminPerksAuto=applyAdminPerks;
+applyAdminPerks=function(){_applyAdminPerksAuto();autoRefreshUI(true);};
+autoRefreshUI(true);
 
 /* 啟動 */
 applyUpgrades();refreshHUD();newOrder();updateOrderUI();showMenu();
