@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>培根茶飲・調飲大師</title>
+<meta name="bacon-build" content="20261216-island-retention-1">
 <style>
 :root{color-scheme:dark;--gold:#e8b45a;--cream:#fff3df;--panel:rgba(24,16,10,.78);--line:rgba(232,180,90,.35)}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -848,6 +849,120 @@ body.order-collapsed #order{padding:7px 10px}
  #hcBtns button{min-height:52px;font-size:15.5px}
 }
 @media (prefers-reduced-motion:reduce){#hcBox{animation:none}}
+
+/* ===== 動態島通知:從螢幕上方彈出,2 秒後往上縮回 ===== */
+#island{position:fixed;left:50%;top:calc(10px + env(safe-area-inset-top,0px));
+ transform:translate(-50%,-180%);z-index:80;width:118px;height:34px;
+ background:#050505;border:1px solid rgba(255,255,255,.16);border-radius:999px;
+ box-shadow:0 18px 44px rgba(0,0,0,.62),inset 0 1px 0 rgba(255,255,255,.12);
+ display:flex;align-items:center;overflow:hidden;cursor:pointer;
+ transition:transform .5s cubic-bezier(.22,1.25,.36,1),
+  width .55s cubic-bezier(.22,1.35,.36,1),height .55s cubic-bezier(.22,1.35,.36,1),
+  border-radius .45s cubic-bezier(.22,1.2,.36,1)}
+#island.enter{transform:translate(-50%,0)}
+#island.show{width:min(94vw,452px);height:68px;border-radius:34px}
+#islandInner{display:flex;align-items:center;gap:11px;padding:0 18px 0 12px;
+ width:100%;opacity:0;transform:scale(.82);transform-origin:50% 50%;
+ transition:opacity .28s ease .07s,transform .45s cubic-bezier(.22,1.35,.36,1) .05s;
+ pointer-events:none}
+#island.show #islandInner{opacity:1;transform:scale(1)}
+#islandAvatar{flex:0 0 auto;width:44px;height:44px;border-radius:50%;
+ display:grid;place-items:center;font-weight:900;font-size:19px;color:#fff;
+ background:linear-gradient(145deg,#3a9a83,#1f6a56);
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.35)}
+#islandTexts{flex:1;min-width:0;text-align:left}
+#islandTitle{font-size:14.5px;font-weight:900;color:#fff;line-height:1.25;
+ white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#islandTitle .islAdmin{background:#8a2b2b;color:#ffe9e3;border-radius:999px;
+ padding:1px 7px;font-size:10.5px;margin-left:6px;vertical-align:1px}
+#islandBody{font-size:13.5px;font-weight:600;color:rgba(255,255,255,.82);
+ line-height:1.35;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#islandDot{flex:0 0 auto;width:9px;height:9px;border-radius:50%;
+ background:#37e08a;box-shadow:0 0 9px rgba(55,224,138,.9)}
+@media (prefers-reduced-motion:reduce){
+ #island,#islandInner{transition-duration:.12s}}
+/* ===== 有更新提示卡 ===== */
+#updateCard{position:fixed;left:50%;bottom:calc(16px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+ transform:translate(-50%,160%);z-index:85;width:min(94vw,440px);
+ background:rgba(24,34,28,.97);border:1px solid rgba(127,227,168,.65);
+ border-radius:22px;padding:16px 18px 14px;color:#eafff3;
+ box-shadow:0 24px 60px rgba(0,0,0,.65);
+ transition:transform .55s cubic-bezier(.22,1.3,.36,1)}
+#updateCard.show{transform:translate(-50%,0)}
+#updateCard h3{margin:0 0 5px;font-size:19px;color:#7fe3a8}
+#updateCard p{margin:0;font-size:14px;line-height:1.65;font-weight:600;opacity:.94}
+#updateCard .upBtns{display:flex;gap:9px;margin-top:13px}
+#updateCard .upBtns button{flex:1;min-height:50px;border-radius:14px;
+ font-size:16px;font-weight:900}
+#btnReloadNow{background:linear-gradient(180deg,#7fd08a,#3f9e57);
+ color:#06280f;border-color:#b8ecc2}
+#btnUpdateLater{background:rgba(255,243,223,.08)}
+/* ===== 主選單今日獎勵條 ===== */
+#retBar{margin:10px 0 2px;max-width:520px;text-align:left;width:100%;
+ background:linear-gradient(145deg,rgba(90,52,16,.72),rgba(38,24,12,.72));
+ border:1px solid rgba(255,209,102,.55);border-radius:16px;padding:10px 14px;
+ min-height:0}
+#retBar .rbHead{font-weight:900;color:#ffd166;font-size:14.5px;line-height:1.5}
+#retBar .rbLines{font-size:13px;font-weight:700;line-height:1.75;margin-top:2px;
+ color:#ffe9c9}
+#retBar .rbHot{color:#7fe3a8;font-weight:900}
+#retBar .rbClaim{color:#ffb35c;font-weight:900}
+#btnRewards{background:linear-gradient(180deg,#8a5a1e,#5f3c10);color:#ffe9c9;
+ border-color:#ffd166}
+#btnRewards small{display:block;font-size:11.5px;font-weight:800;opacity:.88;margin-top:2px}
+/* ===== 歡迎回來 / 每日獎勵卡 ===== */
+#welcomeWrap{position:fixed;inset:0;z-index:60;display:none;place-items:center;
+ background:rgba(10,6,3,.74);backdrop-filter:blur(5px);
+ padding:calc(14px + env(safe-area-inset-top,0px)) 12px
+ calc(14px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+#welcomeWrap.show{display:grid}
+#welcomeBox{width:min(94vw,470px);max-height:100%;overflow-y:auto;
+ -webkit-overflow-scrolling:touch;background:rgba(30,20,12,.98);
+ border:1px solid var(--gold);border-radius:24px;padding:20px 20px 16px;
+ box-shadow:0 28px 80px rgba(0,0,0,.72);
+ animation:wcPop .5s cubic-bezier(.22,1.35,.36,1)}
+@keyframes wcPop{from{transform:scale(.86) translateY(26px);opacity:0}
+ to{transform:scale(1) translateY(0);opacity:1}}
+@media (prefers-reduced-motion:reduce){#welcomeBox{animation:none}}
+#welcomeBox h2{margin:0;font-size:25px;color:#ffd166;line-height:1.3}
+#welcomeBox .wcSub{font-size:14.5px;font-weight:700;line-height:1.65;
+ margin:6px 0 12px;opacity:.95}
+.loginCal{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin:10px 0 4px}
+.loginCal .lc{border:1px solid rgba(255,243,223,.2);border-radius:12px;
+ padding:7px 2px 6px;text-align:center;background:rgba(255,243,223,.05)}
+.loginCal .lc b{display:block;font-size:12px;opacity:.85}
+.loginCal .lc span{display:block;font-size:13.5px;font-weight:900;color:#ffd166;margin-top:2px}
+.loginCal .lc.done{background:rgba(58,154,131,.32);border-color:#7fe3a8}
+.loginCal .lc.today{background:rgba(255,209,102,.3);border-color:#ffd166;
+ box-shadow:0 0 0 1px #ffd166,0 8px 20px rgba(255,180,60,.25)}
+.wcRows{display:grid;gap:8px;margin:12px 0}
+.wcRow{display:flex;align-items:center;gap:10px;
+ background:rgba(255,243,223,.07);border:1px solid rgba(255,243,223,.16);
+ border-radius:14px;padding:10px 13px;font-size:14.5px;font-weight:700;line-height:1.5}
+.wcRow .wcAmt{margin-left:auto;font-weight:900;color:#ffd166;font-size:16px;white-space:nowrap}
+.wcRow small{display:block;font-size:12px;opacity:.82;font-weight:600}
+.wcTomorrow{background:rgba(77,182,226,.13);border:1px solid rgba(77,182,226,.5);
+ border-radius:14px;padding:10px 13px;font-size:14px;font-weight:700;line-height:1.65}
+.wcTomorrow b{color:#a8d8f0}
+#welcomeBox .sheetBtns{margin-top:14px}
+#btnClaimAll{background:linear-gradient(180deg,#f0c06a,#d99a35);
+ color:#2a1a05;border-color:#ffe1a3}
+/* 獎勵中心面板共用 */
+.retProg{height:9px;background:rgba(255,255,255,.14);border-radius:99px;
+ overflow:hidden;margin:7px 0 4px}
+.retProg i{display:block;height:100%;border-radius:99px;
+ background:linear-gradient(90deg,#3a9a83,#ffd166);transition:width .4s}
+.retTag{display:inline-block;border-radius:999px;padding:1px 9px;font-size:11.5px;
+ font-weight:900;background:rgba(127,227,168,.2);color:#7fe3a8;
+ border:1px solid rgba(127,227,168,.55);margin-left:6px;vertical-align:1px}
+.retTag.hot{background:rgba(255,179,92,.22);color:#ffb35c;border-color:rgba(255,179,92,.65)}
+.retTag.dim{background:rgba(255,243,223,.08);color:#cbb894;border-color:rgba(255,243,223,.25)}
+.retMs{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.retMs span{border:1px solid rgba(255,243,223,.22);border-radius:999px;
+ padding:4px 11px;font-size:12.5px;font-weight:800;opacity:.75}
+.retMs span.done{background:rgba(58,154,131,.3);border-color:#7fe3a8;opacity:1;color:#c9f5da}
+.retMs span.next{border-color:#ffd166;color:#ffd166;opacity:1}
+
 </style>
 </head>
 <body>
@@ -1050,6 +1165,20 @@ body.order-collapsed #order{padding:7px 10px}
   <div id="sheetHead"><h2 id="sheetTitle"></h2><button id="sheetClose">關閉</button></div>
   <div id="sheetBody"></div>
  </div>
+</div>
+<div id="island" role="status" aria-label="通知">
+ <div id="islandInner"><div id="islandAvatar">茶</div>
+  <div id="islandTexts"><div id="islandTitle"></div><div id="islandBody"></div></div>
+  <span id="islandDot"></span></div>
+</div>
+<div id="updateCard" role="alertdialog" aria-label="有新版本">
+ <h3>有新版本了！</h3>
+ <p>店裡剛更新了新東西，重整一下就能用最新版。進度都有存好，不會不見。</p>
+ <div class="upBtns"><button id="btnUpdateLater">等一下再說</button>
+ <button id="btnReloadNow">立即重整</button></div>
+</div>
+<div id="welcomeWrap" role="dialog" aria-label="每日獎勵">
+ <div id="welcomeBox"></div>
 </div>
 <div id="toast"><div class="stars" id="tStars"></div><div class="big" id="tBig"></div><div class="det" id="tDet"></div></div>
 <div id="err"></div>
@@ -3500,6 +3629,7 @@ function syncPause(){
  state.paused=$('menu').classList.contains('show')||
   $('sheet').classList.contains('show')||$('dexModal').classList.contains('show')||
   $('chatPanel').classList.contains('show')||
+  ($('welcomeWrap')&&$('welcomeWrap').classList.contains('show'))||
   ($('hcModal')&&$('hcModal').classList.contains('show'));}
 function floatText(txt,x,y,size,color){
  var el=document.createElement('div');el.className='floatTxt';el.textContent=txt;
@@ -3940,6 +4070,7 @@ function applySaveData(data){
   if(dg.achDone)Object.keys(dg.achDone).forEach(function(k){
    if(/^[a-zA-Z0-9]+$/.test(k))G.achDone[k]=true;});
   G.tutSeen=!!dg.tutSeen;
+  if(dg.ret&&typeof dg.ret==="object")G.ret=dg.ret;
   if(dg.daily&&dg.daily.date===todayStr()){
    G.daily=freshDaily();
    ['served','perfect','sealed','earned','pearl','shaken','free','winter','shaker','milk','hand','handCup'].forEach(function(k){
@@ -3985,6 +4116,7 @@ function resetSave(btn){
  for(var i=dex.length-1;i>=0;i--)if(dex[i].custom)dex.splice(i,1);
  dex.forEach(function(e){e.count=0;e.sealedCount=0;});
  try{localStorage.removeItem(LOCAL_BOARD_KEY);}catch(e){}
+ try{localStorage.removeItem("baconTeaRet");}catch(e){}
  applyUpgrades();refreshHUD();newOrder();updateOrderUI();resetCup();
  closeSheet();showMenu();floatText('進度已重置，重新開店',50,26,24);}
 /* ===== 雲端同步:預設已綁培根的專案,玩家不用填 ===== */
@@ -6471,10 +6603,10 @@ function autoTick(){
   if(shakeT>0)shakeT=Math.max(.01,shakeT-extra);}
  if(AUTO.wait>0){AUTO.wait-=dt*AUTO.speed;return;}
  AUTO.stepT+=dt;
- /* 卡住保護:一步超過 30 秒就換下一杯,不會整晚卡死 */
- if(AUTO.stepT>30&&AUTO.step!=='result'){
-  stopPour();state.busy=false;
-  autoSetStep('prep',.3,'這杯卡住了，換下一杯重新做');return;}
+ /* 卡住保險:每一步都有逾時,卡住就跳過這杯重新做,不會停在那 */
+ var stepLimit={prep:12,tops:12,pour:20,syrup:6,shake:12,milk:15,
+  seal:12,straw:5,serve:8,result:10,between:8}[AUTO.step]||15;
+ if(AUTO.stepT>stepLimit){autoRecover();return;}
  var o=AUTO.order;
  switch(AUTO.step){
  case 'prep':{
@@ -6501,6 +6633,7 @@ function autoTick(){
    (o.hand?'・手作限定':''));
   break;}
  case 'tops':{
+  if(!o){autoSetStep('prep',.2);break;}
   if(pudAnim){AUTO.msg='等布丁滑進杯子…';autoRefreshUI();return;}
   if(AUTO.topIdx<o.tops.length){
    var topId=o.tops[AUTO.topIdx++];
@@ -6509,6 +6642,7 @@ function autoTick(){
   }else autoSetStep('pour',.2,'倒'+o.tea.name+'…');
   break;}
  case 'pour':{
+  if(!o){autoSetStep('prep',.2);break;}
   state.pourMul=(1+G.upgrades.pour*.18)*AUTO.speed;
   if(!state.pouring)startPour();
   if(state.fill>=.92){
@@ -6567,7 +6701,18 @@ function autoTick(){
  default:
   autoSetStep('prep',.2);
  }}
-setInterval(autoTick,100);
+function autoRecover(){
+ /* 卡住自動跳過:清掉卡住的動畫與狀態,照訂單重做這杯 */
+ try{stopPour();}catch(e){}
+ state.busy=false;state.pouring=false;
+ pudAnim=null;milkAnim=null;sealAnim=null;shakeT=0;
+ if($('sheet').classList.contains('show')&&
+  (currentSheet==='result'||currentSheet==='day')){
+  try{currentSheet==='day'?nextDay():afterResult();}catch(e){}}
+ autoSetStep('prep',.3,'這杯卡住了，自動跳過重新做');}
+setInterval(function(){
+ try{autoTick();}
+ catch(e){if(AUTO.on&&!AUTO.paused)autoRecover();}},100);
 /* 登入狀態變了就同步開關顯示;管理員登出自動停 */
 var _refreshHUDauto=refreshHUD;
 refreshHUD=function(){_refreshHUDauto();
@@ -6790,6 +6935,615 @@ function animate(){
  renderer.render(scene,camera);
  }catch(err){var d2=$('err');d2.style.display='block';d2.textContent='錯誤：'+err.message;}
 }
+
+/* ================= 動態島通知 / 更新提示 / 留存玩法 =================
+   聊天新訊息、朋友上線、活動開始都從螢幕上方彈出,2 秒後縮回去;
+   有新版本跳提示卡給按鈕重整;每日登入連續獎勵、尖峰加倍、每日活動、
+   本週賽季結算、圖鑑里程碑、離線收益、明日預告,讓人明天還想回來。 */
+var APP_BUILD='20261216-island-retention-1';
+
+/* ---------- 動態島 ---------- */
+var islQueue=[],islShowing=false,islHideTimer=null,islRetractTimer=null,islAct='';
+function islandNotify(title,body,opts){
+ opts=opts||{};
+ if(document.hidden&&opts.act==='chat')return;
+ if(islQueue.length>=5)islQueue.splice(0,islQueue.length-4);
+ islQueue.push({title:String(title||''),body:String(body||''),
+  icon:opts.icon||String(title||'茶').charAt(0),color:opts.color||'',
+  admin:!!opts.admin,act:opts.act||'',ms:opts.ms||2000});
+ islPump();}
+function islPump(){
+ if(islShowing||!islQueue.length)return;
+ var n=islQueue.shift(),el=$('island');if(!el)return;
+ islShowing=true;islAct=n.act;
+ $('islandAvatar').textContent=n.icon;
+ $('islandAvatar').style.background=n.color||
+  'linear-gradient(145deg,#3a9a83,#1f6a56)';
+ $('islandTitle').innerHTML=esc(n.title)+
+  (n.admin?'<span class="islAdmin">管理員</span>':'');
+ $('islandBody').textContent=n.body;
+ el.classList.add('enter');
+ requestAnimationFrame(function(){requestAnimationFrame(function(){
+  el.classList.add('show');});});
+ if(AC){try{playSnd('bell',.22,0,1.25);}catch(e){}}
+ clearTimeout(islHideTimer);
+ islHideTimer=setTimeout(islRetract,n.ms+420);}
+function islRetract(){
+ var el=$('island');if(!el){islShowing=false;return;}
+ el.classList.remove('show');
+ clearTimeout(islRetractTimer);
+ islRetractTimer=setTimeout(function(){
+  el.classList.remove('enter');islShowing=false;
+  setTimeout(islPump,140);},430);}
+$('island').addEventListener('click',function(){
+ var act=islAct;audio();clearTimeout(islHideTimer);islRetract();
+ if(act==='chat')openChat();
+ else if(act==='rewards')showRetention();
+ else if(act==='board')showLeaderboard();
+ else if(act==='update')showUpdateCard(true);});
+
+/* 聊天新訊息 -> 動態島(自己發的、聊天室開著時不跳) */
+var _chatCountNew=chatCountNew;
+chatCountNew=function(newMsgs){
+ var mine=fbPlayerId(),added=[];
+ Object.keys(newMsgs||{}).forEach(function(k){
+  var m=newMsgs[k]||{};
+  if(!chatMsgs[k]&&!m.sys&&m.pid!==mine)added.push(m);});
+ _chatCountNew(newMsgs);
+ if(!added.length||chatOpen)return;
+ var last=added[added.length-1];
+ var myName=chatName();
+ var mentioned=myName&&String(last.text||'').indexOf(myName)>=0;
+ islandNotify(mentioned?'有人提到你':(last.name||'店長'),
+  String(last.text||'')+(added.length>1?'（還有 '+(added.length-1)+' 則）':''),
+  {icon:String(last.name||'店').charAt(0),admin:!!last.admin,act:'chat',
+   color:last.admin?'linear-gradient(145deg,#b03a2e,#7c2118)':''});};
+
+/* 朋友上線 -> 動態島一起玩 */
+var islPrevOnline={},islFriendBoot=Date.now(),islFriendLast=0,islFriendCool={};
+onlineList().forEach(function(x){islPrevOnline[x.id]=1;});
+function friendOnlineCheck(){
+ var now=Date.now(),list=onlineList(),mine=fbPlayerId(),fresh=[];
+ list.forEach(function(x){
+  if(!islPrevOnline[x.id]&&x.id!==mine)fresh.push(x);
+  islPrevOnline[x.id]=1;});
+ Object.keys(islPrevOnline).forEach(function(id){
+  if(!list.some(function(x){return x.id===id;}))delete islPrevOnline[id];});
+ if(!fresh.length||now-islFriendBoot<7000)return;
+ if(now-islFriendLast<20000)return;
+ var f=fresh.filter(function(x){
+  return !(islFriendCool[x.id]&&now-islFriendCool[x.id]<15*60000);})[0];
+ if(!f)return;
+ islFriendLast=now;islFriendCool[f.id]=now;
+ islandNotify(f.name+' 上線了','現在 '+list.length+' 人在玩，點一下進聊天室一起開店',
+  {icon:String(f.name||'店').charAt(0),admin:f.admin,act:'chat'});}
+var _renderOnline=renderOnline;
+renderOnline=function(){_renderOnline();friendOnlineCheck();};
+
+/* ---------- 有更新就跳提示,給按鈕重整 ---------- */
+var updBaseHash=null,updSnoozeUntil=0,updLastCheck=0,updFound=false;
+function updHash(s){var h=5381;
+ for(var i=0;i<s.length;i++)h=((h<<5)+h+s.charCodeAt(i))|0;
+ return h+'_'+s.length;}
+function showUpdateCard(force){
+ if(!force&&Date.now()<updSnoozeUntil)return;
+ updFound=true;$('updateCard').classList.add('show');}
+function checkUpdate(manual){
+ var now=Date.now();
+ if(!manual&&now-updLastCheck<45000)return;
+ updLastCheck=now;
+ fetch(location.pathname+'?vcheck='+now,{cache:'no-store'})
+ .then(function(r){return r.text();})
+ .then(function(t){
+  if(!t||t.length<1000)return;
+  var m=t.match(/bacon-build" content="([^"]+)"/);
+  var tag=m?m[1]:'';
+  var useHash=/github\.io$/.test(location.hostname);
+  var h=useHash?updHash(t):'';
+  if(updBaseHash===null){updBaseHash=h;
+   if(tag&&tag!==APP_BUILD){showUpdateCard(manual);return;}
+   if(manual)islandNotify('已經是最新版','店裡的東西都是最新的，放心開店',
+    {icon:'新',act:''});
+   return;}
+  if((tag&&tag!==APP_BUILD)||(useHash&&h!==updBaseHash)){
+   showUpdateCard(manual);return;}
+  if(manual)islandNotify('已經是最新版','店裡的東西都是最新的，放心開店',
+   {icon:'新',act:''});
+ }).catch(function(){
+  if(manual)islandNotify('檢查不到更新','網路不太穩，等一下再試一次',
+   {icon:'!',color:'linear-gradient(145deg,#b03a2e,#7c2118)'});});}
+$('btnUpdateLater').onclick=function(){audio();
+ $('updateCard').classList.remove('show');
+ updSnoozeUntil=Date.now()+10*60000;
+ islandNotify('好，先繼續玩','更新提示 10 分鐘後會再出現，也可以到今日獎勵裡檢查',
+  {icon:'好',act:'rewards'});};
+$('btnReloadNow').onclick=function(){audio();
+ this.textContent='重整中…';this.disabled=true;
+ try{fbUpload(false);}catch(e){}
+ setTimeout(function(){
+  if(/github\.io$/.test(location.hostname))
+   location.replace(location.pathname+'?fresh='+Date.now());
+  else location.reload();},650);};
+setTimeout(function(){checkUpdate(false);},20000);
+setInterval(function(){if(!document.hidden)checkUpdate(false);},90000);
+document.addEventListener('visibilitychange',function(){
+ if(!document.hidden)checkUpdate(false);});
+
+/* ---------- 留存狀態(跟著存檔走,也在本機留一份防重複領) ---------- */
+var RET_KEY='baconTeaRet';
+function ret(){
+ if(!G.ret||typeof G.ret!=='object')G.ret={};
+ var r=G.ret;
+ if(typeof r.streak!=='number')r.streak=0;
+ if(!r.lastDay)r.lastDay='';
+ if(!r.claimedDay)r.claimedDay='';
+ if(typeof r.lastSeen!=='number')r.lastSeen=0;
+ if(typeof r.pendingOffline!=='number')r.pendingOffline=0;
+ if(typeof r.pendingComeback!=='number')r.pendingComeback=0;
+ if(!r.dexMs||typeof r.dexMs!=='object')r.dexMs={};
+ if(!r.week)r.week='';
+ if(typeof r.weekCups!=='number')r.weekCups=0;
+ if(typeof r.weekEarned!=='number')r.weekEarned=0;
+ if(!r.weekGoals||typeof r.weekGoals!=='object')r.weekGoals={};
+ if(r.seasonPending===undefined)r.seasonPending=null;
+ if(typeof r.totalLogins!=='number')r.totalLogins=0;
+ return r;}
+function persistRet(){
+ try{localStorage.setItem(RET_KEY,JSON.stringify(ret()));}catch(e){}
+ cloudDirty=true;}
+function mergeLocalRet(){
+ var local=null;
+ try{local=JSON.parse(localStorage.getItem(RET_KEY)||'null');}catch(e){}
+ if(!local)return;
+ var r=ret();
+ if(!r.lastDay&&local.lastDay){ /* 雲端還沒載入/沒登入時先用本機進度 */
+  ['streak','lastDay','claimedDay','pendingOffline','pendingComeback',
+   'week','weekCups','weekEarned','totalLogins'].forEach(function(k){
+   if(local[k]!==undefined)r[k]=local[k];});
+  if(local.weekGoals)r.weekGoals=local.weekGoals;
+  if(local.seasonPending)r.seasonPending=local.seasonPending;}
+ /* 本機已經領過今天的,就以本機為準,避免雲端舊存檔讓獎勵重領 */
+ if(local.claimedDay===todayStr()&&r.claimedDay!==todayStr()){
+  r.claimedDay=local.claimedDay;r.lastDay=local.lastDay;
+  r.streak=Math.max(r.streak,local.streak||0);
+  r.pendingOffline=local.pendingOffline||0;
+  r.pendingComeback=local.pendingComeback||0;}
+ if((local.lastSeen||0)>r.lastSeen)r.lastSeen=local.lastSeen;
+ if(local.week&&local.week===r.week)
+  r.weekCups=Math.max(r.weekCups,local.weekCups||0);
+ Object.keys(local.dexMs||{}).forEach(function(k){r.dexMs[k]=1;});}
+function dayKeyOf(d){return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate();}
+function parseDay(s){var p=String(s||'').split('-');
+ if(p.length!==3)return null;
+ return new Date(+p[0],+p[1]-1,+p[2]);}
+function shiftDayKey(base,days){var d=parseDay(base)||new Date();
+ d.setDate(d.getDate()+days);return dayKeyOf(d);}
+function daysBetween(a,b){var da=parseDay(a),db=parseDay(b);
+ if(!da||!db)return 999;
+ return Math.round((db-da)/86400000);}
+function weekKeyOf(d){var x=new Date(d.getFullYear(),d.getMonth(),d.getDate());
+ x.setDate(x.getDate()-((x.getDay()+6)%7));return dayKeyOf(x);}
+function seasonDaysLeft(){
+ var mon=parseDay(weekKeyOf(new Date()));
+ var end=new Date(mon);end.setDate(end.getDate()+7);
+ return Math.max(0,Math.ceil((end-Date.now())/86400000));}
+
+/* 每日登入獎勵:連續天數越長領越多,第 7 天大獎,之後每輪再加碼 */
+var LOGIN_REW=[0,60,90,130,180,240,330,500];
+function loginRewardFor(streak){
+ if(streak<1)streak=1;
+ return LOGIN_REW[((streak-1)%7)+1]+Math.floor((streak-1)/7)*60;}
+function loginCalHtml(streak){
+ var pos=((Math.max(1,streak)-1)%7)+1,html='<div class="loginCal">';
+ for(var i=1;i<=7;i++)
+  html+='<div class="lc'+(i<pos?' done':i===pos?' today':'')+'"><b>第 '+i+
+   ' 天</b><span>'+LOGIN_REW[i]+'</span></div>';
+ return html+'</div>';}
+
+/* 尖峰時段 + 週末市集:這時候賣飲料賺更多 */
+var PEAKS=[
+ {name:'午間尖峰',s:12*60,e:13*60+30,mul:2},
+ {name:'下午茶時光',s:15*60,e:17*60,mul:1.5},
+ {name:'夜市時段',s:20*60,e:22*60+30,mul:2}];
+function peakNow(d){d=d||new Date();
+ var m=d.getHours()*60+d.getMinutes();
+ for(var i=0;i<PEAKS.length;i++)
+  if(m>=PEAKS[i].s&&m<PEAKS[i].e)return PEAKS[i];
+ return null;}
+function isWeekend(d){d=d||new Date();return d.getDay()===0||d.getDay()===6;}
+function bonusMul(){
+ var p=peakNow(),mul=1,labels=[];
+ if(p){mul=p.mul;labels.push(p.name);}
+ if(isWeekend()){mul+=.5;labels.push('週末市集');}
+ return {mul:mul,labels:labels,peak:p};}
+function fmtClock(min){return Math.floor(min/60)+':'+
+ ('0'+(min%60)).slice(-2);}
+function peakStatusText(){
+ var d=new Date(),m=d.getHours()*60+d.getMinutes(),p=peakNow(d);
+ if(p)return p.name+'進行中，金幣 x'+bonusMul().mul+'，到 '+fmtClock(p.e)+' 為止';
+ for(var i=0;i<PEAKS.length;i++)
+  if(m<PEAKS[i].s)return '下個尖峰 '+fmtClock(PEAKS[i].s)+' '+PEAKS[i].name+
+   '（金幣 x'+PEAKS[i].mul+'）';
+ return '今天尖峰都過了，明天 '+fmtClock(PEAKS[0].s)+' 午間尖峰見';}
+
+/* 每日活動:每天換一種玩法,明天又有新的 */
+var DAY_EVENTS=[
+ {id:'pearl',name:'珍珠日',desc:'加珍珠的飲料，每杯多賺 25 金幣',bonus:25,
+  test:function(s){return !!s.tops.pearl;}},
+ {id:'seal',name:'封膜日',desc:'有封膜的飲料，每杯多賺 25 金幣',bonus:25,
+  test:function(s){return !!s.sealed;}},
+ {id:'shake',name:'搖勻日',desc:'有搖勻的飲料，每杯多賺 25 金幣',bonus:25,
+  test:function(s){return !!s.shaken;}},
+ {id:'hand',name:'手作日',desc:'用到手作材料的飲料，每杯多賺 45 金幣',bonus:45,
+  test:function(s){return !!s.hand;}},
+ {id:'warm',name:'暖心日',desc:'熱飲每杯多賺 30 金幣，客人最愛暖手',bonus:30,
+  test:function(s){return !!s.hot;}},
+ {id:'free',name:'特調日',desc:'自由調製的特調，每杯多賺 30 金幣',bonus:30,
+  test:function(s){return !!s.free;}},
+ {id:'perfect',name:'完美日',desc:'調出 90 分以上的飲料，每杯多賺 60 金幣',bonus:60,
+  test:function(s){return s.score>=90;}},
+ {id:'straw',name:'吸管日',desc:'有插吸管的飲料，每杯多賺 20 金幣',bonus:20,
+  test:function(s){return !!s.straw;}}];
+function eventForDay(dayStr){
+ var h=0;for(var i=0;i<dayStr.length;i++)h=(h*31+dayStr.charCodeAt(i))|0;
+ return DAY_EVENTS[Math.abs(h)%DAY_EVENTS.length];}
+function todayEvent(){return eventForDay(todayStr());}
+var TEASERS=['桂花烏龍奶蓋','黑糖薑汁奶茶','柚子蜂蜜氣泡茶','芋泥鮮奶茶',
+ '草莓抹茶拿鐵','冬瓜檸檬愛玉','焙茶黑糖珍珠','百香果椰果綠茶',
+ '紅豆抹茶鮮奶','蜜香紅茶奶蓋','桑葚莓果茶','焦糖布丁奶茶'];
+function teaserForDay(dayStr){
+ var h=7;for(var i=0;i<dayStr.length;i++)h=(h*37+dayStr.charCodeAt(i))|0;
+ return TEASERS[Math.abs(h)%TEASERS.length];}
+function tomorrowPreview(){
+ var tmr=shiftDayKey(todayStr(),1),r=ret();
+ return {tea:teaserForDay(tmr),event:eventForDay(tmr),
+  reward:loginRewardFor(r.streak+1),streak:r.streak+1};}
+
+/* 圖鑑收集里程碑:收集越多領越多,下一個目標永遠看得到 */
+var DEX_MS=[[5,100],[10,200],[20,350],[30,500],[40,700],[50,1000],
+ [60,1400],[70,2000],[83,3500]];
+function checkDexMilestones(announce){
+ var r=ret(),got=dexGotCount(),sum=0,hit=[];
+ DEX_MS.forEach(function(ms){
+  if(got>=ms[0]&&!r.dexMs[ms[0]]){
+   r.dexMs[ms[0]]=1;hit.push(ms);sum+=ms[1];}});
+ if(!hit.length)return 0;
+ persistRet();
+ if(isAdmin){ /* 管理員圖鑑全解鎖,只標記不灌上榜金幣 */
+  if(announce)islandNotify('圖鑑里程碑全達成','管理員全解鎖，里程碑已標記完成',
+   {icon:'鑑',act:'rewards'});
+  return 0;}
+ addCoins(sum);G.earned+=sum;refreshHUD();
+ if(announce){
+  confetti(60);if(AC){try{playSnd('coins',.5,0,1);}catch(e){}}
+  islandNotify('圖鑑里程碑達成！',
+   '收集 '+hit[hit.length-1][0]+' 款，金幣 +'+sum+'，繼續收集下一階',
+   {icon:'鑑',act:'rewards',ms:2600});}
+ return sum;}
+function nextDexMilestone(){
+ var got=dexGotCount();
+ for(var i=0;i<DEX_MS.length;i++)
+  if(got<DEX_MS[i][0])return {at:DEX_MS[i][0],reward:DEX_MS[i][1],got:got};
+ return null;}
+
+/* 本週賽季:每週一結算,依本週杯數與排行榜名次發獎 */
+var WEEK_GOALS=[[30,200],[60,450],[100,900]];
+function seasonRollover(){
+ var r=ret(),cur=weekKeyOf(new Date());
+ if(!r.week){r.week=cur;persistRet();return;}
+ if(r.week===cur)return;
+ if(r.weekCups>0&&!r.seasonPending)
+  r.seasonPending={week:r.week,cups:r.weekCups,earned:r.weekEarned};
+ r.week=cur;r.weekCups=0;r.weekEarned=0;r.weekGoals={};
+ persistRet();}
+function seasonBaseReward(cups){
+ if(cups>=100)return 900;if(cups>=60)return 600;
+ if(cups>=30)return 400;if(cups>=15)return 250;
+ if(cups>=5)return 150;return 80;}
+function claimSeason(done){
+ var r=ret(),pend=r.seasonPending;
+ if(!pend){if(done)done(0,0);return;}
+ r.seasonPending=null;persistRet();
+ var base=seasonBaseReward(pend.cups);
+ var finish=function(rank,rankBonus){
+  var total=base+rankBonus;
+  addCoins(total);G.earned+=total;refreshHUD();persistRet();
+  confetti(90);if(AC){try{playSnd('coins',.55,0,1);}catch(e){}}
+  islandNotify('上週賽季結算完成',
+   '賣了 '+pend.cups+' 杯'+(rank?'・排行榜第 '+rank+' 名':'')+
+   '，金幣 +'+total+'，新的一週繼續衝',
+   {icon:'季',act:'board',ms:3200});
+  if(done)done(total,rank);};
+ if(!fbReady()||!hasNick()){finish(0,0);return;}
+ fbFetch('leaderboard','GET').then(function(data){
+  var rows=Object.keys(data||{}).map(function(k){
+   return {id:k,coins:+(data[k]||{}).coins||0};})
+   .sort(function(a,b){return b.coins-a.coins;});
+  var rank=0;
+  rows.forEach(function(row,i){if(row.id===fbPlayerId())rank=i+1;});
+  var bonus=rank===1?2000:rank>0&&rank<=3?1200:
+   rank>0&&rank<=10?700:rank>0&&rank<=30?300:0;
+  finish(rank,bonus);
+ }).catch(function(){finish(0,0);});}
+function checkWeekGoals(){
+ var r=ret(),sum=0,hit=null;
+ WEEK_GOALS.forEach(function(g){
+  if(r.weekCups>=g[0]&&!r.weekGoals[g[0]]){
+   r.weekGoals[g[0]]=1;sum+=g[1];hit=g;}});
+ if(!sum)return;
+ persistRet();addCoins(sum);G.earned+=sum;refreshHUD();
+ confetti(50);
+ islandNotify('本週目標達成！','本週已賣 '+r.weekCups+' 杯，金幣 +'+sum+
+  '，週一結算還有賽季獎勵',{icon:'週',act:'rewards',ms:2800});}
+
+/* 出杯加成:尖峰/週末倍率 + 每日活動 + 賽季杯數,都從這一杯算 */
+var retPreServe=null,retCoinBase=state.coins;
+setInterval(function(){if(!retPreServe)retCoinBase=state.coins;},350);
+$('serve').addEventListener('pointerdown',function(){
+ retPreServe={t:Date.now(),coins:state.coins,done:state.done,
+  tops:Object.assign({},state.toppings),sealed:state.sealed,
+  shaken:state.shaken,straw:state.straw,free:state.free,
+  hot:state.temp==='hot'||!!mainTeaObj().hot,
+  handCup:(G.daily&&G.daily.handCup)||0};});
+$('serve').addEventListener('click',function(){
+ var pre=retPreServe;retPreServe=null;
+ if(!pre||Date.now()-pre.t>5000)
+  pre={coins:retCoinBase,tops:{},sealed:state.sealed,shaken:state.shaken,
+   straw:state.straw,free:state.free,hot:state.temp==='hot',
+   handCup:(G.daily&&G.daily.handCup)||0};
+ var delta=state.coins-pre.coins;
+ if(delta<=0)return;
+ var big=$('tBig').textContent,m=big.match(/(\d+)\s*分/);
+ var snap={tops:pre.tops,sealed:pre.sealed,shaken:pre.shaken,
+  straw:pre.straw,free:pre.free,hot:pre.hot,
+  hand:((G.daily&&G.daily.handCup)||0)>pre.handCup,
+  score:m?+m[1]:0};
+ var bm=bonusMul(),peakBonus=0,evBonus=0,ev=todayEvent();
+ if(bm.mul>1)peakBonus=Math.min(300,Math.round(delta*(bm.mul-1)));
+ if(ev.test(snap))evBonus=ev.bonus;
+ var bonus=peakBonus+evBonus;
+ var r=ret();seasonRollover();
+ r.weekCups++;r.weekEarned+=delta+bonus;
+ if(bonus>0){
+  addCoins(bonus);G.earned+=bonus;
+  if(G.daily)G.daily.earned+=bonus;
+  refreshHUD();
+  var label=(peakBonus>0?bm.labels.join('＋')+'加倍':'')+
+   (peakBonus>0&&evBonus>0?'・':'')+(evBonus>0?ev.name:'');
+  setTimeout(function(){
+   floatText(label+' 金幣 +'+bonus,50,20,25,'#7fe3a8');},650);}
+ persistRet();updateRetBar();
+ setTimeout(function(){checkWeekGoals();checkDexMilestones(true);},900);});
+
+/* 每日登入 / 離線收益 / 回歸禮包:進遊戲算好,一次領完 */
+var retBooted=false,welcomeShownFor='';
+function retentionBoot(){
+ mergeLocalRet();
+ var r=ret(),today=todayStr();
+ seasonRollover();
+ if(r.lastDay!==today){
+  var gap=r.lastDay?daysBetween(r.lastDay,today):999;
+  if(!r.lastDay)r.streak=1;
+  else if(gap===1)r.streak++;
+  else{r.streak=1;
+   if(gap>=3)r.pendingComeback=300+Math.min(700,gap*50);}
+  r.lastDay=today;r.totalLogins++;
+  if(r.lastSeen){
+   var hrs=(Date.now()-r.lastSeen)/3600000;
+   if(hrs>=.5){
+    var rate=18+G.level*4+((G.upgrades&&G.upgrades.decor)||0)*6;
+    r.pendingOffline=Math.min(1200,
+     Math.floor(Math.min(hrs,8)*rate));}}
+  persistRet();}
+ r.lastSeen=Date.now();persistRet();
+ updateRetBar();
+ var loginPending=r.claimedDay!==today;
+ if((loginPending||r.pendingOffline>0||r.pendingComeback>0||
+     r.seasonPending)&&welcomeShownFor!==today+':'+r.claimedDay){
+  welcomeShownFor=today+':'+r.claimedDay;
+  showWelcomeSoon();}
+ else if(!retBooted){
+  setTimeout(function(){checkDexMilestones(true);},1500);}
+ retBooted=true;}
+function showWelcomeSoon(){
+ var tries=0;
+ var iv=setInterval(function(){
+  tries++;
+  var busy=$('sheet').classList.contains('show')||
+   $('chatPanel').classList.contains('show')||
+   ($('hcModal')&&$('hcModal').classList.contains('show'))||
+   (isBanned&&!isAdmin);
+  if(busy&&tries<40)return;
+  clearInterval(iv);showWelcome();},500);}
+function welcomePending(){
+ var r=ret(),today=todayStr();
+ return {login:r.claimedDay!==today?loginRewardFor(r.streak):0,
+  offline:r.pendingOffline||0,comeback:r.pendingComeback||0,
+  season:r.seasonPending};}
+function showWelcome(){
+ var r=ret(),p=welcomePending(),tmr=tomorrowPreview(),ev=todayEvent();
+ if(!p.login&&!p.offline&&!p.comeback&&!p.season)return;
+ var rows='';
+ if(p.login)rows+='<div class="wcRow"><div>每日登入獎勵'+
+  '<small>連續登入第 '+r.streak+' 天，明天第 '+tmr.streak+
+  ' 天領 '+tmr.reward+'</small></div><span class="wcAmt">金幣 +'+
+  p.login+'</span></div>';
+ if(p.offline)rows+='<div class="wcRow"><div>離線收益'+
+  '<small>你不在的時候，店裡自己賣了不少杯</small></div>'+
+  '<span class="wcAmt">金幣 +'+p.offline+'</span></div>';
+ if(p.comeback)rows+='<div class="wcRow"><div>回歸禮包'+
+  '<small>好久不見，客人都在等你回來開店</small></div>'+
+  '<span class="wcAmt">金幣 +'+p.comeback+'</span></div>';
+ if(p.season)rows+='<div class="wcRow"><div>上週賽季結算'+
+  '<small>上週賣了 '+p.season.cups+' 杯，名次獎勵一起算</small></div>'+
+  '<span class="wcAmt">可領取</span></div>';
+ $('welcomeBox').innerHTML=
+  '<h2>歡迎回來，店長！</h2>'+
+  '<div class="wcSub">連續登入第 <b style="color:#ffd166">'+r.streak+
+  '</b> 天。每天回來領獎勵，連續越久領越多，第 7 天有大獎。</div>'+
+  loginCalHtml(r.streak)+
+  '<div class="wcRows">'+rows+'</div>'+
+  '<div class="wcRow"><div>今日活動：'+ev.name+
+  '<small>'+ev.desc+'</small></div><span class="wcAmt">'+
+  peakStatusText()+'</span></div>'+
+  '<div class="wcTomorrow" style="margin-top:8px">明日預告：<b>'+
+  tmr.tea+'</b> 會是客人最想喝的，活動換成「'+tmr.event.name+
+  '」，登入獎勵金幣 +'+tmr.reward+'。明天記得回來，連續天數不要斷。</div>'+
+  '<div class="sheetBtns"><button id="btnWelcomeLater">等一下再領</button>'+
+  '<button id="btnClaimAll">全部領取</button></div>';
+ $('welcomeWrap').classList.add('show');syncPause();
+ $('btnWelcomeLater').onclick=function(){audio();
+  $('welcomeWrap').classList.remove('show');syncPause();
+  islandNotify('獎勵還在這裡','點主選單「今日獎勵」隨時可以領',
+   {icon:'獎',act:'rewards'});};
+ $('btnClaimAll').onclick=function(){audio();claimAllWelcome();};}
+function claimAllWelcome(){
+ var r=ret(),p=welcomePending(),sum=p.login+p.offline+p.comeback;
+ if(p.login)r.claimedDay=todayStr();
+ r.pendingOffline=0;r.pendingComeback=0;
+ persistRet();
+ if(sum>0){addCoins(sum);G.earned+=sum;}
+ $('welcomeWrap').classList.remove('show');syncPause();
+ refreshHUD();updateRetBar();
+ confetti(80);
+ if(AC){try{playSnd('coins',.55,0,1);}catch(e){}}
+ var tmr=tomorrowPreview();
+ floatText('領取完成 金幣 +'+sum,50,24,30);
+ setTimeout(function(){
+  islandNotify('明天見，店長','明日登入獎勵金幣 +'+tmr.reward+
+   '，還有「'+tmr.tea+'」等你調',{icon:'明',act:'rewards',ms:2800});
+ },700);
+ if(p.season)claimSeason();
+ setTimeout(function(){checkDexMilestones(true);},1600);}
+
+/* 主選單獎勵條 + 今日獎勵按鈕 */
+(function buildRetUI(){
+ var bar=document.createElement('button');bar.id='retBar';bar.type='button';
+ bar.innerHTML='<div class="rbHead"></div><div class="rbLines"></div>';
+ var online=$('onlineBar');
+ if(online&&online.parentNode)online.parentNode.insertBefore(bar,online.nextSibling);
+ bar.onclick=function(){audio();showRetention();};
+ var board=$('btnBoard');
+ if(board&&board.parentNode){
+  var b=document.createElement('button');b.id='btnRewards';b.type='button';
+  b.style.gridColumn='1/-1';
+  b.innerHTML='今日獎勵<small id="rewardsSub">登入獎勵・活動・本週賽季</small>';
+  board.parentNode.insertBefore(b,board);
+  b.onclick=function(){audio();showRetention();};}
+})();
+function updateRetBar(){
+ var bar=$('retBar');if(!bar)return;
+ var r=ret(),p=welcomePending(),ev=todayEvent(),bm=bonusMul();
+ var claimable=p.login+p.offline+p.comeback;
+ bar.querySelector('.rbHead').innerHTML=
+  '連續登入第 '+r.streak+' 天'+
+  (claimable>0||p.season?' <span class="rbClaim">有獎勵可以領，點這裡</span>':
+   '・今日獎勵已領，明天領 '+loginRewardFor(r.streak+1));
+ bar.querySelector('.rbLines').innerHTML=
+  '今日活動「'+ev.name+'」'+ev.desc+'<br>'+
+  (bm.mul>1?'<span class="rbHot">'+bm.labels.join('＋')+
+   '進行中，金幣 x'+bm.mul+'</span>・':'')+peakStatusText()+'<br>'+
+  '本週賽季剩 '+seasonDaysLeft()+' 天・已賣 '+r.weekCups+
+  ' 杯，週一結算發獎・明日預告「'+tomorrowPreview().tea+'」';
+ var sub=$('rewardsSub');
+ if(sub)sub.textContent=claimable>0||p.season?
+  '有獎勵可以領・連續登入第 '+r.streak+' 天':
+  '連續登入第 '+r.streak+' 天・今日活動「'+ev.name+'」';}
+var _showMenuRet=showMenu;
+showMenu=function(){_showMenuRet();updateRetBar();};
+
+/* 今日獎勵中心:所有留存進度一頁看完 */
+function showRetention(){
+ var r=ret(),p=welcomePending(),ev=todayEvent(),tmr=tomorrowPreview();
+ var nd=nextDexMilestone(),got=dexGotCount();
+ var weekPct=Math.min(100,r.weekCups);
+ var goals=WEEK_GOALS.map(function(g){
+  var done=r.weekCups>=g[0];
+  return '<span class="'+(done?'done':'')+'">本週 '+g[0]+' 杯'+
+   (done?' 已達成':'')+'・金幣 '+g[1]+'</span>';}).join('');
+ var ms=DEX_MS.map(function(x){
+  var done=got>=x[0];
+  var isNext=nd&&nd.at===x[0];
+  return '<span class="'+(done?'done':isNext?'next':'')+'">'+x[0]+
+   ' 款・'+x[1]+'</span>';}).join('');
+ var html=
+  '<p>每天回來都有東西領，連續登入不要斷，尖峰時段賣飲料賺最多。</p>'+
+  '<h3>每日登入（連續第 '+r.streak+' 天）</h3>'+loginCalHtml(r.streak)+
+  '<p>'+(p.login?'今天的登入獎勵金幣 +'+p.login+' 還沒領。':
+   '今天已領，明天第 '+tmr.streak+' 天領金幣 +'+tmr.reward+'。')+'</p>'+
+  (p.offline?'<p>離線收益金幣 +'+p.offline+' 可以領，離開越久累積越多（最多算 8 小時）。</p>':'')+
+  (p.comeback?'<p>回歸禮包金幣 +'+p.comeback+' 可以領。</p>':'')+
+  ((p.login||p.offline||p.comeback)?
+   '<div class="sheetBtns"><button class="btnMain" data-act="retClaimAll">領取全部獎勵</button></div>':'')+
+  '<h3>今日活動「'+ev.name+'」</h3><p>'+ev.desc+'。明天換「'+
+   tmr.event.name+'」：'+tmr.event.desc+'。</p>'+
+  '<h3>尖峰時段</h3><p>'+PEAKS.map(function(pk){
+   var on=peakNow()===pk;
+   return fmtClock(pk.s)+'–'+fmtClock(pk.e)+' '+pk.name+' 金幣 x'+pk.mul+
+    (on?'<span class="retTag hot">進行中</span>':'');}).join('<br>')+
+   '<br>週六、週日全天「週末市集」再加 0.5 倍。現在：'+peakStatusText()+'。</p>'+
+  '<h3>本週賽季（剩 '+seasonDaysLeft()+' 天，週一結算）</h3>'+
+  '<p>本週已賣 <b style="color:#ffd166">'+r.weekCups+'</b> 杯・賺了 '+
+   r.weekEarned+' 金幣。結算依杯數與排行榜名次發獎，第一名再加 2000。</p>'+
+  '<div class="retProg"><i style="width:'+weekPct+'%"></i></div>'+
+  '<div class="retMs">'+goals+'</div>'+
+  (p.season?'<p>上週賽季結算還沒領（賣了 '+p.season.cups+' 杯）。</p>'+
+   '<div class="sheetBtns"><button class="btnMain" data-act="retClaimSeason">領取上週結算</button></div>':'')+
+  '<h3>圖鑑收集里程碑（已收集 '+got+' / '+dex.length+' 款）</h3>'+
+  (nd?'<p>再收集 '+(nd.at-got)+' 款就到 '+nd.at+' 款，領金幣 +'+
+   nd.reward+'。</p>':'<p>全部里程碑都達成了，圖鑑大師就是你。</p>')+
+  '<div class="retMs">'+ms+'</div>'+
+  '<h3>一起玩</h3><p>現在 '+onlineList().length+
+   ' 人在玩。朋友上線時螢幕上方會跳通知，點一下就進聊天室。</p>'+
+  '<div class="sheetBtns"><button data-act="retOpenChat">進聊天室一起玩</button>'+
+  '<button data-act="retBoard">看排行榜</button></div>'+
+  '<h3>明日預告</h3><p>明日限定「<b style="color:#a8d8f0">'+tmr.tea+
+   '</b>」，活動「'+tmr.event.name+'」，登入獎勵金幣 +'+tmr.reward+
+   '。明天回來，連續登入第 '+tmr.streak+' 天。</p>'+
+  '<h3>遊戲更新</h3><p>有新版本時會自動跳提示，也可以自己檢查。</p>'+
+  '<div class="sheetBtns"><button data-act="retCheckUpdate">檢查有沒有更新</button></div>';
+ openSheet('今日獎勵',html,'rewards');}
+$('sheetBody').addEventListener('click',function(e){
+ var b=e.target.closest('[data-act]');if(!b)return;
+ var act=b.dataset.act;
+ if(act==='retClaimAll'){audio();closeSheet();showWelcome();}
+ else if(act==='retClaimSeason'){audio();closeSheet();claimSeason();}
+ else if(act==='retOpenChat'){audio();closeSheet();openChat();}
+ else if(act==='retBoard'){audio();showLeaderboard();}
+ else if(act==='retCheckUpdate'){audio();
+  if(updFound)showUpdateCard(true);else checkUpdate(true);}});
+
+/* 存檔下載完成後再算一次,避免用舊進度算獎勵 */
+var _applySaveDataRet=applySaveData;
+applySaveData=function(data){
+ var ok=_applySaveDataRet(data);
+ if(ok)setTimeout(retentionBoot,350);
+ return ok;};
+
+/* 心跳與跨日/尖峰切換提醒 */
+setInterval(function(){
+ var r=ret();r.lastSeen=Date.now();persistRet();},30000);
+addEventListener('pagehide',function(){
+ try{var r=ret();r.lastSeen=Date.now();
+  localStorage.setItem(RET_KEY,JSON.stringify(r));}catch(e){}});
+var retPeakKey='',retDayKey=todayStr();
+setInterval(function(){
+ var today=todayStr();
+ if(today!==retDayKey){retDayKey=today;welcomeShownFor='';
+  retentionBoot();
+  islandNotify('新的一天開始了','每日登入獎勵與今日活動「'+todayEvent().name+
+   '」都更新了',{icon:'新',act:'rewards',ms:3000});}
+ var bm=bonusMul(),key=bm.labels.join('+');
+ if(key&&key!==retPeakKey&&retPeakKey!=='__init__')
+  islandNotify(bm.labels.join('＋')+'開始了',
+   '現在賣飲料金幣 x'+bm.mul+'，'+peakStatusText(),
+   {icon:'尖',act:'rewards',ms:3000});
+ retPeakKey=key||'__init__';
+ seasonRollover();updateRetBar();
+},60000);
+setTimeout(retentionBoot,2600);
+updateRetBar();
+
 animate();
 })();
 </script>
