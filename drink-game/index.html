@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>培根茶飲・調飲大師</title>
-<meta name="bacon-build" content="20261216-island-retention-2">
+<meta name="bacon-build" content="20261216-beta-stations-1">
 <style>
 :root{color-scheme:dark;--gold:#e8b45a;--cream:#fff3df;--panel:rgba(24,16,10,.78);--line:rgba(232,180,90,.35)}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -963,6 +963,150 @@ body.order-collapsed #order{padding:7px 10px}
 .retMs span.done{background:rgba(58,154,131,.3);border-color:#7fe3a8;opacity:1;color:#c9f5da}
 .retMs span.next{border-color:#ffd166;color:#ffd166;opacity:1}
 
+
+/* ===== Beta 新玩法:多訂單並行 + 工作站切換(管理員專用) ===== */
+#btnBeta{display:none;background:linear-gradient(180deg,#2c5a7a,#173d56);color:#e6f4ff;border-color:#7fc4e8}
+#btnBeta.show{display:flex}
+#beta{position:fixed;inset:0;z-index:62;display:none;flex-direction:column;color:#fff3df;
+ background:linear-gradient(180deg,#2a1c10 0%,#1d130b 100%);font-family:"PingFang TC","Microsoft JhengHei",sans-serif}
+#beta.show{display:flex}
+#btTop{display:flex;align-items:center;gap:8px;flex-wrap:wrap;
+ padding:calc(8px + env(safe-area-inset-top,0px)) 12px 6px}
+.btPill{background:rgba(255,243,223,.1);border:1px solid rgba(255,209,102,.45);
+ border-radius:99px;padding:5px 12px;font-weight:900;font-size:14px;white-space:nowrap}
+.btPill b{color:#ffd166}
+#btClock.urgent{color:#ff9d8a;border-color:#ff9d8a}
+#btRev{position:relative}
+#btExit{margin-left:auto;font-weight:900;border-radius:12px;padding:8px 14px;min-height:40px;
+ background:linear-gradient(180deg,#8a2b2b,#5c1616);color:#ffe9e3;border:1px solid #e88a7a}
+#btTask{margin:2px 12px 8px;padding:8px 14px;border-radius:14px;cursor:pointer;text-align:left;width:calc(100% - 24px);
+ background:linear-gradient(90deg,rgba(217,154,53,.32),rgba(217,154,53,.12));
+ border:1px solid rgba(255,209,102,.65);color:#ffe9b3;font-weight:900;font-size:15px;line-height:1.45}
+#btTask small{display:block;font-size:12.5px;opacity:.9;font-weight:800}
+#btTask.done{background:linear-gradient(90deg,rgba(58,154,131,.4),rgba(58,154,131,.15));color:#c9f5da;border-color:#7fe3a8}
+#btBody{flex:1;min-height:0;display:flex;gap:10px;padding:0 12px}
+#btQueue{flex:0 0 228px;overflow-y:auto;display:flex;flex-direction:column;gap:9px;padding-bottom:6px}
+.btTicket{background:linear-gradient(180deg,#fff8ea,#f3e3c2);color:#3a2410;border-radius:14px;
+ padding:9px 11px;box-shadow:0 8px 20px rgba(0,0,0,.4);border-top:6px solid #d99a35}
+.btTicket.takeaway{border-top-color:#3a9a83}.btTicket.dinein{border-top-color:#d93a5c}
+.btTicket.pickup{border-top-color:#4db6e2}
+.btTicket.ready{outline:3px solid #37e08a}
+.btTicket .btTkHead{display:flex;justify-content:space-between;gap:6px;font-weight:900;font-size:14px}
+.btTkType{font-size:12px;padding:1px 8px;border-radius:99px;background:#3a2410;color:#ffd166;white-space:nowrap}
+.btPat{height:7px;border-radius:99px;background:rgba(58,36,16,.18);margin:6px 0 7px;overflow:hidden}
+.btPat i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#37e08a,#ffd166);transition:width .3s linear}
+.btPat.low i{background:linear-gradient(90deg,#d93a5c,#ff9d8a)}
+.btItem{display:flex;align-items:center;gap:6px;width:100%;text-align:left;background:rgba(255,255,255,.55);
+ border:1px solid rgba(58,36,16,.22);border-radius:10px;padding:6px 8px;margin-top:5px;
+ font-weight:900;font-size:14px;color:#3a2410;min-height:38px}
+.btItem .btCust{font-size:11.5px;background:#d93a5c;color:#fff;border-radius:99px;padding:1px 7px;white-space:nowrap}
+.btItem .btSt{margin-left:auto;font-size:12px;white-space:nowrap;color:#8a6a2a}
+.btItem.making{border-color:#d99a35;background:#fff2d8}
+.btItem.done{opacity:.75}.btItem.done .btSt{color:#1f7a5c;font-size:15px}
+#btStage{flex:1;min-width:0;display:flex;flex-direction:column}
+#btView{flex:1;min-height:0;overflow:hidden;border-radius:18px;position:relative;
+ border:1px solid rgba(255,209,102,.35);box-shadow:inset 0 0 60px rgba(0,0,0,.45)}
+#btTrack{display:flex;height:100%;transition:transform .55s cubic-bezier(.65,.05,.25,1)}
+.btStation{flex:0 0 100%;height:100%;overflow-y:auto;padding:14px 16px 12px;box-sizing:border-box}
+.btStation h2{margin:0 0 2px;font-size:24px;letter-spacing:.04em}
+.btStation .btDesc{font-size:13.5px;font-weight:800;opacity:.88;margin-bottom:10px;line-height:1.5}
+.btShelf{background:rgba(20,12,6,.42);border:1px solid rgba(255,243,223,.16);border-radius:16px;
+ padding:11px 12px;margin-bottom:10px}
+.btShelf h3{margin:0 0 8px;font-size:13px;letter-spacing:.14em;color:#ffd166}
+.btIngs{display:flex;flex-wrap:wrap;gap:8px}
+.btIng{display:flex;flex-direction:column;align-items:center;gap:4px;min-width:76px;min-height:64px;
+ padding:8px 8px 7px;border-radius:14px;font-weight:900;font-size:15px;color:#fff3df;
+ background:linear-gradient(180deg,rgba(255,243,223,.16),rgba(255,243,223,.05));
+ border:1px solid rgba(255,243,223,.35);touch-action:manipulation}
+.btIng:active{transform:scale(.96)}
+.btIng .btJar{width:26px;height:30px;border-radius:5px 5px 8px 8px;border:2px solid rgba(255,255,255,.55);
+ box-shadow:inset 0 -9px 0 rgba(0,0,0,.18)}
+.btIng.need{border-color:#ffd166;box-shadow:0 0 0 2px rgba(255,209,102,.55),0 0 18px rgba(255,209,102,.35)}
+.btStFront{background:linear-gradient(180deg,#4a2f18,#2e1c0e)}
+.btStCold{background:linear-gradient(180deg,#173d3a,#0f2624)}
+.btStCoffee{background:linear-gradient(180deg,#3a2114,#241208)}
+.btStDessert{background:linear-gradient(180deg,#43203a,#2a1224)}
+.btStServe{background:linear-gradient(180deg,#1f3a24,#12240f)}
+#btHint{margin-top:8px;display:flex;align-items:center;gap:8px;flex-wrap:wrap;
+ background:rgba(20,12,6,.66);border:1px solid rgba(255,209,102,.4);border-radius:14px;
+ padding:8px 12px;font-weight:900;font-size:15px;line-height:1.45;min-height:46px}
+#btHint.bad{border-color:#ff8aa0;color:#ffd3dd}
+#btHint button{font-weight:900;border-radius:10px;padding:7px 13px;min-height:38px;
+ background:linear-gradient(180deg,#ffd166,#e89b3c);color:#331c04;border:1px solid #ffe9b3}
+#btCups{display:flex;flex-wrap:wrap;gap:9px;margin-top:8px;padding:2px 2px 6px;min-height:118px}
+.btCup{flex:0 0 148px;text-align:left;border-radius:16px;padding:9px 11px;position:relative;
+ background:linear-gradient(180deg,rgba(255,248,234,.96),rgba(243,227,194,.96));color:#3a2410;
+ border:2px solid transparent;box-shadow:0 8px 18px rgba(0,0,0,.35)}
+.btCup.sel{border-color:#ffd166;box-shadow:0 0 0 2px rgba(255,209,102,.6),0 8px 18px rgba(0,0,0,.35)}
+.btCup.done{opacity:.82}
+.btCup.shake{animation:btShake .38s ease}
+@keyframes btShake{0%,100%{transform:translateX(0)}25%{transform:translateX(-6px)}55%{transform:translateX(6px)}80%{transform:translateX(-3px)}}
+.btCup .btCupName{font-weight:900;font-size:15px;line-height:1.3;padding-right:34px}
+.btCup .btProg{position:absolute;top:8px;right:9px;font-weight:900;font-size:13px;color:#8a6a2a;
+ background:rgba(217,154,53,.2);border-radius:99px;padding:1px 8px}
+.btCupBody{display:flex;gap:9px;margin-top:7px;align-items:flex-end}
+.btGlass{width:38px;height:52px;flex:0 0 auto;border:2px solid rgba(58,36,16,.5);
+ border-radius:4px 4px 10px 10px;position:relative;overflow:hidden;background:rgba(255,255,255,.5)}
+.btGlass i{position:absolute;left:0;right:0;bottom:0;transition:height .35s ease}
+.btSteps{font-size:12.5px;font-weight:800;line-height:1.55;min-width:0}
+.btSteps .ok{color:#1f7a5c}.btSteps .now{color:#b03a2e}.btSteps .wait{opacity:.55}
+.btCupEmpty{flex:1;display:grid;place-items:center;border:2px dashed rgba(255,209,102,.4);
+ border-radius:16px;color:#ffe9b3;font-weight:900;font-size:15px;padding:14px;text-align:center;line-height:1.6}
+#btTabs{display:flex;gap:7px;padding:8px 12px calc(10px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+.btTab{flex:1;position:relative;min-height:56px;border-radius:15px;font-weight:900;font-size:16.5px;
+ color:#ffe9c9;background:rgba(255,243,223,.09);border:1px solid rgba(255,243,223,.3);touch-action:manipulation}
+.btTab small{display:block;font-size:11px;font-weight:800;opacity:.85;margin-top:1px}
+.btTab.on{background:linear-gradient(180deg,#ffd166,#e89b3c);color:#331c04;border-color:#ffe9b3}
+.btTab .btBadge{position:absolute;top:-7px;right:-4px;min-width:23px;height:23px;border-radius:99px;
+ background:#d93a5c;color:#fff;font-size:13px;display:grid;place-items:center;padding:0 5px;
+ box-shadow:0 4px 10px rgba(0,0,0,.45)}
+.btClerk{display:flex;align-items:center;gap:14px}
+.btClerkFig{width:64px;height:84px;flex:0 0 auto;position:relative}
+.btClerkFig .hd{width:38px;height:38px;border-radius:50%;background:#f2c9a4;margin:0 auto;
+ border:3px solid rgba(0,0,0,.25);position:relative;z-index:2}
+.btClerkFig .hd::before{content:"";position:absolute;left:-3px;right:-3px;top:-8px;height:20px;
+ border-radius:20px 20px 6px 6px;background:#3a9a83}
+.btClerkFig .bd{width:56px;height:48px;margin:-6px auto 0;border-radius:16px 16px 10px 10px;
+ background:linear-gradient(180deg,#ffd166,#e89b3c);border:2px solid rgba(0,0,0,.25)}
+.btClerk.bagging .btClerkFig{animation:btBag .5s ease-in-out infinite alternate}
+@keyframes btBag{from{transform:translateY(0) rotate(-2deg)}to{transform:translateY(-5px) rotate(2deg)}}
+.btServeList{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.btServeChip{background:rgba(255,248,234,.94);color:#3a2410;font-weight:900;border-radius:12px;
+ padding:8px 12px;font-size:14px}
+.btCoin{position:fixed;z-index:70;width:17px;height:17px;border-radius:50%;pointer-events:none;
+ background:radial-gradient(circle at 35% 32%,#fff2b3,#ffd166 55%,#c98a1e);
+ box-shadow:0 3px 8px rgba(0,0,0,.45);transition:transform .75s cubic-bezier(.3,.7,.4,1),opacity .75s}
+#btCard{position:absolute;inset:0;display:none;place-items:center;background:rgba(10,6,3,.72);
+ z-index:5;padding:16px;overflow-y:auto}
+#btCard.show{display:grid}
+.btCardBox{max-width:520px;width:100%;background:linear-gradient(180deg,#2e2013,#1d130b);
+ border:1px solid rgba(255,209,102,.55);border-radius:22px;padding:24px 24px 20px;text-align:center;
+ box-shadow:0 24px 60px rgba(0,0,0,.6)}
+.btCardBox h2{margin:0 0 8px;font-size:30px}
+.btCardBox p{font-size:15.5px;font-weight:800;line-height:1.75;color:#ffe9c9;margin:6px 0}
+.btCardBox .btStars{font-size:40px;letter-spacing:8px;color:#ffd166;margin:4px 0}
+.btCardBtns{display:grid;gap:10px;margin-top:16px}
+.btCardBtns button{min-height:54px;border-radius:15px;font-weight:900;font-size:18px;
+ background:linear-gradient(180deg,#ffd166,#e89b3c);color:#331c04;border:1px solid #ffe9b3}
+.btCardBtns button.sub{background:rgba(255,243,223,.1);color:#ffe9c9;border-color:rgba(255,243,223,.4)}
+@media (max-width:760px){
+ #btBody{flex-direction:column;gap:7px}
+ #btQueue{flex:0 0 auto;flex-direction:row;flex-wrap:wrap;overflow-y:visible;max-height:31dvh;overflow-y:auto}
+ .btTicket{flex:1 1 46%;min-width:150px}
+ #btStage{min-height:0}
+ .btStation{padding:11px 12px}
+ .btStation h2{font-size:20px}
+ .btIng{min-width:66px;min-height:60px;font-size:14px}
+ .btTab{font-size:15px;min-height:52px}
+ .btCup{flex:1 1 44%;min-width:132px}
+ .btSteps div:not(.now){display:none}
+ .btGlass{width:30px;height:42px}
+ #btCups{min-height:0}
+ #btQueue{max-height:26dvh}
+}
+@media (prefers-reduced-motion:reduce){
+ #btTrack{transition:none}.btCup.shake,.btClerk.bagging .btClerkFig{animation:none}
+ .btCoin{transition:none}}
 </style>
 </head>
 <body>
@@ -1107,6 +1251,7 @@ body.order-collapsed #order{padding:7px 10px}
      <button id="btnAdmin" style="grid-column:1/-1">管理面板<small>管理員專用</small></button>
      <button id="btnRanked" style="grid-column:1/-1">上榜模式：關<small id="rankedSub">金幣顯示無限，上榜金幣另外算</small></button>
      <button id="btnAuto" style="grid-column:1/-1">自動化營業<small id="autoSub">管理員專用・自動接單做飲料、做手作、升級，循環賺錢</small></button>
+     <button id="btnBeta" style="grid-column:1/-1">新玩法試玩<small>管理員專用・限時多訂單、工作站切換、多杯同時做</small></button>
     </div>
    </div>
    <div id="menuFoot">拖曳轉視角 · 點機器也能操作 · 手作材料先備好，客人點手作限定才不慌</div>
@@ -6940,7 +7085,7 @@ function animate(){
    聊天新訊息、朋友上線、活動開始都從螢幕上方彈出,2 秒後縮回去;
    有新版本跳提示卡給按鈕重整;每日登入連續獎勵、尖峰加倍、每日活動、
    本週賽季結算、圖鑑里程碑、離線收益、明日預告,讓人明天還想回來。 */
-var APP_BUILD='20261216-island-retention-2';
+var APP_BUILD='20261216-beta-stations-1';
 
 /* ---------- 動態島 ---------- */
 var islQueue=[],islShowing=false,islHideTimer=null,islRetractTimer=null,islAct='';
@@ -7543,6 +7688,436 @@ setInterval(function(){
 },60000);
 setTimeout(retentionBoot,2600);
 updateRetBar();
+
+
+/* ================= Beta 新玩法(僅管理員):限時多訂單並行 =================
+   左側訂單佇列(外帶/內用/自取、耐心倒數、客製少冰加熱、完成打勾)、
+   底部工作站分頁切換(前台/冷飲台/咖啡機/甜品/出單,鏡頭平移)、
+   多杯同時製作、杯上標籤顯示品名與配方進度、加錯原料即時提示糾正、
+   店員自動裝袋出餐、營業額金幣飛入、每日任務橫幅引導切站、天數等級成長。
+   進度(天數/等級)存這台裝置;非管理員看不到入口也進不來。 */
+(function(){
+var BT_ST=[
+ {id:'front',name:'前台',sub:'麵包・收銀',desc:'麵包櫃在這裡，咖啡撒粉也回前台。客人進門先看左邊訂單，點品項就開始做。',
+  shelves:[['麵包櫃',[['croissant','可頌','#e0a34e'],['pineapple','菠蘿麵包','#d98a3c'],['toast','奶油吐司','#f0d9a0']]],
+           ['撒粉罐',[['cocoa','可可粉','#5a3418'],['cinnamon','肉桂粉','#a86a3a']]]]},
+ {id:'cold',name:'冷飲台',sub:'茶・鮮奶・配料',desc:'茶飲與配料都在冷飲台，糖漿架也在這裡。照杯上標籤的順序加料。',
+  shelves:[['配料槽',[['pearl','珍珠','#3a1e0c'],['pudding','布丁','#e8a83c'],['taro','芋泥','#b89ad4'],['coconut','椰果','#fff6e6']]],
+           ['茶桶與鮮奶',[['blacktea','紅茶','#8a3a14'],['greentea','綠茶','#7a9a3c'],['milk','鮮奶','#fff8ea'],['matcha','抹茶粉','#4e7a2e']]],
+           ['糖漿架',[['brownsugar','黑糖漿','#4a2410'],['vanilla','香草糖漿','#e8d8a0'],['hazelnut','榛果糖漿','#a86a3a'],['honey','蜂蜜','#e8b83c']]],
+           ['冰槽與鮮果',[['ice','冰塊','#cfeaf8'],['lemon','檸檬片','#f2d94c']]]]},
+ {id:'coffee',name:'咖啡機',sub:'濃縮・奶泡',desc:'濃縮、熱牛奶、奶泡都在咖啡機。客製加熱的飲料也來這裡用蒸氣加熱。',
+  shelves:[['咖啡機',[['espresso','濃縮咖啡','#2e1608'],['hotmilk','熱牛奶','#fff2dc'],['foam','奶泡','#ffffff'],['steam','蒸氣加熱','#cfeaf8']]],
+           ['淋醬',[['caramel','焦糖醬','#c97a24'],['choc','巧克力醬','#4a2410'],['cream','鮮奶油','#fff8ea']]]]},
+ {id:'dessert',name:'甜品',sub:'布丁・蛋糕',desc:'甜品在這裡組裝，配飲料一起出最受歡迎。',
+  shelves:[['甜品櫃',[['flan','焦糖布丁','#e8a83c'],['mascarpone','馬斯卡彭','#fff2dc'],['coffeesoak','咖啡液','#3a1e0c'],['jelly','仙草凍','#241610']]],
+           ['裝飾',[['cream2','鮮奶油','#fff8ea'],['berry','草莓','#e85a7a'],['mint','薄荷葉','#4e9a5a']]]]},
+ {id:'serve',name:'出單',sub:'封膜・裝袋',desc:'做好的杯子最後來出單封膜或放托盤，整單完成店員會自動裝袋出餐。',
+  shelves:[['出餐台',[['seal','封膜','#7fc4e8'],['lid','杯蓋','#e8e0d0'],['tray','托盤','#a86a3a'],['bag','紙袋','#d9b88a']]]]}];
+var BT_ING={};BT_ST.forEach(function(st){st.shelves.forEach(function(sh){
+ sh[1].forEach(function(g){BT_ING[st.id+':'+g[0]]={name:g[1],col:g[2],station:st.id};});});});
+function btStName(id){for(var i=0;i<BT_ST.length;i++)if(BT_ST[i].id===id)return BT_ST[i].name;return id;}
+/* 配方:[工作站,原料] 依序;最後一步出單依訂單類型自動加(外帶/自取封膜、內用托盤,麵包用紙袋/托盤) */
+var BT_MENU=[
+ {id:'pearltea',name:'珍珠鮮奶茶',price:65,cat:'tea',col:'#c98a4e',steps:[['cold','pearl'],['cold','milk'],['cold','blacktea']]},
+ {id:'puddingtea',name:'布丁奶茶',price:70,cat:'tea',col:'#d9a85c',steps:[['cold','pudding'],['cold','blacktea'],['cold','milk']]},
+ {id:'brownsugar',name:'黑糖珍珠鮮奶',price:75,cat:'tea',col:'#a86a3a',steps:[['cold','pearl'],['cold','brownsugar'],['cold','milk']]},
+ {id:'matcha',name:'抹茶拿鐵',price:80,cat:'tea',col:'#7a9a4e',steps:[['cold','matcha'],['cold','milk'],['cold','ice']]},
+ {id:'lemongreen',name:'蜂蜜檸檬綠茶',price:60,cat:'tea',col:'#c9c94e',steps:[['cold','greentea'],['cold','lemon'],['cold','honey'],['cold','ice']]},
+ {id:'taro',name:'芋泥鮮奶',price:75,cat:'tea',col:'#b89ad4',steps:[['cold','taro'],['cold','milk'],['cold','coconut']]},
+ {id:'cappuccino',name:'卡布奇諾',price:85,cat:'coffee',col:'#a86a3a',steps:[['coffee','espresso'],['coffee','hotmilk'],['coffee','foam'],['front','cocoa']]},
+ {id:'latte',name:'拿鐵',price:80,cat:'coffee',col:'#c9a06a',steps:[['coffee','espresso'],['coffee','hotmilk'],['coffee','foam']]},
+ {id:'doublewhite',name:'雙份濃縮白咖啡',price:95,cat:'coffee',col:'#8a5a2e',steps:[['coffee','espresso'],['coffee','espresso'],['coffee','hotmilk']]},
+ {id:'macchiato',name:'焦糖瑪奇朵',price:90,cat:'coffee',col:'#d9a85c',steps:[['cold','vanilla'],['coffee','hotmilk'],['coffee','espresso'],['coffee','caramel']]},
+ {id:'mocha',name:'摩卡',price:90,cat:'coffee',col:'#6a3a1e',steps:[['coffee','choc'],['coffee','espresso'],['coffee','hotmilk'],['coffee','foam']]},
+ {id:'hazellatte',name:'榛果拿鐵',price:90,cat:'coffee',col:'#b07a42',steps:[['cold','hazelnut'],['coffee','espresso'],['coffee','hotmilk']]},
+ {id:'flan',name:'焦糖布丁杯',price:55,cat:'dessert',col:'#e8a83c',steps:[['dessert','flan'],['dessert','cream2'],['dessert','mint']]},
+ {id:'tiramisu',name:'提拉米蘇',price:85,cat:'dessert',col:'#8a5a3a',steps:[['dessert','coffeesoak'],['dessert','mascarpone'],['front','cocoa']]},
+ {id:'jellycup',name:'草莓仙草凍',price:60,cat:'dessert',col:'#5a2e3a',steps:[['dessert','jelly'],['dessert','berry'],['cold','honey']]},
+ {id:'croissant',name:'可頌',price:45,cat:'bread',col:'#e0a34e',steps:[['front','croissant']]},
+ {id:'pineapple',name:'菠蘿麵包',price:40,cat:'bread',col:'#d98a3c',steps:[['front','pineapple']]},
+ {id:'toast',name:'奶油吐司',price:50,cat:'bread',col:'#f0d9a0',steps:[['front','toast']]}];
+var BT_TASKS=[
+ {type:'coffee',need:6,station:'coffee',label:'完成 6 杯咖啡類飲品',reward:120},
+ {type:'bread',need:5,station:'front',label:'賣出 5 個麵包',reward:100},
+ {type:'tea',need:6,station:'cold',label:'完成 6 杯茶飲',reward:120},
+ {type:'takeaway',need:4,station:'serve',label:'完成 4 張外帶訂單',reward:130},
+ {type:'dessert',need:4,station:'dessert',label:'完成 4 份甜品',reward:110},
+ {type:'clean',need:3,station:'cold',label:'連續 3 杯不加錯原料',reward:150}];
+var BT_TYPES=[['takeaway','外帶'],['dinein','內用'],['pickup','自取']];
+var BT_KEY='baconBetaV1',btSave={day:1,xp:0,best:0};
+try{var _bs=JSON.parse(localStorage.getItem(BT_KEY)||'null');
+ if(_bs&&_bs.day)btSave={day:Math.max(1,_bs.day|0),xp:Math.max(0,+_bs.xp||0),best:Math.max(0,+_bs.best||0)};}catch(e){}
+function btPersist(){try{localStorage.setItem(BT_KEY,JSON.stringify(btSave));}catch(e){}}
+function btLevel(){return Math.floor(Math.sqrt(btSave.xp/120))+1;}
+var B=null,btTimer=null,btSeq=1;
+function btEl(id){return document.getElementById(id);}
+function btBuild(){
+ if(btEl('beta'))return;
+ var d=document.createElement('div');d.id='beta';d.setAttribute('role','dialog');
+ d.setAttribute('aria-label','新玩法試玩');
+ var stations=BT_ST.map(function(st){
+  var shelves=st.shelves.map(function(sh){
+   return '<div class="btShelf"><h3>'+sh[0]+'</h3><div class="btIngs">'+
+    sh[1].map(function(g){return '<button class="btIng" data-bt-ing="'+g[0]+
+     '" data-bt-st="'+st.id+'"><span class="btJar" style="background:'+g[2]+
+     '"></span>'+g[1]+'</button>';}).join('')+'</div></div>';}).join('');
+  var extra=st.id==='serve'?'<div class="btShelf"><div class="btClerk" id="btClerk">'+
+   '<div class="btClerkFig"><div class="hd"></div><div class="bd"></div></div>'+
+   '<div><b id="btClerkMsg" style="font-size:16px">店員待命中，整單做完我自動裝袋出餐。</b>'+
+   '<div class="btServeList" id="btServeList"></div></div></div></div>':'';
+  return '<section class="btStation btSt'+st.id.charAt(0).toUpperCase()+st.id.slice(1)+
+   '"><h2>'+st.name+'</h2><div class="btDesc">'+st.desc+'</div>'+extra+shelves+'</section>';}).join('');
+ d.innerHTML=
+  '<div id="btTop"><span class="btPill" id="btDay">第 1 天 · Lv.1</span>'+
+  '<span class="btPill" id="btClock">營業 2:30</span>'+
+  '<span class="btPill" id="btRev">今日營業額 <b>$0</b></span>'+
+  '<span class="btPill" id="btGoal">完成 0 單</span>'+
+  '<button id="btExit">離開試玩</button></div>'+
+  '<button id="btTask"></button>'+
+  '<div id="btBody"><div id="btQueue"></div><div id="btStage">'+
+  '<div id="btView"><div id="btTrack">'+stations+'</div><div id="btCard"></div></div>'+
+  '<div id="btHint"></div><div id="btCups"></div></div></div>'+
+  '<div id="btTabs">'+BT_ST.map(function(st,i){
+   return '<button class="btTab" data-bt-tab="'+i+'">'+st.name+'<small>'+st.sub+'</small></button>';}).join('')+'</div>';
+ document.body.appendChild(d);
+ btEl('btExit').onclick=function(){audio();btClose();};
+ btEl('btTask').onclick=function(){if(!B)return;audio();btGoStation(B.task.station);};
+ d.addEventListener('click',function(e){
+  var tab=e.target.closest('[data-bt-tab]');
+  if(tab){audio();btGoStation(BT_ST[+tab.dataset.btTab].id);return;}
+  var ing=e.target.closest('[data-bt-ing]');
+  if(ing){audio();btAddIng(ing.dataset.btSt,ing.dataset.btIng);return;}
+  var item=e.target.closest('[data-bt-item]');
+  if(item){audio();btStartItem(+item.dataset.btOrder,+item.dataset.btItem);return;}
+  var cup=e.target.closest('[data-bt-cup]');
+  if(cup){audio();B.sel=+cup.dataset.btCup;btRender();return;}
+  var go=e.target.closest('[data-bt-go]');
+  if(go){audio();btGoStation(go.dataset.btGo);return;}
+  var act=e.target.closest('[data-bt-act]');
+  if(act){audio();btCardAct(act.dataset.btAct);}});}
+function btNewDay(){
+ var task=BT_TASKS[(btSave.day-1)%BT_TASKS.length];
+ B={day:btSave.day,station:'front',orders:[],cups:[],sel:null,rev:0,doneOrders:0,
+  expired:0,mistakes:0,cleanStreak:0,timeLeft:150,spawnIn:0,running:false,over:false,
+  orderNo:0,task:{type:task.type,need:task.need,station:task.station,label:task.label,
+   reward:task.reward,got:0,done:false},
+  clerk:{busyUntil:0,orderId:null}};
+ btSpawnOrder();btSpawnOrder();btSpawnOrder();}
+function btPickMenu(){
+ var pool=BT_MENU.slice();
+ if(B.task.type==='bread'&&Math.random()<.45)
+  pool=BT_MENU.filter(function(m){return m.cat==='bread';});
+ else if(B.task.type==='coffee'&&Math.random()<.4)
+  pool=BT_MENU.filter(function(m){return m.cat==='coffee';});
+ else if(B.task.type==='dessert'&&Math.random()<.4)
+  pool=BT_MENU.filter(function(m){return m.cat==='dessert';});
+ else if(B.task.type==='tea'&&Math.random()<.4)
+  pool=BT_MENU.filter(function(m){return m.cat==='tea';});
+ return pool[Math.floor(Math.random()*pool.length)];}
+function btMakeItem(menu,type){
+ var steps=menu.steps.map(function(s){return {st:s[0],ing:s[1],
+  label:BT_ING[s[0]+':'+s[1]].name};});
+ var custom='';
+ var hasIce=steps.some(function(s){return s.ing==='ice';});
+ var r=Math.random();
+ if(menu.cat==='tea'||menu.cat==='coffee'){
+  if(hasIce&&r<.3){custom='少冰';
+   steps.forEach(function(s){if(s.ing==='ice')s.label='冰塊（少冰）';});}
+  else if(hasIce&&r<.45){custom='去冰';
+   steps=steps.filter(function(s){return s.ing!=='ice';});}
+  else if(!hasIce&&r<.28){custom='加熱';
+   steps.push({st:'coffee',ing:'steam',label:'蒸氣加熱'});}
+  else if(r<.42&&menu.cat==='tea'&&!steps.some(function(s){return s.ing==='pearl';})){
+   custom='加珍珠';steps.splice(1,0,{st:'cold',ing:'pearl',label:'珍珠'});}
+  else if(r<.52&&menu.cat==='coffee'){custom='加鮮奶油';
+   steps.push({st:'coffee',ing:'cream',label:'鮮奶油'});}}
+ if(menu.cat==='bread')
+  steps.push(type==='dinein'?{st:'serve',ing:'tray',label:'放托盤'}:
+   {st:'serve',ing:'bag',label:'裝紙袋'});
+ else if(menu.cat==='dessert')
+  steps.push({st:'serve',ing:'tray',label:'放托盤'});
+ else
+  steps.push(type==='dinein'?{st:'serve',ing:'tray',label:'放托盤'}:
+   {st:'serve',ing:'seal',label:'封膜'});
+ return {menu:menu,custom:custom,steps:steps,at:0,state:'wait',cupId:null};}
+function btSpawnOrder(){
+ if(B.orders.length>=5)return;
+ var type=BT_TYPES[Math.floor(Math.random()*BT_TYPES.length)];
+ if(B.task.type==='takeaway'&&Math.random()<.5)type=BT_TYPES[0];
+ var n=1+(Math.random()<.55?1:0)+(Math.random()<.25?1:0);
+ var items=[];for(var i=0;i<n;i++)items.push(btMakeItem(btPickMenu(),type[0]));
+ var pat=Math.max(70,125-B.day*3)+n*18;
+ B.orders.push({id:btSeq++,no:++B.orderNo,type:type[0],typeName:type[1],items:items,
+  patience:pat,patienceMax:pat,ready:false});
+ playSnd('bell',.3,.2,1.15);}
+function btOrder(id){for(var i=0;i<B.orders.length;i++)if(B.orders[i].id===id)return B.orders[i];return null;}
+function btCup(id){for(var i=0;i<B.cups.length;i++)if(B.cups[i].id===id)return B.cups[i];return null;}
+function btSelCup(){var c=btCup(B.sel);
+ if(c&&c.item.state==='making')return c;
+ for(var i=0;i<B.cups.length;i++)if(B.cups[i].item.state==='making'){B.sel=B.cups[i].id;return B.cups[i];}
+ return null;}
+function btStartItem(orderId,idx){
+ if(!B||B.over)return;
+ var o=btOrder(orderId);if(!o)return;var it=o.items[idx];if(!it)return;
+ if(it.state==='done'){btHint('這份已經做好了，等整單完成店員就裝袋出餐。');return;}
+ if(it.state==='making'){B.sel=it.cupId;btRender();return;}
+ var making=B.cups.filter(function(c){return c.item.state==='making';}).length;
+ if(making>=4){btHint('檯面最多同時做 4 杯，先把手邊的做完一杯。',true);return;}
+ var cup={id:btSeq++,order:o,item:it};it.state='making';it.cupId=cup.id;
+ B.cups.push(cup);B.sel=cup.id;
+ var nx=it.steps[it.at];
+ btHint('開始做「'+it.menu.name+'」'+(it.custom?'（'+it.custom+'）':'')+
+  '，下一步去'+btStName(nx.st)+'加'+nx.label+'。',false,nx.st);
+ btRender();}
+function btAddIng(st,ing){
+ if(!B||B.over||!B.running)return;
+ var cup=btSelCup();
+ if(!cup){btHint('先點左邊訂單的品項開始做，或點一杯正在做的飲料。',true);return;}
+ var it=cup.item,nx=it.steps[it.at];
+ if(!nx)return;
+ if(nx.st!==st||nx.ing!==ing){
+  B.mistakes++;B.cleanStreak=0;
+  if(B.task.type==='clean'&&!B.task.done)B.task.got=0;
+  var el=document.querySelector('[data-bt-cup="'+cup.id+'"]');
+  if(el){el.classList.remove('shake');void el.offsetWidth;el.classList.add('shake');}
+  btHint('加錯了！「'+it.menu.name+'」下一步要的是「'+nx.label+'」，在'+
+   btStName(nx.st)+'。',true,nx.st);
+  playSnd('lidpop',.35,0,.7);btRenderTask();return;}
+ it.at++;
+ if(ing==='ice')playSnd('icedrop',.5,-.2,1);
+ else if(ing==='seal'||ing==='lid')playSnd('lidpop',.5,.2,1);
+ else if(ing==='steam')playSnd('steam',.45,.3,1);
+ else if(it.menu.cat==='bread')playSnd('drawer',.35,-.2,1);
+ else playSnd('pour',.38,-.15,1);
+ if(it.at>=it.steps.length){
+  it.state='done';B.cleanStreak++;
+  btTaskProgress('clean',B.cleanStreak,true);
+  btTaskProgress(it.menu.cat,1);
+  btHint('「'+it.menu.name+'」完成了，放到出餐台。'+
+   (cup.order.items.every(function(x){return x.state==='done';})?
+    '整單做完，店員裝袋中。':'繼續做這張單的其他品項。'));
+  playSnd('bell',.4,.1,1.05);
+  btCheckReady(cup.order);
+ }else{
+  var nn=it.steps[it.at];
+  btHint('好，下一步：去'+btStName(nn.st)+'加'+nn.label+'。',false,
+   nn.st!==B.station?nn.st:null);}
+ btRender();}
+function btCheckReady(o){
+ if(o.ready)return;
+ if(!o.items.every(function(x){return x.state==='done';}))return;
+ o.ready=true;
+ if(!B.clerk.orderId)btClerkBag(o);}
+function btClerkBag(o){
+ B.clerk.orderId=o.id;B.clerk.busyUntil=Date.now()+1700;
+ var msg=btEl('btClerkMsg');
+ if(msg)msg.textContent='店員裝袋中：第 '+o.no+' 號單（'+o.typeName+'）…';}
+function btFinishOrder(o){
+ var frac=Math.max(0,o.patience/o.patienceMax);
+ var base=o.items.reduce(function(a,x){return a+x.menu.price;},0);
+ var tip=Math.round(base*.25*frac);
+ var total=base+tip;B.rev+=total;B.doneOrders++;
+ btSave.xp+=Math.round(total/8);btPersist();
+ if(o.type==='takeaway')btTaskProgress('takeaway',1);
+ B.cups=B.cups.filter(function(c){return c.order!==o;});
+ B.orders=B.orders.filter(function(x){return x!==o;});
+ B.clerk.orderId=null;
+ var msg=btEl('btClerkMsg');
+ if(msg)msg.textContent='第 '+o.no+' 號單出餐完成，營業額 +$'+total+
+  (tip?'（含小費 $'+tip+'）':'')+'。';
+ playSnd('coins',.5,.25,1);playSnd('bell',.35,.15,1.2);
+ btCoinFly(total);
+ var next=B.orders.filter(function(x){return x.ready;})[0];
+ if(next)btClerkBag(next);
+ btRender();}
+function btExpireOrder(o){
+ B.expired++;B.cleanStreak=0;
+ if(B.task.type==='clean'&&!B.task.done)B.task.got=0;
+ B.cups=B.cups.filter(function(c){return c.order!==o;});
+ B.orders=B.orders.filter(function(x){return x!==o;});
+ if(B.clerk.orderId===o.id)B.clerk.orderId=null;
+ btHint('第 '+o.no+' 號單等太久，客人先離開了。先做耐心快沒的單。',true);
+ playSnd('lidpop',.4,0,.6);btRender();}
+function btTaskProgress(type,n,absolute){
+ var t=B.task;if(t.done||t.type!==type)return;
+ t.got=absolute?n:t.got+n;
+ if(t.got>=t.need){t.done=true;
+  if(typeof addCoins==='function')addCoins(t.reward);
+  if(typeof refreshHUD==='function')refreshHUD();
+  btHint('每日任務完成：'+t.label+'，獎勵金幣 +'+t.reward+' 已入帳。');
+  playSnd('coins',.55,.2,1);playSnd('bell',.45,0,1.25);}
+ btRenderTask();}
+function btCoinFly(total){
+ var rev=btEl('btRev'),clerk=btEl('btCups');if(!rev)return;
+ var r1=rev.getBoundingClientRect();
+ var sx=innerWidth/2,sy=innerHeight*.55;
+ if(clerk){var r2=clerk.getBoundingClientRect();sx=r2.left+r2.width/2;sy=r2.top+20;}
+ for(var i=0;i<7;i++){(function(i){
+  var c=document.createElement('div');c.className='btCoin';
+  c.style.left=(sx-8+(i-3)*7)+'px';c.style.top=sy+'px';
+  document.body.appendChild(c);
+  requestAnimationFrame(function(){requestAnimationFrame(function(){
+   c.style.transform='translate('+(r1.left+r1.width/2-sx)+'px,'+
+    (r1.top+r1.height/2-sy)+'px) scale(.55)';c.style.opacity='.15';});});
+  setTimeout(function(){c.remove();},850);})(i);}}
+function btGoStation(id){
+ if(!B)return;B.station=id;
+ var idx=0;BT_ST.forEach(function(st,i){if(st.id===id)idx=i;});
+ var track=btEl('btTrack');if(track)track.style.transform='translateX(-'+(idx*100)+'%)';
+ btRenderTabs();btMarkNeed();}
+function btHint(txt,bad,goSt){
+ var h=btEl('btHint');if(!h)return;
+ h.className=bad?'bad':'';h.id='btHint';
+ h.innerHTML='<span>'+txt+'</span>'+(goSt&&goSt!==B.station?
+  '<button data-bt-go="'+goSt+'">去'+btStName(goSt)+'</button>':'');}
+function btRenderTabs(){
+ var need={};
+ B.cups.forEach(function(c){if(c.item.state==='making'){
+  var nx=c.item.steps[c.item.at];if(nx)need[nx.st]=(need[nx.st]||0)+1;}});
+ document.querySelectorAll('[data-bt-tab]').forEach(function(tab,i){
+  var st=BT_ST[i];tab.classList.toggle('on',B.station===st.id);
+  var old=tab.querySelector('.btBadge');if(old)old.remove();
+  if(need[st.id]){var b=document.createElement('span');b.className='btBadge';
+   b.textContent=need[st.id];tab.appendChild(b);}});}
+function btMarkNeed(){
+ var cup=btSelCup(),nx=cup?cup.item.steps[cup.item.at]:null;
+ document.querySelectorAll('[data-bt-ing]').forEach(function(el){
+  el.classList.toggle('need',!!nx&&el.dataset.btSt===nx.st&&
+   el.dataset.btIng===nx.ing&&B.station===nx.st);});}
+function btRenderTask(){
+ var t=B.task,el=btEl('btTask');if(!el)return;
+ el.className=t.done?'done':'';
+ el.innerHTML=(t.done?'每日任務已完成':'每日任務：'+t.label)+
+  '（'+Math.min(t.got,t.need)+'/'+t.need+'）'+
+  '<small>'+(t.done?'獎勵金幣 +'+t.reward+' 已入帳，明天換新任務':
+   '點這裡去'+btStName(t.station)+'・完成獎勵金幣 +'+t.reward)+'</small>';}
+function btRenderTop(){
+ btEl('btDay').textContent='第 '+B.day+' 天 · Lv.'+btLevel();
+ var m=Math.floor(Math.max(0,B.timeLeft)/60),sec=Math.floor(Math.max(0,B.timeLeft)%60);
+ var clock=btEl('btClock');
+ clock.textContent='營業 '+m+':'+(sec<10?'0':'')+sec;
+ clock.classList.toggle('urgent',B.timeLeft<=30&&B.running);
+ btEl('btRev').innerHTML='今日營業額 <b>$'+B.rev+'</b>';
+ btEl('btGoal').textContent='完成 '+B.doneOrders+' 單'+
+  (B.expired?'・離開 '+B.expired+' 單':'');}
+function btRenderQueue(){
+ var q=btEl('btQueue');if(!q)return;
+ if(!B.orders.length){q.innerHTML='<div class="btCupEmpty">暫時沒有訂單，<br>客人馬上就到。</div>';return;}
+ q.innerHTML=B.orders.map(function(o){
+  var frac=Math.max(0,o.patience/o.patienceMax);
+  var items=o.items.map(function(it,i){
+   var st=it.state==='done'?'完成 ✓':it.state==='making'?
+    '製作中 '+it.at+'/'+it.steps.length:'點我開始做';
+   return '<button class="btItem '+it.state+'" data-bt-order="'+o.id+
+    '" data-bt-item="'+i+'"><span>'+it.menu.name+'</span>'+
+    (it.custom?'<span class="btCust">'+it.custom+'</span>':'')+
+    '<span class="btSt">'+st+'</span></button>';}).join('');
+  return '<div class="btTicket '+o.type+(o.ready?' ready':'')+'">'+
+   '<div class="btTkHead"><span>第 '+o.no+' 號單</span>'+
+   '<span class="btTkType">'+o.typeName+'</span></div>'+
+   '<div class="btPat'+(frac<.3?' low':'')+'"><i style="width:'+
+   Math.round(frac*100)+'%"></i></div>'+items+'</div>';}).join('');}
+function btRenderCups(){
+ var wrap=btEl('btCups');if(!wrap)return;
+ var sel=btSelCup();
+ if(!B.cups.length){wrap.innerHTML='<div class="btCupEmpty">檯面空空的。點左邊訂單的品項開始做，'+
+  '最多同時做 4 杯，來回切工作站加料。</div>';return;}
+ wrap.innerHTML=B.cups.map(function(c){
+  var it=c.item,done=it.state==='done';
+  var steps=it.steps.map(function(s,i){
+   var cls=i<it.at?'ok':i===it.at?'now':'wait';
+   var mark=i<it.at?'✓ ':i===it.at?'→ ':'・';
+   return '<div class="'+cls+'">'+mark+s.label+'</div>';}).join('');
+  var fill=Math.round(it.at/it.steps.length*88);
+  return '<button class="btCup'+(sel&&sel.id===c.id?' sel':'')+(done?' done':'')+
+   '" data-bt-cup="'+c.id+'"><span class="btProg">'+it.at+'/'+it.steps.length+'</span>'+
+   '<div class="btCupName">'+it.menu.name+(it.custom?'（'+it.custom+'）':'')+'</div>'+
+   '<div class="btCupBody"><div class="btGlass"><i style="height:'+fill+'%;background:'+
+   it.menu.col+'"></i></div><div class="btSteps">'+steps+'</div></div></button>';}).join('');}
+function btRenderServe(){
+ var list=btEl('btServeList');if(!list)return;
+ var done=B.cups.filter(function(c){return c.item.state==='done';});
+ list.innerHTML=done.length?done.map(function(c){
+  return '<span class="btServeChip">'+c.item.menu.name+' ✓</span>';}).join(''):
+  '<span class="btServeChip">出餐台還沒有完成的杯子</span>';
+ var clerk=btEl('btClerk');
+ if(clerk)clerk.classList.toggle('bagging',!!B.clerk.orderId);}
+function btRender(){if(!B)return;btRenderTop();btRenderTask();btRenderQueue();
+ btRenderCups();btRenderServe();btRenderTabs();btMarkNeed();}
+function btTick(){
+ if(!B||!btEl('beta').classList.contains('show'))return;
+ if(!isAdmin){btClose();return;}
+ if(!B.running||B.over)return;
+ B.timeLeft-=.25;
+ B.spawnIn-=.25;
+ if(B.spawnIn<=0){btSpawnOrder();
+  B.spawnIn=Math.max(9,20-B.day)+Math.random()*7;}
+ var expired=[];
+ B.orders.forEach(function(o){if(!o.ready){o.patience-=.25;
+  if(o.patience<=0)expired.push(o);}});
+ expired.forEach(btExpireOrder);
+ if(B.clerk.orderId&&Date.now()>=B.clerk.busyUntil){
+  var o=btOrder(B.clerk.orderId);if(o)btFinishOrder(o);else B.clerk.orderId=null;}
+ if(B.timeLeft<=0){B.timeLeft=0;btDayEnd();}
+ btRenderTop();btRenderQueue();btRenderServe();}
+function btDayEnd(){
+ B.over=true;B.running=false;
+ btSave.best=Math.max(btSave.best,B.rev);btPersist();
+ var stars=B.doneOrders>=8&&B.expired===0?3:B.doneOrders>=5?2:B.doneOrders>=2?1:0;
+ var card=btEl('btCard');
+ card.innerHTML='<div class="btCardBox"><h2>第 '+B.day+' 天打烊</h2>'+
+  '<div class="btStars">'+'★★★'.slice(0,stars)+'☆☆☆'.slice(0,3-stars)+'</div>'+
+  '<p>今日營業額 <b style="color:#ffd166">$'+B.rev+'</b>・完成 '+B.doneOrders+' 單'+
+  (B.expired?'・'+B.expired+' 單等太久離開':'・沒有客人等到離開')+'<br>'+
+  '加錯原料 '+B.mistakes+' 次・每日任務'+(B.task.done?'已完成':'未完成')+
+  '<br>店長 Lv.'+btLevel()+'・單日最佳營業額 $'+btSave.best+'</p>'+
+  '<div class="btCardBtns"><button data-bt-act="next">開始第 '+(B.day+1)+' 天</button>'+
+  '<button class="sub" data-bt-act="exit">回主選單</button></div></div>';
+ card.classList.add('show');
+ playSnd('bell',.5,0,1.1);btRender();}
+function btCardAct(act){
+ var card=btEl('btCard');
+ if(act==='start'){card.classList.remove('show');B.running=true;
+  btHint('開店了！點左邊訂單的品項開始做，照杯上標籤切工作站加料。');btRender();}
+ else if(act==='next'){btSave.day=B.day+1;btPersist();
+  card.classList.remove('show');btNewDay();B.running=true;btGoStation('front');
+  btHint('第 '+B.day+' 天開店，客人耐心變短了，手腳快一點。');btRender();}
+ else if(act==='exit'){btClose();}}
+function btOpen(){
+ if(!isAdmin){floatText('新玩法試玩只有管理員能進',50,26,24,'#ff9d8a');return;}
+ btBuild();btNewDay();
+ btEl('beta').classList.add('show');
+ if(typeof state!=='undefined')state.paused=true;
+ btGoStation('front');
+ var card=btEl('btCard');
+ card.innerHTML='<div class="btCardBox"><h2>新玩法試玩</h2>'+
+  '<p>限時營業，多張訂單同時進來。點左邊品項開始做，'+
+  '最多同時做 4 杯；照杯上標籤的順序，點底部切換前台、冷飲台、'+
+  '咖啡機、甜品、出單加料。加錯會提醒你要去哪一站拿什麼。'+
+  '整單做完店員自動裝袋出餐，耐心剩越多小費越多。</p>'+
+  '<p>第 '+B.day+' 天・店長 Lv.'+btLevel()+'・今日任務：'+B.task.label+'</p>'+
+  '<div class="btCardBtns"><button data-bt-act="start">開始營業</button>'+
+  '<button class="sub" data-bt-act="exit">先回主選單</button></div></div>';
+ card.classList.add('show');
+ btHint('準備開店，先看左邊訂單和今日任務。');
+ btRender();
+ if(btTimer)clearInterval(btTimer);
+ btTimer=setInterval(btTick,250);}
+function btClose(){
+ var el=btEl('beta');if(el)el.classList.remove('show');
+ if(btTimer){clearInterval(btTimer);btTimer=null;}
+ B=null;
+ if(typeof syncPause==='function')syncPause();
+ if(typeof showMenu==='function')showMenu();}
+var btnBeta=btEl('btnBeta');
+if(btnBeta)btnBeta.onclick=function(){audio();btOpen();};
+setInterval(function(){var b=btEl('btnBeta');
+ if(b)b.classList.toggle('show',!!isAdmin);},700);
+addEventListener('keydown',function(e){
+ if(e.code==='Escape'&&btEl('beta')&&btEl('beta').classList.contains('show'))
+  btClose();});
+})();
 
 animate();
 })();
