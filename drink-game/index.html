@@ -603,6 +603,83 @@ body.order-collapsed #order{padding:7px 10px}
 .saveSteps{background:rgba(255,243,223,.06);border:1px solid rgba(255,243,223,.16);
  border-radius:14px;padding:11px 15px;line-height:1.75;font-weight:700}
 #btnBoard small{display:block;font-size:11.5px;font-weight:800;opacity:.85;margin-top:2px}
+
+/* ===== 即時聊天室:佔操作欄的位置,杯子完整露出 ===== */
+#btnChat{background:#2e7d6b;color:#eafff6;border-color:#8fd8c2}
+#btnChat small{display:block;font-size:11.5px;font-weight:800;opacity:.85;margin-top:2px}
+#hudChat{position:relative}
+.chatBadge{display:none;position:absolute;top:-7px;right:-7px;min-width:20px;height:20px;
+ padding:0 5px;border-radius:999px;background:#d93a5c;color:#fff;font-size:11.5px;
+ font-weight:900;line-height:20px;text-align:center;box-shadow:0 3px 9px rgba(0,0,0,.45)}
+.chatBadge.show{display:block}
+#chatPanel{position:fixed;z-index:48;display:none;flex-direction:column;
+ background:rgba(27,19,13,.97);border:1.5px solid rgba(255,209,102,.6);
+ border-radius:20px;box-shadow:0 22px 60px rgba(0,0,0,.65);overflow:hidden}
+#chatPanel.show{display:flex}
+@media (min-aspect-ratio:1/1){
+ #chatPanel{right:10px;top:10px;bottom:10px;width:clamp(308px,32vw,384px)}}
+@media (max-aspect-ratio:999/1000){
+ #chatPanel{left:8px;right:8px;max-width:640px;margin:0 auto;
+  bottom:calc(8px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+  height:min(356px,40dvh)}}
+#chatHead{display:flex;align-items:center;gap:9px;padding:12px 14px 10px;
+ border-bottom:1px solid rgba(255,243,223,.14)}
+#chatHead h2{margin:0;font-size:19px;color:#ffd166;
+ font-family:ui-rounded,"PingFang TC","Microsoft JhengHei",sans-serif}
+#chatDot{width:10px;height:10px;border-radius:50%;background:#8a7a5f;flex:0 0 auto}
+#chatDot.on{background:#37e08a;box-shadow:0 0 9px rgba(55,224,138,.8)}
+#chatState{font-size:12px;font-weight:800;opacity:.85}
+#chatClose{margin-left:auto;min-height:38px;padding:5px 15px;border-radius:999px}
+#chatList{flex:1;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;
+ overscroll-behavior:contain;padding:12px 12px 6px;user-select:text;-webkit-user-select:text;
+ scrollbar-width:thin;scrollbar-color:rgba(232,180,90,.45) transparent}
+#chatList::-webkit-scrollbar{width:5px}
+#chatList::-webkit-scrollbar-thumb{background:rgba(232,180,90,.45);border-radius:99px}
+.chatEmpty{text-align:center;opacity:.8;font-weight:700;line-height:1.7;padding:26px 10px}
+.chatSys{text-align:center;margin:9px 0}
+.chatSys span{display:inline-block;background:rgba(255,243,223,.1);
+ border:1px solid rgba(255,243,223,.18);color:#ffe9c9;border-radius:999px;
+ padding:3px 13px;font-size:12px;font-weight:800}
+.chatMsg{display:flex;flex-direction:column;align-items:flex-start;margin:9px 0;max-width:88%}
+.chatMsg.me{align-items:flex-end;margin-left:auto}
+.chatMeta{font-size:11.5px;font-weight:800;opacity:.85;margin:0 4px 3px;
+ display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.chatMeta .chatName{color:#ffd166;font-size:12.5px}
+.chatMeta .chatAdmin{background:#8a2b2b;color:#ffe9e3;border-radius:999px;
+ padding:1px 8px;font-size:10.5px;font-weight:900}
+.chatBubble{background:rgba(255,243,223,.1);border:1px solid rgba(255,243,223,.16);
+ border-radius:16px 16px 16px 5px;padding:8px 12px;font-size:15px;line-height:1.55;
+ word-break:break-word;white-space:pre-wrap}
+.chatMsg.me .chatBubble{background:#2e7d6b;border-color:#8fd8c2;
+ border-radius:16px 16px 5px 16px;color:#eafff6}
+.chatAdmBtns{display:flex;gap:6px;margin:4px 2px 0}
+.chatAdmBtns button{min-height:32px;padding:3px 11px;font-size:12px;font-weight:900;
+ border-radius:999px}
+#chatFoot{border-top:1px solid rgba(255,243,223,.14);padding:10px 12px
+ calc(10px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+@media (min-aspect-ratio:1/1){#chatFoot{padding-bottom:12px}}
+#chatWho{font-size:12px;font-weight:800;opacity:.88;margin-bottom:7px;line-height:1.5}
+#chatWho b{color:#ffd166}
+#chatRow{display:flex;gap:8px}
+#chatInput{flex:1;min-width:0;font:inherit;font-size:15.5px;font-weight:600;
+ color:var(--cream);background:rgba(255,243,223,.08);
+ border:1px solid rgba(255,209,102,.5);border-radius:13px;padding:11px 13px;
+ user-select:text;-webkit-user-select:text}
+#chatInput:disabled{opacity:.5}
+#chatSend{flex:0 0 auto;font-weight:900;font-size:15.5px;padding:11px 19px;
+ border-radius:13px;background:#d99a35;color:#331c04;border-color:#ffe9b3}
+#chatSend:disabled{opacity:.5;cursor:not-allowed}
+#chatNickBox{display:none;background:rgba(255,209,102,.1);
+ border:1px solid rgba(255,209,102,.5);border-radius:14px;padding:11px 12px;margin-bottom:9px}
+#chatNickBox.show{display:block}
+#chatNickBox p{margin:0 0 8px;font-size:13.5px;font-weight:800;line-height:1.6}
+#chatNickRow{display:flex;gap:8px}
+#chatNickInput{flex:1;min-width:0;font:inherit;font-size:15px;font-weight:700;
+ color:var(--cream);background:rgba(255,243,223,.08);
+ border:1px solid rgba(255,209,102,.5);border-radius:12px;padding:10px 12px;
+ user-select:text;-webkit-user-select:text}
+#chatNickSave{flex:0 0 auto;font-weight:900;padding:10px 16px;border-radius:12px;
+ background:#d99a35;color:#331c04;border-color:#ffe9b3}
 </style>
 </head>
 <body>
@@ -736,6 +813,7 @@ body.order-collapsed #order{padding:7px 10px}
      <button id="btnDexMenu">飲料圖鑑</button>
      <button id="btnTut">新手教學</button>
      <button id="btnSet">設定・存檔</button>
+     <button id="btnChat" style="grid-column:1/-1">即時聊天室<small id="chatMode">跟其他店長即時聊天</small></button>
      <button id="btnBoard" style="grid-column:1/-1">排行榜<small id="boardMode">雲端排行</small></button>
      <button id="btnAdmin" style="grid-column:1/-1">管理面板<small>管理員專用</small></button>
     </div>
@@ -750,6 +828,22 @@ body.order-collapsed #order{padding:7px 10px}
   <p>如有誤會，請聯絡店長處理。</p>
   <div class="sheetBtns"><button id="banRecheck">重新檢查</button>
   <button id="banSwitch">換帳號登入</button></div>
+ </div>
+</div>
+<div id="chatPanel" role="dialog" aria-label="即時聊天室">
+ <div id="chatHead"><span id="chatDot"></span><h2>即時聊天室</h2>
+  <span id="chatState">連線中…</span><button id="chatClose">關閉</button></div>
+ <div id="chatList"><div class="chatEmpty">正在連上聊天室…</div></div>
+ <div id="chatFoot">
+  <div id="chatNickBox">
+   <p>先取個暱稱才能發言，大家會用這個名字看到你。也可以回主選單用 Google 登入，用 Google 名稱聊天。</p>
+   <div id="chatNickRow"><input id="chatNickInput" maxlength="16"
+    placeholder="取個暱稱" autocomplete="off"><button id="chatNickSave">儲存暱稱</button></div>
+  </div>
+  <div id="chatWho"></div>
+  <div id="chatRow"><input id="chatInput" maxlength="200"
+   placeholder="跟其他店長聊聊…" autocomplete="off" enterkeyhint="send">
+   <button id="chatSend">送出</button></div>
  </div>
 </div>
 <div id="sheet" role="dialog" aria-modal="true">
@@ -3169,7 +3263,8 @@ function dayTarget(){return Math.min(10,4+G.day);}
 function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;');}
 function syncPause(){
  state.paused=$('menu').classList.contains('show')||
-  $('sheet').classList.contains('show')||$('dexModal').classList.contains('show');}
+  $('sheet').classList.contains('show')||$('dexModal').classList.contains('show')||
+  $('chatPanel').classList.contains('show');}
 function floatText(txt,x,y,size,color){
  var el=document.createElement('div');el.className='floatTxt';el.textContent=txt;
  el.style.left=(x||50)+'%';el.style.top=(y||38)+'%';
@@ -3260,7 +3355,8 @@ setInterval(function(){
  var say=document.createElement('div');say.id='custSay';main.appendChild(say);
  var tag=document.createElement('div');tag.id='specialTag';main.appendChild(tag);
  var btns=document.createElement('div');btns.className='hudBtns';
- btns.innerHTML='<button id="hudMenu">選單</button><button id="hudShop">商店</button><button id="hudTasks">任務</button>';
+ btns.innerHTML='<button id="hudMenu">選單</button><button id="hudShop">商店</button><button id="hudTasks">任務</button>'+
+  '<button id="hudChat">聊天<span class="chatBadge" id="chatBadge"></span></button>';
  $('score').appendChild(btns);
  var ot=document.createElement('button');ot.id='orderToggle';ot.type='button';
  ot.textContent='收起';ot.setAttribute('aria-label','收起或展開訂單卡');
@@ -3679,6 +3775,7 @@ function setNickname(raw){
  saveLocalBoard();cloudDirty=true;
  if(fbReady())fbUpload(false);
  floatText('暱稱已儲存：'+name,50,26,24);beepSnd(1568,.14,.08);
+ if(typeof chatOnNameReady==='function')chatOnNameReady();
  return true;}
 function boardRow(){return {name:fbName()||'（未取暱稱）',coins:state.coins,cups:state.done,
  level:G.level,day:G.day,totalStars:G.totalStars,
@@ -3855,7 +3952,8 @@ function checkBan(){
  var r=banReason();isBanned=!!r;
  var ov=$('banOverlay');if(!ov)return;
  if(r){$('banReason').textContent=r;ov.classList.add('show');}
- else ov.classList.remove('show');}
+ else ov.classList.remove('show');
+ if(typeof chatRefreshWho==='function')chatRefreshWho();}
 function fetchMyIp(){
  var urls=['https://api.ipify.org?format=json',
   'https://api64.ipify.org?format=json'];
@@ -4051,6 +4149,272 @@ function admCleanupDefault(btn){
   return fbFetch('leaderboard/'+id,'DELETE');}))
   .then(function(){admDone('已清除 '+ids.length+' 筆預設名紀錄');})
   .catch(admFail);}
+/* ===== 即時聊天室:所有玩家即時同步,面板佔操作欄位置不擋杯 ===== */
+var chatMsgs={},chatOpen=false,chatUnread=0,chatES=null,chatLoaded=false,
+ chatAnnounced=false,chatLastSend=0,chatSending=false,chatPollTimer=null,
+ chatPruneAt=0,chatReconnectTimer=null;
+function chatName(){var n=nickName();if(n)return n;
+ var g=String(fbUserName||'').trim().slice(0,16);
+ return g===DEFAULT_NAME?'':g;}
+function chatFetch(path,method,body,query){
+ var ctl=window.AbortController?new AbortController():null;
+ var timer=ctl?setTimeout(function(){ctl.abort();},9000):null;
+ var qs=[];if(query)qs.push(query);
+ /* 管理員刪訊息帶上登入憑證,雲端規則收緊時也刪得掉 */
+ if(method==='DELETE'&&fbIdToken)
+  qs.push('auth='+encodeURIComponent(fbIdToken));
+ return fetch(fbBase()+'/'+path+'.json'+(qs.length?'?'+qs.join('&'):''),
+  {method:method||'GET',headers:{'Content-Type':'application/json'},
+  body:body===undefined?undefined:JSON.stringify(body),
+  signal:ctl?ctl.signal:undefined}).then(function(r){
+   if(timer)clearTimeout(timer);
+   if(!r.ok)throw new Error('HTTP '+r.status);
+   return r.json();});}
+function chatTime(at){var d=new Date(+at||Date.now()),now=new Date();
+ var hh=('0'+d.getHours()).slice(-2),mm=('0'+d.getMinutes()).slice(-2);
+ var sameDay=d.getFullYear()===now.getFullYear()&&
+  d.getMonth()===now.getMonth()&&d.getDate()===now.getDate();
+ return (sameDay?'':(d.getMonth()+1)+'/'+d.getDate()+' ')+hh+':'+mm;}
+function chatSetState(txt,on){var s=$('chatState'),dot=$('chatDot');
+ if(s)s.textContent=txt;if(dot)dot.classList.toggle('on',!!on);}
+function chatBadgeUpdate(){var b=$('chatBadge');
+ if(b){b.textContent=chatUnread>99?'99+':String(chatUnread);
+  b.classList.toggle('show',chatUnread>0);}
+ var cm=$('chatMode');
+ if(cm)cm.textContent=chatUnread>0?'有 '+chatUnread+' 則新訊息':'跟其他店長即時聊天';}
+function chatMsgHtml(key,m){
+ if(m.sys)return '<div class="chatSys"><span>'+esc(m.name||'店長')+' '+
+  esc(m.text||'進來了')+' · '+chatTime(m.at)+'</span></div>';
+ var me=m.pid&&m.pid===fbPlayerId();
+ var html='<div class="chatMsg'+(me?' me':'')+'"><div class="chatMeta">'+
+  '<span class="chatName">'+esc(m.name||'店長')+(me?'（你）':'')+'</span>'+
+  (m.admin?'<span class="chatAdmin">管理員</span>':'')+
+  '<span>'+chatTime(m.at)+'</span></div>'+
+  '<div class="chatBubble">'+esc(m.text||'')+'</div>';
+ if(isAdmin)html+='<div class="chatAdmBtns">'+
+  '<button class="btnDanger" data-chat-act="del" data-key="'+escAttr(key)+'">刪除訊息</button>'+
+  (!me&&!m.admin?'<button class="btnBan" data-chat-act="ban" data-key="'+
+   escAttr(key)+'">封鎖發言者</button>':'')+'</div>';
+ return html+'</div>';}
+function renderChat(forceBottom){
+ var list=$('chatList');if(!list)return;
+ var msgs=chatMsgs||{},keys=Object.keys(msgs).sort();
+ var nearBottom=list.scrollHeight-list.scrollTop-list.clientHeight<110;
+ if(!keys.length){
+  list.innerHTML='<div class="chatEmpty">'+
+   (chatLoaded?'聊天室還沒有訊息，來打聲招呼吧。':'正在連上聊天室…')+'</div>';
+  return;}
+ list.innerHTML=keys.map(function(k){return chatMsgHtml(k,msgs[k]||{});}).join('');
+ if(forceBottom||nearBottom)list.scrollTop=list.scrollHeight;}
+function chatCountNew(newMsgs){
+ /* 只算別人新發的一般訊息,系統訊息和自己的不算未讀 */
+ var mine=fbPlayerId(),added=0;
+ Object.keys(newMsgs).forEach(function(k){
+  var m=newMsgs[k]||{};
+  if(!chatMsgs[k]&&!m.sys&&m.pid!==mine)added++;});
+ if(added&&!chatOpen){chatUnread+=added;chatBadgeUpdate();}
+ if(added&&chatOpen&&AC){try{beepSnd(920,.05,.025);}catch(e){}}}
+function chatReplaceAll(data){
+ var next=data||{};
+ if(chatLoaded)chatCountNew(next);
+ chatMsgs=next;chatLoaded=true;renderChat(false);}
+function chatApplyPut(path,data){
+ var parts=String(path||'/').split('/').filter(function(s){return s;});
+ if(!parts.length){chatReplaceAll(data);return;}
+ var key=parts[0];
+ if(parts.length===1){
+  if(data===null||data===undefined){delete chatMsgs[key];}
+  else{var wrap={};wrap[key]=data;
+   if(chatLoaded)chatCountNew(wrap);
+   chatMsgs[key]=data;}
+ }else{
+  if(!chatMsgs[key])chatMsgs[key]={};
+  if(data===null||data===undefined)delete chatMsgs[key][parts[1]];
+  else chatMsgs[key][parts[1]]=data;}
+ chatLoaded=true;renderChat(false);}
+function chatApplyPatch(path,data){
+ var parts=String(path||'/').split('/').filter(function(s){return s;});
+ if(!data)return;
+ if(!parts.length){
+  if(chatLoaded)chatCountNew(data);
+  Object.keys(data).forEach(function(k){
+   if(data[k]===null)delete chatMsgs[k];else chatMsgs[k]=data[k];});
+ }else{
+  var key=parts[0];
+  if(!chatMsgs[key])chatMsgs[key]={};
+  Object.keys(data).forEach(function(f){
+   if(data[f]===null)delete chatMsgs[key][f];
+   else chatMsgs[key][f]=data[f];});}
+ chatLoaded=true;renderChat(false);}
+function chatPollOnce(){
+ if(!fbReady())return;
+ chatFetch('chat','GET',undefined,
+  'orderBy='+encodeURIComponent('"$key"')+'&limitToLast=80')
+ .then(function(data){chatSetState('即時同步中',true);chatReplaceAll(data);})
+ .catch(function(){chatSetState('連線中斷，重新連線中…',false);});}
+function chatStartPoll(){if(chatPollTimer)return;
+ chatPollOnce();
+ chatPollTimer=setInterval(chatPollOnce,3000);}
+function chatStopPoll(){if(chatPollTimer){clearInterval(chatPollTimer);
+ chatPollTimer=null;}}
+function chatConnect(){
+ if(!fbReady()||chatES)return;
+ if(!window.EventSource){chatStartPoll();return;}
+ var url=fbBase()+'/chat.json?orderBy='+
+  encodeURIComponent('"$key"')+'&limitToLast=80';
+ try{chatES=new EventSource(url);}
+ catch(e){chatES=null;chatStartPoll();return;}
+ chatES.addEventListener('open',function(){
+  chatStopPoll();chatSetState('即時同步中',true);});
+ chatES.addEventListener('put',function(e){
+  chatSetState('即時同步中',true);
+  try{var d=JSON.parse(e.data);chatApplyPut(d.path,d.data);}catch(err){}});
+ chatES.addEventListener('patch',function(e){
+  chatSetState('即時同步中',true);
+  try{var d=JSON.parse(e.data);chatApplyPatch(d.path,d.data);}catch(err){}});
+ chatES.addEventListener('keep-alive',function(){
+  chatSetState('即時同步中',true);});
+ var drop=function(){
+  if(chatES){try{chatES.close();}catch(e){}chatES=null;}
+  chatSetState('連線中斷，重新連線中…',false);chatStartPoll();
+  if(!chatReconnectTimer)chatReconnectTimer=setTimeout(function(){
+   chatReconnectTimer=null;chatConnect();},6000);};
+ chatES.addEventListener('cancel',drop);
+ chatES.addEventListener('auth_revoked',drop);
+ chatES.onerror=function(){
+  chatSetState('連線中斷，重新連線中…',false);chatStartPoll();
+  /* 連線被伺服器關掉時不會自己重連,手動再接一次 */
+  if(chatES&&chatES.readyState===2)drop();};}
+function chatRefreshWho(rerender){
+ var name=chatName(),banned=isBanned&&!isAdmin;
+ var box=$('chatNickBox');if(box)box.classList.toggle('show',!name&&!banned);
+ var inp=$('chatInput'),send=$('chatSend'),who=$('chatWho');
+ if(inp){inp.disabled=!name||banned;
+  inp.placeholder=banned?'已被封鎖，無法發言':
+   !name?'先取暱稱才能發言':'跟其他店長聊聊…';}
+ if(send)send.disabled=!name||banned;
+ if(who)who.innerHTML=banned?'這個帳號已被封鎖，無法在聊天室發言。':
+  name?'你以 <b>'+esc(name)+'</b> 發言'+(isAdmin?'（管理員）':'')+
+   '，所有玩家都看得到。':
+   '還沒取暱稱，先在上面取一個，或回主選單用 Google 登入。';
+ if(rerender)renderChat(false);}
+function chatAnnounce(){
+ if(chatAnnounced||!chatName()||(isBanned&&!isAdmin))return;
+ chatAnnounced=true;
+ var msg={name:chatName(),text:'進來了',sys:true,at:Date.now(),
+  pid:fbPlayerId()};
+ if(isAdmin)msg.admin=true;
+ chatFetch('chat','POST',msg).then(function(r){
+  if(r&&r.name&&!chatMsgs[r.name]){chatMsgs[r.name]=msg;renderChat(true);}
+ }).catch(function(){chatAnnounced=false;});}
+function chatOnNameReady(){chatRefreshWho();
+ if(chatOpen)chatAnnounce();}
+function chatViewport(){
+ /* 手機鍵盤跳出時把面板往上推,輸入框不被鍵盤擋住 */
+ var p=$('chatPanel');if(!p)return;
+ if(!window.visualViewport||!chatOpen){
+  p.style.bottom='';p.style.maxHeight='';return;}
+ var vv=visualViewport,
+  kb=Math.max(0,innerHeight-vv.height-vv.offsetTop);
+ if(kb>60){p.style.bottom=(kb+8)+'px';
+  p.style.maxHeight=Math.max(220,vv.height-16)+'px';}
+ else{p.style.bottom='';p.style.maxHeight='';}}
+if(window.visualViewport){
+ visualViewport.addEventListener('resize',chatViewport);
+ visualViewport.addEventListener('scroll',chatViewport);}
+function openChat(){audio();
+ $('chatPanel').classList.add('show');chatOpen=true;chatViewport();
+ chatUnread=0;chatBadgeUpdate();syncPause();
+ chatConnect();chatRefreshWho();renderChat(true);chatAnnounce();
+ if(chatName()&&!(isBanned&&!isAdmin)&&
+  window.matchMedia&&matchMedia('(pointer:fine)').matches)
+  setTimeout(function(){$('chatInput').focus();},60);}
+function closeChat(){$('chatPanel').classList.remove('show');
+ chatOpen=false;chatViewport();syncPause();}
+function toggleChat(){if(chatOpen)closeChat();else openChat();}
+function chatPrune(){
+ var now=Date.now();
+ if(now-chatPruneAt<90000)return;chatPruneAt=now;
+ chatFetch('chat','GET',undefined,'shallow=true').then(function(data){
+  var keys=Object.keys(data||{}).sort();
+  if(keys.length<=170)return;
+  var old=keys.slice(0,keys.length-130);
+  return Promise.all(old.map(function(k){
+   return chatFetch('chat/'+k,'DELETE').catch(function(){});}));
+ }).catch(function(){});}
+function chatSend(){
+ var inp=$('chatInput');
+ if(isBanned&&!isAdmin){checkBan();return;}
+ if(!chatName()){chatRefreshWho();
+  floatText('先取個暱稱才能發言',50,26,22,'#ff9d8a');
+  var ni=$('chatNickInput');if(ni)ni.focus();return;}
+ var text=String(inp.value||'').replace(/[\u0000-\u001f\u007f]/g,' ')
+  .replace(/\s+/g,' ').trim().slice(0,200);
+ if(!text)return;
+ var now=Date.now();
+ if(chatSending)return;
+ if(now-chatLastSend<700){
+  floatText('說太快了，慢一點',50,26,20,'#ff9d8a');return;}
+ chatSending=true;chatLastSend=now;inp.value='';
+ var msg={name:chatName(),text:text,at:now,pid:fbPlayerId()};
+ if(isAdmin)msg.admin=true;
+ chatFetch('chat','POST',msg).then(function(r){
+  chatSending=false;
+  if(r&&r.name&&!chatMsgs[r.name]){chatMsgs[r.name]=msg;renderChat(true);}
+  else renderChat(true);
+  chatPrune();
+ }).catch(function(){chatSending=false;
+  if(!inp.value)inp.value=text;
+  floatText('訊息送出失敗，檢查一下網路',50,26,22,'#ff9d8a');});}
+function chatAdminDelete(key){
+ chatFetch('chat/'+key,'DELETE').then(function(){
+  delete chatMsgs[key];renderChat(false);
+  floatText('訊息已刪除',50,26,22);
+ }).catch(function(){
+  floatText('刪除失敗，檢查一下網路',50,26,22,'#ff9d8a');});}
+function chatAdminBan(key){
+ var m=chatMsgs[key]||{};
+ loadBans().then(function(){
+  if(m.pid)bansData.accounts[m.pid]={name:m.name||'',ip:'',
+   at:Date.now(),by:fbEmail};
+  if(m.name&&m.name!==DEFAULT_NAME)
+   bansData.names[nameKey(m.name)]={name:m.name,at:Date.now(),by:fbEmail};
+  return saveBans();
+ }).then(function(){
+  floatText('已封鎖發言者：'+(m.name||'店長'),50,26,24);
+  checkBan();chatAdminDelete(key);
+ }).catch(function(){
+  floatText('封鎖失敗，檢查一下網路',50,26,22,'#ff9d8a');});}
+$('btnChat').onclick=function(){toggleChat();};
+$('hudChat').onclick=function(){toggleChat();};
+$('chatClose').onclick=function(){audio();closeChat();};
+$('chatSend').onclick=function(){audio();chatSend();};
+$('chatInput').addEventListener('keydown',function(e){
+ if(e.key==='Enter'&&!e.isComposing&&e.keyCode!==229){
+  e.preventDefault();chatSend();}
+ else if(e.key==='Escape'){e.preventDefault();
+  e.target.blur();closeChat();}});
+$('chatNickSave').onclick=function(){audio();
+ if(setNickname($('chatNickInput').value)){
+  chatRefreshWho();chatAnnounce();
+  setTimeout(function(){$('chatInput').focus();},60);}};
+$('chatNickInput').addEventListener('keydown',function(e){
+ if(e.key==='Enter'&&!e.isComposing&&e.keyCode!==229){
+  e.preventDefault();$('chatNickSave').click();}});
+$('chatList').addEventListener('click',function(e){
+ var b=e.target.closest('[data-chat-act]');if(!b||!isAdmin)return;
+ audio();
+ var act=b.dataset.chatAct,key=b.dataset.key;
+ if(b.dataset.confirm!=='1'){b.dataset.confirm='1';
+  b.dataset.orig=b.textContent;
+  b.textContent=act==='del'?'確定刪除？':'確定封鎖？';
+  setTimeout(function(){if(b.isConnected){b.dataset.confirm='';
+   b.textContent=b.dataset.orig;}},3000);
+  return;}
+ if(act==='del')chatAdminDelete(key);
+ else if(act==='ban')chatAdminBan(key);});
+chatRefreshWho();
+setTimeout(chatConnect,900);
 /* 進遊戲就記錄 IP 並檢查封鎖,之後定期再檢查 */
 fetchMyIp();
 loadBans().then(checkBan);
@@ -4097,6 +4461,8 @@ function gOnUser(user){
   fbIdToken=t||'';}).catch(function(){});
  else fbIdToken='';
  gUpdateUI();checkBan();
+ if(typeof chatRefreshWho==='function'){chatRefreshWho(true);
+  if(chatOpen)chatAnnounce();}
  if(isAdmin)floatText('管理員權限已啟用',50,20,24);
  if(user&&fbUid!==wasUid){
   if(fbUserName&&!nickName()&&fbUserName.trim()!==DEFAULT_NAME){
@@ -4312,7 +4678,8 @@ addEventListener('keydown',function(e){
  if(e.code==='Space'&&!spacePour&&!state.paused){e.preventDefault();spacePour=true;startPour();}
  else if(e.code==='Enter'&&!state.paused){takeSnap();$('serve').click();}
  else if(e.code==='Escape'){
-  if($('sheet').classList.contains('show'))$('sheetClose').click();
+  if($('chatPanel').classList.contains('show'))closeChat();
+  else if($('sheet').classList.contains('show'))$('sheetClose').click();
   else if($('dexModal').classList.contains('show')){$('dexModal').classList.remove('show');syncPause();}
   else if($('menu').classList.contains('show'))hideMenu();
   else showMenu();}
