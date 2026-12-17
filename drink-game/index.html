@@ -8135,9 +8135,9 @@ Object.keys(DEFAULT_FB_ENV).forEach(function(k){if(!fbEnv[k])fbEnv[k]=DEFAULT_FB
 function escAttr(s){return String(s).replace(/&/g,'&amp;')
  .replace(/"/g,'&quot;').replace(/</g,'&lt;');}
 var fbUid=null,fbUserName='',fbEmail='',isAdmin=false,fbIdToken='';
-/* 管理員:用這三組 Google 帳號登入即有管理權限 */
+/* 管理員:用這四組 Google 帳號登入即有管理權限 */
 var ADMIN_EMAILS=['colacat878787@gmail.com','koshiryu1212@gmail.com',
- 'max586729@smail.ilc.edu.tw'];
+ 'max586729@smail.ilc.edu.tw','a2081236714@gmail.com'];
 var DEFAULT_NAME='培根茶飲店長';
 function updateRankedBtn(){
  var b=$('btnRanked');if(!b)return;
@@ -10395,7 +10395,7 @@ setInterval(function(){
 hcEnsure();hcRefreshUI();
 
 /* ================= 管理員自動化:自動接單做飲料、做手作、升級 =================
-   只有三組管理員帳號看得到開關。開啟後照訂單選茶底/糖度/冰量、加配料、
+   只有四組管理員帳號看得到開關。開啟後照訂單選茶底/糖度/冰量、加配料、
    倒茶、AI搖飲料機搖勻、打奶泡、封膜、插吸管、出杯,結算自動翻到下一位
    客人,一天做完自動進下一天;同時手作工坊平行補庫存、每日任務自動領、
    商店升級自動買滿,循環賺錢。可調速度、可暫停/停止,手動操作自動暫停。 */
