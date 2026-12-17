@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>培根茶飲・調飲大師</title>
-<meta name="bacon-build" content="20261217-sound-nobeta-1">
+<meta name="bacon-build" content="20261217-btn-icons-colors-1">
 <style>
 :root{color-scheme:dark;--gold:#e8b45a;--cream:#fff3df;--panel:rgba(24,16,10,.78);--line:rgba(232,180,90,.35)}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -964,9 +964,161 @@ body.order-collapsed #order{padding:7px 10px}
 .retMs span.next{border-color:#ffd166;color:#ffd166;opacity:1}
 
 
+/* ===== 操作按鈕圖示+分類配色(玩家建議:按鈕同色常按錯) =====
+   茶底=琥珀(每款再帶自身茶色,熱飲火焰圖示) 配料=莓粉(各料圖示+已加份數)
+   冰=藍 糖=紫(圓點表甜度) 溫度=藍/琥珀/紅 完成頁每動作各一色 倒茶=橘 出杯=綠 */
+.bIc{width:16px;height:16px;flex:0 0 auto;vertical-align:-3px;fill:none;stroke:currentColor;
+ stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.chip{display:inline-grid;place-items:center;width:25px;height:25px;border-radius:50%;
+ background:rgba(255,243,223,.94);box-shadow:inset 0 0 0 1.5px rgba(42,26,5,.20);flex:0 0 auto}
+.chip .bIc{width:16px;height:16px;vertical-align:0}
+#panel .grid button{position:relative;display:flex;align-items:center;gap:7px;text-align:left}
+#panel .grid button .bTx{min-width:0;line-height:1.25}
+/* 分頁:四類各一色 */
+#tabs button{display:inline-flex;align-items:center;justify-content:center;gap:5px;border-width:1.5px}
+#tabs button[data-tab="tea"]{background:rgba(176,106,40,.32);border-color:#d9903f;color:#ffe3b8}
+#tabs button[data-tab="top"]{background:rgba(168,58,92,.32);border-color:#e06a8e;color:#ffd9e4}
+#tabs button[data-tab="ice"]{background:rgba(46,116,178,.32);border-color:#5fb2e8;color:#d8f0ff}
+#tabs button[data-tab="fin"]{background:rgba(38,138,110,.34);border-color:#4fc8a4;color:#d2f5e8}
+#tabs button.on{color:#fff8ea;box-shadow:inset 0 0 0 1.5px rgba(255,243,223,.85)}
+#tabs button[data-tab="tea"].on{background:#a8641f}
+#tabs button[data-tab="top"].on{background:#a83a5c}
+#tabs button[data-tab="ice"].on{background:#2e7fc2}
+#tabs button[data-tab="fin"].on{background:#1f7a5c}
+/* 茶底:琥珀底+各茶自身顏色,選中加深+勾勾 */
+#teaGrid button{background:rgba(176,106,40,.26);border:1.5px solid #d9903f;
+ background:color-mix(in srgb,var(--c,#d9903f) 30%,rgba(27,19,13,.92));
+ border-color:color-mix(in srgb,var(--c,#d9903f) 62%,#fff3df)}
+#teaGrid button .chip{color:#8a5a1e;color:color-mix(in srgb,var(--c,#d9903f) 74%,#4a2c08)}
+#teaGrid button[data-hot="1"] .chip{box-shadow:inset 0 0 0 2px rgba(216,84,42,.75)}
+#teaGrid button.on{background:#d99a35;color:#2a1a05;border-color:#fff3df;
+ background:color-mix(in srgb,var(--c,#d99a35) 56%,#241505);color:#fff8ea;
+ box-shadow:inset 0 0 0 1.5px rgba(255,243,223,.85)}
+#teaGrid button.on::after{content:"✓";position:absolute;top:3px;right:3px;width:17px;height:17px;
+ border-radius:50%;background:#ffd166;color:#2a1a05;font-size:11px;font-weight:900;
+ display:grid;place-items:center;z-index:1}
+#teaSeason button{display:inline-flex;align-items:center;justify-content:center;gap:6px;border-width:1.5px}
+#teaSeason button[data-season="cold"]{background:rgba(46,116,178,.28);border-color:#5fb2e8;color:#d8f0ff}
+#teaSeason button[data-season="hot"]{background:rgba(184,74,42,.28);border-color:#e88a5c;color:#ffe0d2}
+#teaSeason button[data-season="cold"].on{background:#2e7fc2;color:#fff;border-color:#cfeaff}
+#teaSeason button[data-season="hot"].on{background:#b84a2a;color:#fff3df;border-color:#ffc4a3}
+/* 配料:莓粉底+各料圖示色,已加的亮起並顯示份數 */
+#topGrid button{background:rgba(168,58,92,.26);border:1.5px solid #d96a8e}
+#topGrid button .chip{color:var(--c,#a83a5c)}
+#topGrid button.has{background:rgba(198,64,104,.50);border-color:#ffb3c8;
+ box-shadow:inset 0 0 0 1.5px rgba(255,220,232,.8)}
+.topCnt{position:absolute;top:3px;right:3px;min-width:19px;height:19px;padding:0 4px;
+ border-radius:999px;background:#ffd166;color:#2a1a05;font-size:11.5px;font-weight:900;
+ display:none;place-items:center;z-index:1}
+#topGrid button.has .topCnt{display:grid}
+#topGrid .hcBadge{position:absolute;right:3px;bottom:3px;margin:0;z-index:1}
+#hcBar button{display:inline-flex;align-items:center;justify-content:center;gap:6px;border-width:1.5px}
+#hcBar .hcPrefer{border-color:#4fc8a4;color:#d2f5e8}
+#hcBar .hcSyrup{background:rgba(122,62,28,.42);border-color:#c98a4b;color:#ffe3c4}
+/* 冰塊=藍(越多越深) 糖度=紫(圓點表甜度) 溫度=藍/琥珀/紅 */
+.seg button{display:inline-flex;align-items:center;justify-content:center;gap:4px;border-width:1.5px}
+#iceSeg button{background:rgba(46,116,178,.30);border-color:#5fb2e8;color:#d8f0ff}
+#iceSeg button[data-ice="0"]{background:rgba(90,110,128,.24);border-color:#8aa3b5;color:#d5e2ea}
+#iceSeg button[data-ice="0"] .bIc{opacity:.45}
+#iceSeg button[data-ice="7"]{background:rgba(46,116,178,.52)}
+#iceSeg button.on{background:#2e7fc2;color:#fff;border-color:#cfeaff;
+ box-shadow:inset 0 0 0 1.5px rgba(207,234,255,.85)}
+#addIce{display:inline-flex;align-items:center;gap:5px;background:#2e7fc2;color:#fff;
+ border:1.5px solid #a8dcff}
+#sugarSeg button{background:rgba(142,68,173,.28);border-color:#c47fe0;color:#f3e2ff}
+#sugarSeg button[data-sugar="無糖"]{background:rgba(110,90,128,.22);border-color:#9a86b0;color:#e2d8ee}
+#sugarSeg button[data-sugar="全糖"]{background:rgba(142,68,173,.52)}
+#sugarSeg button.on{background:#8e44ad;color:#fff;border-color:#ecd2ff;
+ box-shadow:inset 0 0 0 1.5px rgba(236,210,255,.85)}
+.sweetDots{font-size:7.5px;letter-spacing:1.5px;color:#e8b8ff;line-height:1}
+#sugarSeg button.on .sweetDots{color:#fff}
+#tempSeg button[data-temp="ice"]{background:rgba(46,116,178,.30);border-color:#5fb2e8;color:#d8f0ff}
+#tempSeg button[data-temp="warm"]{background:rgba(196,138,44,.30);border-color:#e0aa4e;color:#ffe9c4}
+#tempSeg button[data-temp="hot"]{background:rgba(184,74,42,.30);border-color:#e88a5c;color:#ffe0d2}
+#tempSeg button.on{color:#fff;box-shadow:inset 0 0 0 1.5px rgba(255,243,223,.85)}
+#tempSeg button[data-temp="ice"].on{background:#2e7fc2;border-color:#cfeaff}
+#tempSeg button[data-temp="warm"].on{background:#b07d24;border-color:#ffe1a3}
+#tempSeg button[data-temp="hot"].on{background:#b84a2a;border-color:#ffc4a3}
+.row .lab.labIce{color:#8fd0f5}.row .lab.labTemp{color:#f0c98a}.row .lab.labSugar{color:#d8a8f0}
+/* 完成頁:每個動作各一色 */
+#page-fin .grid button{border-width:1.5px}
+#shakeBtn{background:rgba(122,90,200,.36);border-color:#a88ae0}
+#shakeBtn .chip{color:#5a3aa8}
+#shakerBtn{background:rgba(74,122,154,.40);border-color:#8ab8d4;color:#eaf4fb}
+#shakerBtn .chip{color:#2e5a7a}
+#aiShakeBtn{background:rgba(31,138,168,.38);border-color:#5cc4de;color:#e2f6fc}
+#aiShakeBtn .chip{color:#146a84}
+#milkBtn{background:rgba(201,168,106,.34);border-color:#e8d0a0;color:#fff3df}
+#milkBtn .chip{color:#8a6a2e}
+#stirBtn{background:rgba(46,154,138,.36);border-color:#5cc8b4}
+#stirBtn .chip{color:#17685a}
+#strawBtn{background:rgba(217,92,122,.36);border-color:#f08aa4}
+#strawBtn .chip{color:#a82e4e}
+#sealBtn{background:rgba(46,154,107,.52);border-color:#7fe3a8}
+#sealBtn .chip{color:#14684a}
+#hcBtnFin{background:rgba(176,106,40,.40);border-color:#e0a45c}
+#hcBtnFin .chip{color:#8a4e14}
+#dexBtn2{background:rgba(90,106,200,.36);border-color:#94a4e8}
+#dexBtn2 .chip{color:#36469a}
+#dumpBtn{background:rgba(176,58,46,.30);border-color:#e06a5a;color:#ffd9d2}
+#dumpBtn .chip{color:#8e2418}
+/* 倒茶=橘 出杯=綠,大圖示 */
+#pour,#serve{display:inline-flex;align-items:center;justify-content:center;gap:8px;border-width:2px}
+#pour .bIc,#serve .bIc{width:22px;height:22px;vertical-align:0}
+/* 上方小按鈕也分色 */
+#dexBtn{background:rgba(90,106,200,.36);border-color:#94a4e8}
+#modeBtn{background:rgba(38,138,110,.36);border-color:#4fc8a4}
+.hudBtns button{border-width:1.5px}
+.hudBtns button:nth-child(1){background:rgba(196,138,44,.34);border-color:#e0aa4e}
+.hudBtns button:nth-child(2){background:rgba(176,106,40,.36);border-color:#e0a45c}
+.hudBtns button:nth-child(3){background:rgba(142,68,173,.34);border-color:#c47fe0}
+.hudBtns button:nth-child(4){background:rgba(46,154,107,.34);border-color:#5cc88a}
+.hudBtns button:nth-child(5){background:rgba(31,138,168,.36);border-color:#5cc4de}
+/* 直式手機:圖示在上、名稱一行,不遮杯、好認 */
+@media (max-aspect-ratio:999/1000){
+ #panel .grid button{flex-direction:column;gap:2px;text-align:center;justify-content:center;
+  padding:5px 2px;min-height:50px}
+ .chip{width:21px;height:21px}
+ .chip .bIc{width:14px;height:14px}
+ #tabs button{font-size:13px;gap:4px;padding:5px 2px}
+ #tabs .bIc{width:15px;height:15px}
+ .seg button{gap:3px}
+ .seg .bIc{width:14px;height:14px}
+ #hcBar button{font-size:13.5px}
+}
+
 </style>
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="i-cup" viewBox="0 0 24 24"><path d="M5 4h14M6.2 4l1.4 16h8.8L17.8 4M14.6 4L17.2 1.6"/><circle cx="10" cy="16.4" r="1.15" fill="currentColor" stroke="none"/><circle cx="14" cy="16.4" r="1.15" fill="currentColor" stroke="none"/></symbol>
+<symbol id="i-flame" viewBox="0 0 24 24"><path d="M12 2.8c.8 3.2-3.4 5-3.4 8.2a3.4 3.4 0 0 0 6.8 0c0-1.2-.5-2.2-1.1-3.2-.2.9-.8 1.6-1.6 2 .3-2.6-.2-5.2-.7-7z"/><path d="M6.6 13.8A6.2 6.2 0 1 0 17.4 13.8"/></symbol>
+<symbol id="i-pearl" viewBox="0 0 24 24"><circle cx="8" cy="15.5" r="2.7"/><circle cx="12.2" cy="18" r="2.7"/><circle cx="16.2" cy="15.5" r="2.7"/><circle cx="10" cy="10.8" r="2.7"/><circle cx="14.4" cy="10.8" r="2.7"/></symbol>
+<symbol id="i-cube" viewBox="0 0 24 24"><rect x="5.5" y="5.5" width="13" height="13" rx="3"/><circle cx="12" cy="12" r="2.2"/></symbol>
+<symbol id="i-slice" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="1.6"/><path d="M12 3.5v6.9M4.6 16.3l6-3.5M19.4 16.3l-6-3.5"/></symbol>
+<symbol id="i-leaf" viewBox="0 0 24 24"><path d="M5 19.5C5 10.5 11 4.6 20 4c.6 9-5.3 15-14 15.5z"/><path d="M5 19.5C8 14.5 12 9.8 17 6.6"/></symbol>
+<symbol id="i-berry" viewBox="0 0 24 24"><path d="M12 21c-4-3-6.5-6-6.5-9.5A6.5 6.5 0 0 1 12 7a6.5 6.5 0 0 1 6.5 4.5C18.5 15 16 18 12 21z"/><path d="M7.8 6.6C9.4 4.8 14.6 4.8 16.2 6.6M12 6V3.4"/></symbol>
+<symbol id="i-cloud" viewBox="0 0 24 24"><path d="M7 18a4 4 0 1 1 .6-7.96A5.5 5.5 0 0 1 18.3 12 3.8 3.8 0 0 1 17.5 18z"/><path d="M5.5 21h13"/></symbol>
+<symbol id="i-crumb" viewBox="0 0 24 24"><circle cx="7" cy="8" r="1.6" fill="currentColor" stroke="none"/><circle cx="15.5" cy="6.5" r="1.3" fill="currentColor" stroke="none"/><circle cx="18" cy="13" r="1.7" fill="currentColor" stroke="none"/><circle cx="10.5" cy="13.5" r="1.4" fill="currentColor" stroke="none"/><circle cx="6.5" cy="17.5" r="1.3" fill="currentColor" stroke="none"/><circle cx="14.5" cy="18.5" r="1.6" fill="currentColor" stroke="none"/></symbol>
+<symbol id="i-swirl" viewBox="0 0 24 24"><path d="M12 12a2 2 0 1 1 2 2 4.6 4.6 0 1 1-4.6-4.6A7.2 7.2 0 1 1 19.2 12"/></symbol>
+<symbol id="i-ice" viewBox="0 0 24 24"><path d="M12 3v18M4.2 7.5l15.6 9M19.8 7.5l-15.6 9M12 3l-2.2 2.6M12 3l2.2 2.6M12 21l-2.2-2.6M12 21l2.2-2.6"/></symbol>
+<symbol id="i-sugar" viewBox="0 0 24 24"><rect x="3.5" y="12" width="9.5" height="9.5" rx="1.6"/><rect x="11" y="3.5" width="9.5" height="9.5" rx="1.6"/></symbol>
+<symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5 5l2.1 2.1M16.9 16.9L19 19M19 5l-2.1 2.1M7.1 16.9L5 19"/></symbol>
+<symbol id="i-shake" viewBox="0 0 24 24"><path d="M7 7h10M8 7l1 13h6l1-13M13.4 7l2-3.6"/><path d="M4.6 9.2c-1.1 2.2-1.1 5 0 7.2M19.4 9.2c1.1 2.2 1.1 5 0 7.2"/></symbol>
+<symbol id="i-shaker" viewBox="0 0 24 24"><path d="M9.5 2.8h5M10.2 2.8v3.2h3.6V2.8M8.5 6h7l.8 13.2a2 2 0 0 1-2 2.1H9.7a2 2 0 0 1-2-2.1L8.5 6zM8.2 11.2h7.6"/></symbol>
+<symbol id="i-ai" viewBox="0 0 24 24"><rect x="5" y="8.5" width="14" height="11" rx="3"/><path d="M12 8.5V5"/><circle cx="12" cy="3.6" r="1.4"/><circle cx="9.5" cy="13.2" r="1.25" fill="currentColor" stroke="none"/><circle cx="14.5" cy="13.2" r="1.25" fill="currentColor" stroke="none"/><path d="M9.5 16.8h5"/></symbol>
+<symbol id="i-milk" viewBox="0 0 24 24"><path d="M7 6h9l-1.1 14.5H8.1L7 6z"/><path d="M16 9c2.8.2 3.4 4.2.7 5.8"/><circle cx="9.2" cy="4" r="1.9"/><circle cx="13.4" cy="3.6" r="2.2"/></symbol>
+<symbol id="i-stir" viewBox="0 0 24 24"><circle cx="9.5" cy="6.5" r="3.9"/><path d="M12 9.5L18.6 20.2"/></symbol>
+<symbol id="i-straw" viewBox="0 0 24 24"><path d="M6 9h12l-1.5 11.5h-9L6 9zM14 9l3.2-6.2M15.9 5.2l1.7.9"/></symbol>
+<symbol id="i-seal" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.6"/><circle cx="12" cy="12" r="5.2" stroke-dasharray="2.4 2.2"/><path d="M9.2 12.3l2.1 2.1 3.6-4"/></symbol>
+<symbol id="i-craft" viewBox="0 0 24 24"><path d="M3.5 10.5h17M4.8 10.5l1.4 8.3a2 2 0 0 0 2 1.7h7.6a2 2 0 0 0 2-1.7l1.4-8.3"/><path d="M9 7h6M12 7V4.6"/><circle cx="12" cy="3.6" r="1.1"/></symbol>
+<symbol id="i-dex" viewBox="0 0 24 24"><path d="M7 3.2h12.5v17.6H7zM7 3.2v17.6M10.6 8h5.4M10.6 12h5.4"/></symbol>
+<symbol id="i-dump" viewBox="0 0 24 24"><path d="M4.5 6h15M10 6V3.8h4V6M6.8 6l1.1 14.2h8.2L17.2 6M10.4 10v6.2M13.6 10v6.2"/></symbol>
+<symbol id="i-pour" viewBox="0 0 24 24"><path d="M12 2.8v6.4m0 0L9 6.2m3 3l3-3"/><path d="M5.8 12.5h12.4l-1.6 8.7H7.4l-1.6-8.7z"/></symbol>
+<symbol id="i-serve" viewBox="0 0 24 24"><path d="M5 17.5a7 7 0 0 1 14 0zM3.4 20.4h17.2M12 10.5V8"/><circle cx="12" cy="6.2" r="1.5"/></symbol>
+<symbol id="i-drop" viewBox="0 0 24 24"><path d="M12 3.4c3 4.2 6 7.6 6 11a6 6 0 1 1-12 0c0-3.4 3-6.8 6-11z"/></symbol>
+<symbol id="i-check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.6"/><path d="M8.4 12.4l2.5 2.5 4.7-5.4"/></symbol>
+</defs></svg>
 <div id="scene"></div><div id="vignette"></div>
 <div class="hud" id="top">
   <div class="card" id="order">
@@ -985,52 +1137,52 @@ body.order-collapsed #order{padding:7px 10px}
   <div id="panel">
     <button id="collapseBtn">收合操作</button>
     <div id="tabs">
-      <button data-tab="tea" class="on">茶底・熱飲</button>
-      <button data-tab="top">配料</button>
-      <button data-tab="ice">冰塊・糖度</button>
-      <button data-tab="fin">搖勻・完成</button>
+      <button data-tab="tea" class="on"><svg class="bIc" aria-hidden="true"><use href="#i-cup"/></svg>茶底熱飲</button>
+      <button data-tab="top"><svg class="bIc" aria-hidden="true"><use href="#i-pearl"/></svg>配料</button>
+      <button data-tab="ice"><svg class="bIc" aria-hidden="true"><use href="#i-ice"/></svg>冰塊糖度</button>
+      <button data-tab="fin"><svg class="bIc" aria-hidden="true"><use href="#i-seal"/></svg>搖勻完成</button>
     </div>
-    <div class="page show" id="page-tea"><div id="teaSeason"><button data-season="cold" class="on">冰茶飲</button><button data-season="hot">冬日熱飲</button></div><div class="grid" id="teaGrid"></div></div>
+    <div class="page show" id="page-tea"><div id="teaSeason"><button data-season="cold" class="on"><svg class="bIc" aria-hidden="true"><use href="#i-ice"/></svg>冰茶飲</button><button data-season="hot"><svg class="bIc" aria-hidden="true"><use href="#i-flame"/></svg>冬日熱飲</button></div><div class="grid" id="teaGrid"></div></div>
     <div class="page" id="page-top"><div id="hcBar"></div><div class="grid" id="topGrid"></div></div>
     <div class="page" id="page-ice">
-      <div class="row"><span class="lab">冰塊</span>
+      <div class="row"><span class="lab labIce">冰塊</span>
         <div class="seg" id="iceSeg">
-          <button data-ice="0">去冰</button><button data-ice="2">微冰</button>
-          <button data-ice="4" class="on">正常冰</button><button data-ice="7">多冰</button>
-        </div><button id="addIce">＋加一顆</button>
+          <button data-ice="0"><svg class="bIc" aria-hidden="true"><use href="#i-ice"/></svg>去冰</button><button data-ice="2"><svg class="bIc" aria-hidden="true"><use href="#i-ice"/></svg>微冰</button>
+          <button data-ice="4" class="on"><svg class="bIc" aria-hidden="true"><use href="#i-ice"/></svg>正常冰</button><button data-ice="7"><svg class="bIc" aria-hidden="true"><use href="#i-ice"/></svg>多冰</button>
+        </div><button id="addIce"><svg class="bIc" aria-hidden="true"><use href="#i-ice"/></svg>加一顆</button>
       </div>
-      <div class="row" style="margin-top:8px"><span class="lab">溫度</span>
+      <div class="row" style="margin-top:8px"><span class="lab labTemp">溫度</span>
         <div class="seg" id="tempSeg">
-          <button data-temp="ice" class="on">冰飲</button><button data-temp="warm">常溫</button>
-          <button data-temp="hot">熱飲</button>
+          <button data-temp="ice" class="on"><svg class="bIc" aria-hidden="true"><use href="#i-ice"/></svg>冰飲</button><button data-temp="warm"><svg class="bIc" aria-hidden="true"><use href="#i-sun"/></svg>常溫</button>
+          <button data-temp="hot"><svg class="bIc" aria-hidden="true"><use href="#i-flame"/></svg>熱飲</button>
         </div>
       </div>
-      <div class="row" style="margin-top:8px"><span class="lab">糖度</span>
+      <div class="row" style="margin-top:8px"><span class="lab labSugar">糖度</span>
         <div class="seg" id="sugarSeg">
-          <button data-sugar="無糖">無糖</button><button data-sugar="微糖">微糖</button>
-          <button data-sugar="半糖" class="on">半糖</button><button data-sugar="全糖">全糖</button>
+          <button data-sugar="無糖">無糖<span class="sweetDots">○○○</span></button><button data-sugar="微糖">微糖<span class="sweetDots">●○○</span></button>
+          <button data-sugar="半糖" class="on">半糖<span class="sweetDots">●●○</span></button><button data-sugar="全糖">全糖<span class="sweetDots">●●●</span></button>
         </div>
       </div>
     </div>
     <div class="page" id="page-fin">
       <div class="grid">
-        <button id="shakeBtn">搖勻<small>直接搖杯子</small></button>
-        <button id="shakerBtn">雪克杯<small>倒進去搖再倒回</small></button>
-        <button id="aiShakeBtn">AI搖飲料機<small id="aiShakeSub">尚未購買・去商店升級</small></button>
-        <button id="milkBtn">打奶泡<small>蒸氣棒打綿密奶泡</small></button>
-        <button id="stirBtn">攪拌<small>吧匙旋轉</small></button>
-        <button id="strawBtn">插吸管<small>條紋吸管</small></button>
-        <button id="sealBtn">封膜<small>青馨符泉封膜機</small></button>
-        <button id="hcBtnFin">手作工坊<small>搓愛玉・熬珍珠</small></button>
-        <button id="dexBtn2">飲料圖鑑<small>收集配方</small></button>
-        <button id="dumpBtn">倒掉重做<small>清空杯子</small></button>
+        <button id="shakeBtn"><span class="chip"><svg class="bIc" aria-hidden="true"><use href="#i-shake"/></svg></span><span class="bTx">搖勻<small>直接搖杯子</small></span></button>
+        <button id="shakerBtn"><span class="chip"><svg class="bIc" aria-hidden="true"><use href="#i-shaker"/></svg></span><span class="bTx">雪克杯<small>倒進去搖再倒回</small></span></button>
+        <button id="aiShakeBtn"><span class="chip"><svg class="bIc" aria-hidden="true"><use href="#i-ai"/></svg></span><span class="bTx">AI搖飲料機<small id="aiShakeSub">尚未購買・去商店升級</small></span></button>
+        <button id="milkBtn"><span class="chip"><svg class="bIc" aria-hidden="true"><use href="#i-milk"/></svg></span><span class="bTx">打奶泡<small>蒸氣棒打綿密奶泡</small></span></button>
+        <button id="stirBtn"><span class="chip"><svg class="bIc" aria-hidden="true"><use href="#i-stir"/></svg></span><span class="bTx">攪拌<small>吧匙旋轉</small></span></button>
+        <button id="strawBtn"><span class="chip"><svg class="bIc" aria-hidden="true"><use href="#i-straw"/></svg></span><span class="bTx">插吸管<small>條紋吸管</small></span></button>
+        <button id="sealBtn"><span class="chip"><svg class="bIc" aria-hidden="true"><use href="#i-seal"/></svg></span><span class="bTx">封膜<small>青馨符泉封膜機</small></span></button>
+        <button id="hcBtnFin"><span class="chip"><svg class="bIc" aria-hidden="true"><use href="#i-craft"/></svg></span><span class="bTx">手作工坊<small>搓愛玉・熬珍珠</small></span></button>
+        <button id="dexBtn2"><span class="chip"><svg class="bIc" aria-hidden="true"><use href="#i-dex"/></svg></span><span class="bTx">飲料圖鑑<small>收集配方</small></span></button>
+        <button id="dumpBtn"><span class="chip"><svg class="bIc" aria-hidden="true"><use href="#i-dump"/></svg></span><span class="bTx">倒掉重做<small>清空杯子</small></span></button>
       </div>
     </div>
     <div id="drinkName">鮮奶茶<span>半糖・正常冰</span></div>
     <div id="milkGauge"><div class="mgLab"><span>奶泡綿密程度</span><span id="milkHint">在綠色區間按停，奶泡最綿密</span></div><div id="milkTrack"><div id="milkSweet"></div><div id="milkFill"></div></div></div>
     <div id="pourRow">
-      <button id="pour">按住倒茶</button>
-      <button id="serve">出杯 ✓</button>
+      <button id="pour"><svg class="bIc" aria-hidden="true"><use href="#i-pour"/></svg><span id="pourLabel">按住倒茶</span></button>
+      <button id="serve"><svg class="bIc" aria-hidden="true"><use href="#i-serve"/></svg>出杯 ✓</button>
     </div>
     <div id="fillWrap"><div id="fillBar"></div></div>
     <div id="status">選茶底，按住倒茶。冬日熱飲在茶底頁切換，點場景裡的機器也能用</div>
@@ -6007,6 +6159,7 @@ function addTopping(id){
  if(state.fill>.93)splashOverflow(.06);
  if(id==='pudding'&&pudAnim){setStatus('等布丁倒完再加一顆');return;}
  state.toppings[id]=(state.toppings[id]||0)+1;
+ if(typeof refreshTopBadges==='function')refreshTopBadges();
  if(id==='pudding'){startPuddingAnim();rebuildLiquid();return;}
  var def=TOPS.filter(function(t){return t.id===id;})[0];
  var g=makeTopping(id),ang=rand(0,6.283),rr=rand(0,.28);
@@ -6159,11 +6312,12 @@ function setStatus(s){$('status').textContent=s;}
 var teaGrid=$('teaGrid');
 TEAS.forEach(function(t){var b=document.createElement('button');
  b.dataset.hot=t.hot?'1':'0';b.dataset.teaId=t.id;
- b.innerHTML='<span class="dot" style="background:'+t.css+'"></span>'+t.name+'<small>'+t.sub+'</small>';
+ b.style.setProperty('--c',t.css);
+ b.innerHTML='<span class="chip"><svg class="bIc" aria-hidden="true"><use href="#i-'+(t.hot?'flame':'cup')+'"/></svg></span><span class="bTx">'+t.name+'<small>'+t.sub+'</small></span>';
  if(t===state.tea)b.classList.add('on');
  b.onclick=function(){audio();state.tea=t;
   teaGrid.querySelectorAll('button').forEach(function(x){x.classList.remove('on');});
-  b.classList.add('on');$('pour').textContent='按住倒'+(t.id==='water'?'水':'茶');
+  b.classList.add('on');$('pourLabel').textContent='按住倒'+(t.id==='water'?'水':'茶');
   if(t.hot)setTemp('hot',true);
   setStatus(t.hot?'冬日熱飲：'+t.name+'，按住下方按鈕倒入，小心燙':
    '茶底：'+t.name+'，按住下方按鈕倒入');refreshName();};
@@ -6179,10 +6333,27 @@ document.querySelectorAll('#teaSeason button').forEach(function(b){
    '冰茶飲：冬瓜茶、黑糖鮮奶、楊枝甘露都在這裡');};});
 setSeason('cold');
 var topGrid=$('topGrid');
+/* 每款配料自己的圖示+顏色,一眼分得出來 */
+var TOP_VIS={pearl:['pearl','#3a2412'],coconut:['cube','#7a8a92'],pudding:['cube','#c47b2a'],
+ aloe:['cube','#4e9a5a'],lemon:['slice','#c9a227'],mint:['leaf','#2e7d32'],
+ strawberry:['berry','#c81e3a'],orange:['slice','#e07f1e'],taroball:['pearl','#8a6ab8'],
+ sweetpotato:['pearl','#d98a2e'],fenguo:['cube','#c9a227'],aiyu:['cube','#a8a04e'],
+ grassjelly:['cube','#3a2a20'],agar:['pearl','#5a9ab8'],cheesecap:['cloud','#c9a86a'],
+ oreo:['crumb','#2a1c12'],redbeans:['pearl','#8a2432'],mungbean:['pearl','#6a8a2e'],
+ peanut:['pearl','#b08a54'],taropaste:['swirl','#9a7ab8']};
 TOPS.forEach(function(t){var b=document.createElement('button');
- b.innerHTML=t.name+'<small>'+t.sub+'</small>';
+ var vis=TOP_VIS[t.id]||['pearl','#a83a5c'];
+ b.style.setProperty('--c',vis[1]);b.dataset.topId=t.id;
+ b.innerHTML='<span class="chip"><svg class="bIc" aria-hidden="true"><use href="#i-'+vis[0]+'"/></svg></span><span class="bTx">'+t.name+'<small>'+t.sub+'</small></span><span class="topCnt"></span>';
  b.onclick=function(){audio();addTopping(t.id);};
  topGrid.appendChild(b);});
+/* 配料已加份數徽章:按過的亮起來+顯示 xN,不會重複按錯 */
+function refreshTopBadges(){
+ if(!topGrid)return;
+ topGrid.querySelectorAll('button').forEach(function(b){
+  var n=state.toppings[b.dataset.topId]||0;
+  b.classList.toggle('has',n>0);
+  var c=b.querySelector('.topCnt');if(c)c.textContent=n?'×'+n:'';});}
 document.querySelectorAll('#tabs button').forEach(function(b){
  b.onclick=function(){document.querySelectorAll('#tabs button').forEach(function(x){x.classList.remove('on');});
   b.classList.add('on');
@@ -6265,6 +6436,7 @@ function blendLayers(){
 function resetCup(){
  if(pudAnim){scene.remove(pudAnim.g);pudAnim=null;}
  state.fill=0;state.layers=[];state.toppings={};state.shaken=false;state.straw=false;
+ if(typeof refreshTopBadges==='function')refreshTopBadges();
  straw.visible=false;spoon.visible=false;
  ices.forEach(function(it){cupGroup.remove(it.g);});ices=[];
  topItems.forEach(function(it){cupGroup.remove(it.g);});topItems=[];
@@ -6518,7 +6690,8 @@ function spillOne(){
  var c=pick(cands),it=c.it,g=it.g;
  if(c.ice)ices.splice(ices.indexOf(it),1);
  else{topItems.splice(topItems.indexOf(it),1);
-  if(state.toppings[it.id])state.toppings[it.id]--;}
+  if(state.toppings[it.id])state.toppings[it.id]--;
+  if(typeof refreshTopBadges==='function')refreshTopBadges();}
  var wp=new THREE.Vector3();g.getWorldPosition(wp);
  scene.add(g);g.position.copy(wp);
  var a=Math.atan2(wp.z,wp.x)+rand(-.5,.5);
@@ -7422,7 +7595,7 @@ function setMilkStream(ax,ay,az,bx,by,bz){
 function steamSndStart(){if(steamNodes)return;
  steamNodes=loopSnd('steam',.42,.45,1);}
 function steamSndStop(){if(steamNodes){steamNodes.stop();steamNodes=null;}}
-function milkBtnLabel(txt,sub){$('milkBtn').innerHTML=txt+'<small>'+sub+'</small>';}
+function milkBtnLabel(txt,sub){$('milkBtn').innerHTML='<span class="chip"><svg class="bIc" aria-hidden="true"><use href="#i-milk"/></svg></span><span class="bTx">'+txt+'<small>'+sub+'</small></span>';}
 function startMilk(){audio();
  if(milkAnim&&milkAnim.phase==='froth'){stopFroth(false);return;}
  if(milkAnim)return;
@@ -10253,18 +10426,19 @@ function hcRefreshUI(){
   bar.innerHTML='';
   var open=document.createElement('button');
   open.className='hcOpen';
-  open.innerHTML='手作工坊'+(ready?' ●'+ready+'批可收':'')+
-   '<small style="display:block;font-size:11px;opacity:.85">搓愛玉・揉芋圓・熬珍珠</small>';
+  open.innerHTML='<svg class="bIc" aria-hidden="true"><use href="#i-craft"/></svg><span>手作工坊'+(ready?' ●'+ready+'批可收':'')+
+   '<small style="display:block;font-size:11px;opacity:.85">搓愛玉・揉芋圓・熬珍珠</small></span>';
   open.onclick=function(){openWorkshop();};
   var prefer=document.createElement('button');
   prefer.className='hcPrefer'+(G.hc.prefer?' on':'');
-  prefer.textContent='手作優先:'+(G.hc.prefer?'開':'關');
+  prefer.innerHTML='<svg class="bIc" aria-hidden="true"><use href="#i-check"/></svg>手作優先:'+(G.hc.prefer?'開':'關');
   prefer.onclick=function(){audio();G.hc.prefer=!G.hc.prefer;
    setStatus(G.hc.prefer?'加配料時優先用手作庫存,品質加分又賣更貴':
     '手作優先關閉:先用市售配料,手作庫存留著');
    hcRefreshUI();};
   var syrup=document.createElement('button');
-  syrup.textContent='淋黑糖漿'+(isAdmin?' ∞':' x'+hcStock('syrup').length);
+  syrup.className='hcSyrup';
+  syrup.innerHTML='<svg class="bIc" aria-hidden="true"><use href="#i-drop"/></svg>淋黑糖漿'+(isAdmin?' ∞':' x'+hcStock('syrup').length);
   syrup.onclick=hcApplySyrup;
   var stock=document.createElement('div');
   stock.className='hcStock';
@@ -10575,7 +10749,7 @@ function autoSyncControls(o){
  state.tea=o.tea;setSeason(o.tea.hot?'hot':'cold');
  teaGrid.querySelectorAll('button').forEach(function(b){
   b.classList.toggle('on',b.dataset.teaId===o.tea.id);});
- $('pour').textContent='按住倒'+(o.tea.id==='water'?'水':'茶');
+ $('pourLabel').textContent='按住倒'+(o.tea.id==='water'?'水':'茶');
  state.sugar=o.sugar;
  document.querySelectorAll('#sugarSeg button').forEach(function(b){
   b.classList.toggle('on',b.dataset.sugar===o.sugar);});
