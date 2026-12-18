@@ -4,7 +4,36 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>培根茶飲・調飲大師</title>
-<meta name="bacon-build" content="20261218-cloudflare-pages-test-1">
+<script>
+/* 搬家:新網址 drinkgame.bctech.cc.cd / 舊網址 GitHub Pages。
+   進過新版就記住(這台裝置),之後開舊網址直接導去新版;
+   從新版按「返回舊版」會帶 stay=old,這次先留在舊版不被導走。 */
+(function(){try{
+ var h=location.hostname,q=location.search||'';
+ var force=/[?&]site=(new|old)(?:&|$)/.exec(q);
+ var site=force?force[1]:(h==='drinkgame.bctech.cc.cd'?'new':
+  (h==='fuwabaubau920525.github.io'?'old':'other'));
+ window.__migSite=site;
+ window.__migNewUrl='https://drinkgame.bctech.cc.cd/';
+ window.__migOldUrl='https://fuwabaubau920525.github.io/xmgy671121/drink-game/';
+ var stay=false;
+ if(/[?&]stay=old(?:&|$)/.test(q)){
+  stay=true;
+  try{sessionStorage.setItem('baconTeaMigStay','1');}catch(e){}
+  try{history.replaceState(null,'',location.pathname);}catch(e){}}
+ else{try{stay=sessionStorage.getItem('baconTeaMigStay')==='1';}catch(e){}}
+ window.__migStay=stay;
+ var remembered=false;
+ try{remembered=localStorage.getItem('baconTeaMigNew')==='1';}catch(e){}
+ if(site==='new'){
+  remembered=true;
+  try{localStorage.setItem('baconTeaMigNew','1');}catch(e){}}
+ window.__migFlag=remembered?1:0;
+ if(site==='old'&&remembered&&!stay){
+  location.replace(window.__migNewUrl);}
+}catch(e){}})();
+</script>
+<meta name="bacon-build" content="20261218-migration-notice-1">
 <meta name="description" content="自己搓愛玉、揉芋圓、熬黑糖珍珠，照客人的單慢慢調。手作工坊、每日一杯挑戰、雲端排行榜，倒太滿會溢出來喔。">
 <meta name="theme-color" content="#17352c">
 <meta name="mobile-web-app-capable" content="yes">
@@ -17,7 +46,7 @@
 <meta property="og:site_name" content="培根茶飲・調飲大師">
 <meta property="og:title" content="培根茶飲・調飲大師">
 <meta property="og:description" content="自己搓愛玉、揉芋圓、熬黑糖珍珠，照客人的單慢慢調。手作工坊、每日一杯挑戰、雲端排行榜，倒太滿會溢出來喔。">
-<meta property="og:url" content="https://fuwabaubau920525.github.io/xmgy671121/drink-game/">
+<meta property="og:url" content="https://drinkgame.bctech.cc.cd/">
 <meta property="og:image" content="https://fuwabaubau920525.github.io/xmgy671121/drink-game/assets/banner.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -9291,7 +9320,7 @@ function fbUpload(manual){
  fbBusy=true;
  var payload={data:saveData(),name:fbName(),updatedAt:Date.now(),ip:myIp||'',
   coins:boardCoins(),cups:state.done,level:G.level,day:G.day,totalStars:G.totalStars,
-  dexCount:dexGotCount()};
+  dexCount:dexGotCount(),migNew:window.__migFlag?1:undefined};
  var pid=fbPlayerId();
  return fbFetch('saves/'+pid,'PUT',payload).then(function(){
   /* 沒取暱稱就不上排行榜,順手清掉自己以前的預設名紀錄 */
@@ -9313,6 +9342,11 @@ function fbDownload(auto){
  if(fbBusy)return;fbBusy=true;
  fbFetch('saves/'+fbPlayerId(),'GET').then(function(payload){
   fbBusy=false;fbBootPending=false;
+  /* 帳號已進過新版:記住,舊網址直接導新版(按返回舊版暫留時除外) */
+  if(payload&&payload.migNew){window.__migFlag=1;
+   try{localStorage.setItem('baconTeaMigNew','1');}catch(e){}
+   if(window.__migSite==='old'&&!window.__migStay){
+    location.replace(window.__migNewUrl);return;}}
   if(!payload||!payload.data){
    if(fbUid){fbSetStatus('雲端還沒有你的存檔，正在建立雲端存檔…',null);fbUpload(false);return;}
    fbSetStatus('雲端還沒有你的存檔，按「上傳紀錄」建立',null);
@@ -12010,7 +12044,7 @@ function animate(){
    聊天新訊息、朋友上線、活動開始都從螢幕上方彈出,2 秒後縮回去;
    有新版本跳提示卡給按鈕重整;每日登入連續獎勵、尖峰加倍、每日活動、
    本週賽季結算、圖鑑里程碑、離線收益、明日預告,讓人明天還想回來。 */
-var APP_BUILD='20261218-cloudflare-pages-test-1';
+var APP_BUILD='20261218-migration-notice-1';
 
 /* ---------- 動態島 ---------- */
 var islQueue=[],islShowing=false,islHideTimer=null,islRetractTimer=null,islAct='';
@@ -13491,6 +13525,110 @@ $('perfMain').onclick=function(){audio();startPerfTest();};
 $('perfSkip').onclick=function(){
  if(perfAbort){try{perfAbort.abort();}catch(e){}perfAbort=null;}
  perfMarkDone();perfHide();};
+
+
+/* ---------- 搬家通知 / 返回舊版 ----------
+   舊網址:跳遷移通知,可進入新版或先忽略(忽略後 3 天內不再跳,
+   但左邊留一顆「前往新版」小鈕)。
+   新網址:多一顆「返回舊版」(主選單裡也有),按了暫時留在舊版。
+   進入新版後記住:這台裝置 + 登入帳號的雲端存檔,之後開舊網址直接導新版。 */
+(function(){
+ var site=window.__migSite;
+ if(site!=='old'&&site!=='new')return;
+ var st=document.createElement('style');
+ st.textContent=
+  '#migPill{position:fixed;left:10px;top:44%;z-index:41;min-height:38px;'+
+  'padding:8px 14px;border-radius:999px;font-size:14px;font-weight:900;'+
+  'color:#ffe9c9;background:rgba(24,16,10,.78);border:1px solid rgba(255,209,102,.55);'+
+  'backdrop-filter:blur(8px);box-shadow:0 8px 24px rgba(0,0,0,.45)}'+
+  '#migPill.menuOpen{top:calc(10px + env(safe-area-inset-top,0px))}'+
+  '#migWrap{position:fixed;inset:0;z-index:70;display:none;place-items:center;'+
+  'background:rgba(10,6,3,.72);backdrop-filter:blur(4px);padding:18px}'+
+  '#migWrap.show{display:grid}'+
+  '#migBox{width:min(92vw,420px);background:linear-gradient(165deg,#1d3a30,#241a12 70%);'+
+  'border:1px solid rgba(255,209,102,.55);border-radius:24px;padding:26px 24px;'+
+  'text-align:center;box-shadow:0 24px 60px rgba(0,0,0,.6)}'+
+  '#migBox .migTag{display:inline-block;background:rgba(255,209,102,.16);'+
+  'border:1px solid rgba(255,209,102,.6);color:#ffd166;font-weight:900;'+
+  'font-size:12.5px;letter-spacing:.18em;border-radius:999px;padding:5px 13px}'+
+  '#migBox h2{margin:14px 0 8px;font-size:27px;color:#fff3df}'+
+  '#migBox p{margin:0 0 6px;font-size:15.5px;line-height:1.75;color:#ffe9c9}'+
+  '#migBox .migUrl{font-weight:900;color:#ffd166;word-break:break-all}'+
+  '#migBtns{display:flex;gap:10px;margin-top:20px}'+
+  '#migGo{flex:1.4;background:linear-gradient(180deg,#f0c06a,#d99a35);'+
+  'color:#2a1a05;border-color:#ffe1a3;font-size:16.5px;border-radius:14px}'+
+  '#migLater{flex:1;border-radius:14px;font-size:15.5px}';
+ document.head.appendChild(st);
+ function rememberCloud(){
+  /* 登入中就把「已進新版」寫進帳號存檔,換裝置也直接導新版 */
+  if(!fbUid||typeof fbFetch!=='function')return Promise.resolve();
+  return fbFetch('saves/'+fbUid,'PATCH',{migNew:1}).catch(function(){});}
+ function goNew(){
+  window.__migFlag=1;
+  try{localStorage.setItem('baconTeaMigNew','1');}catch(e){}
+  try{sessionStorage.removeItem('baconTeaMigStay');}catch(e){}
+  var done=false;
+  function jump(){if(done)return;done=true;
+   location.href=window.__migNewUrl;}
+  setTimeout(jump,1300);
+  rememberCloud().then(jump);}
+ function goOld(){
+  location.href=window.__migOldUrl+'?stay=old';}
+ /* 小鈕:新版=返回舊版;舊版暫留/忽略後=前往新版 */
+ var pill=document.createElement('button');
+ pill.id='migPill';pill.type='button';
+ pill.textContent=site==='new'?'← 返回舊版':'前往新版 →';
+ pill.onclick=function(){try{audio();}catch(e){}
+  if(site==='new')goOld();else goNew();};
+ document.body.appendChild(pill);
+ var menuEl=$('menu');
+ function syncPill(){
+  pill.classList.toggle('menuOpen',
+   !!(menuEl&&menuEl.classList.contains('show')));}
+ syncPill();
+ if(menuEl&&window.MutationObserver)
+  new MutationObserver(syncPill).observe(menuEl,
+   {attributes:true,attributeFilter:['class']});
+ if(site==='new'){
+  /* 主選單裡也放一顆返回舊版 */
+  var grid=document.querySelector('.menuGrid');
+  if(grid){var mb=document.createElement('button');
+   mb.type='button';mb.style.gridColumn='1/-1';
+   mb.innerHTML='返回舊版<small>回到舊網址玩,這次不會被自動導回來</small>';
+   mb.onclick=function(){try{audio();}catch(e){}goOld();};
+   grid.appendChild(mb);}
+  /* 已登入就把帳號記住(等登入狀態回來,最多等約 30 秒) */
+  var tries=0;
+  (function mark(){if(fbUid){rememberCloud();return;}
+   if(tries++<15)setTimeout(mark,2000);})();
+  return;}
+ /* 舊網址 */
+ if(window.__migStay)return; /* 按返回舊版暫留:不跳通知,只留小鈕 */
+ var ignoredAt=0;
+ try{ignoredAt=+localStorage.getItem('baconTeaMigIgnore')||0;}catch(e){}
+ if(ignoredAt&&Date.now()-ignoredAt<3*24*3600*1000)return;
+ pill.style.display='none';
+ var wrap=document.createElement('div');
+ wrap.id='migWrap';wrap.setAttribute('role','dialog');
+ wrap.setAttribute('aria-label','搬家通知');
+ wrap.innerHTML='<div id="migBox"><span class="migTag">搬家通知</span>'+
+  '<h2>培根茶飲搬新家了</h2>'+
+  '<p>新家在 <span class="migUrl">drinkgame.bctech.cc.cd</span></p>'+
+  '<p>帳號跟進度都一樣,登入同一個帳號就接得上。'+
+  '進去新版之後,以後開舊網址也會自動帶你去新家。</p>'+
+  '<div id="migBtns"><button id="migGo" type="button">進入新版</button>'+
+  '<button id="migLater" type="button">先忽略</button></div></div>';
+ document.body.appendChild(wrap);
+ /* 稍等一下:帳號已記住的人會先被導去新版,不用看到通知 */
+ setTimeout(function(){
+  if(window.__migFlag&&!window.__migStay)return;
+  wrap.classList.add('show');},3200);
+ $('migGo').onclick=function(){try{audio();}catch(e){}goNew();};
+ $('migLater').onclick=function(){try{audio();}catch(e){}
+  try{localStorage.setItem('baconTeaMigIgnore',String(Date.now()));}catch(e){}
+  wrap.classList.remove('show');
+  pill.style.display='';};
+})();
 
 /* 啟動完成:收起載入畫面,套用解鎖與每日狀態 */
 applyUnlocks();dcRefreshMenu();
