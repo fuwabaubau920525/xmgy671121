@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>培根茶飲・調飲大師</title>
-<meta name="bacon-build" content="20261218-opt-style-1">
+<meta name="bacon-build" content="20261218-daily-share-1">
 <style>
 :root{color-scheme:dark;--gold:#e8b45a;--cream:#fff3df;--panel:rgba(24,16,10,.78);--line:rgba(232,180,90,.35)}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -1316,12 +1316,100 @@ body.opt-list #panel .grid button .chip .bIc{width:17px;height:17px}
  body.opt-hscroll #panel .grid button .chip{width:18px;height:18px}
 }
 
+
+/* ===== 載入畫面:先亮進度,首屏先能玩,音效之後慢慢補 ===== */
+#boot{position:fixed;inset:0;z-index:200;display:flex;flex-direction:column;
+ align-items:center;justify-content:center;gap:14px;padding:24px;text-align:center;
+ background:linear-gradient(160deg,#17352c,#241a12 62%,#1a120c);
+ transition:opacity .45s}
+#boot.gone{opacity:0;pointer-events:none}
+#bootCup{width:86px;height:110px;position:relative;
+ clip-path:polygon(3% 0,97% 0,84% 100%,16% 100%);
+ background:linear-gradient(180deg,rgba(255,255,255,.32),rgba(255,255,255,.1))}
+#bootCup i{position:absolute;left:0;right:0;bottom:0;height:30%;
+ background:linear-gradient(180deg,#f0c98a,#8a4d1e);
+ transition:height .3s}
+#boot h2{margin:0;font-family:ui-rounded,"PingFang TC","Microsoft JhengHei",sans-serif;
+ font-size:30px;color:#fff3df;letter-spacing:.04em}
+#boot p{margin:0;font-size:14.5px;font-weight:700;color:#ffe9c9;opacity:.92}
+#bootTrack{width:min(320px,78vw);height:10px;border-radius:99px;overflow:hidden;
+ background:rgba(255,255,255,.16)}
+#bootFill{height:100%;width:4%;border-radius:99px;
+ background:linear-gradient(90deg,#3a9a83,#ffd166);transition:width .25s}
+#bootPct{font-size:13px;font-weight:900;color:#ffd166}
+/* ===== 新手引導列 / 每日清單 ===== */
+#gxBar{position:fixed;z-index:8;left:50%;transform:translateX(-50%) translateY(8px);
+ display:none;align-items:center;gap:9px;max-width:min(620px,94vw);
+ background:rgba(23,53,44,.94);border:1.5px solid #ffd166;border-radius:999px;
+ padding:8px 10px 8px 16px;box-shadow:0 12px 32px rgba(0,0,0,.5);
+ font-size:14px;font-weight:800;line-height:1.4;pointer-events:none}
+#gxBar.show{display:flex;transform:translateX(-50%)}
+#gxStep{flex:0 0 auto;background:#ffd166;color:#331c04;border-radius:999px;
+ padding:3px 10px;font-size:12px;font-weight:900;white-space:nowrap}
+#gxText{min-width:0}
+#gxSkip{flex:0 0 auto;pointer-events:auto;min-height:34px;padding:4px 13px;
+ border-radius:999px;font-size:12.5px;background:rgba(255,243,223,.12)}
+.gxGlow{outline:3px solid #ffd166!important;outline-offset:2px;
+ animation:gxPulse 1s ease-in-out infinite;position:relative;z-index:3}
+@keyframes gxPulse{0%,100%{box-shadow:0 0 0 0 rgba(255,209,102,.0)}
+ 50%{box-shadow:0 0 0 7px rgba(255,209,102,.38)}}
+@media (prefers-reduced-motion:reduce){.gxGlow{animation:none}}
+@media (max-width:560px){#gxBar{font-size:12.5px;padding:7px 8px 7px 12px}
+ #gxStep{font-size:11px;padding:2px 8px}}
+/* ===== 漸進解鎖 ===== */
+.gxLocked{opacity:.55;filter:saturate(.4)}
+.gxLockNote{display:block;color:#ffd166;font-weight:900}
+/* ===== 每日一杯 / 分享卡 ===== */
+#btnDaily{background:#6a4a8a;color:#f4eaff;border-color:#c9a8e8}
+.dcRecipe{background:rgba(255,209,102,.10);border:1px solid rgba(255,209,102,.5);
+ border-radius:16px;padding:14px 16px;margin:12px 0;text-align:center}
+.dcRecipe b{display:block;color:#ffd166;font-size:13px;letter-spacing:.14em}
+.dcRecipe span{display:block;font-size:21px;font-weight:900;margin:5px 0 3px;line-height:1.45}
+.dcRecipe small{opacity:.85;font-weight:700}
+.scBox{margin-top:16px;text-align:center}
+.scImg{width:min(240px,62vw);border-radius:16px;border:1px solid rgba(255,209,102,.55);
+ box-shadow:0 14px 36px rgba(0,0,0,.5)}
+.scBtns{flex-wrap:wrap}
+.scBtns button{min-width:118px}
+.dcResult{background:rgba(58,154,131,.16);border:1px solid rgba(127,227,168,.55);
+ border-radius:16px;padding:12px 14px;margin-bottom:14px}
+.dcResult b{color:#7fe3a8;font-size:16px}
+.dcResult pre{margin:8px 0;font:inherit;font-size:15px;line-height:1.65;
+ white-space:pre-wrap;word-break:break-word}
+.dcResult span{font-weight:900;color:#ffd166;font-size:13.5px}
+
 </style>
 </head>
 <body>
 <script>try{var _os0=localStorage.getItem('baconTeaOptStyle');
 document.body.className='opt-'+(_os0==='hscroll'||_os0==='list'?_os0:'grid');}
 catch(e){document.body.className='opt-grid';}</script>
+<div id="boot" role="status" aria-label="載入中">
+ <div id="bootCup"><i id="bootLiq"></i></div>
+ <h2>培根茶飲・調飲大師</h2>
+ <p id="bootMsg">正在擺好杯子，馬上開店…</p>
+ <div id="bootTrack"><div id="bootFill"></div></div>
+ <div id="bootPct">0%</div>
+</div>
+<script>(function(){
+ var pct=4,msgs=[[30,'正在擺好杯子，馬上開店…'],[55,'茶桶加熱中，珍珠下鍋了…'],
+  [78,'封膜機就位，客人快來了…'],[92,'快好了，準備開店…']];
+ function draw(){var f=document.getElementById('bootFill'),
+  t=document.getElementById('bootPct'),l=document.getElementById('bootLiq'),
+  m=document.getElementById('bootMsg');
+  if(f)f.style.width=pct+'%';if(t)t.textContent=Math.round(pct)+'%';
+  if(l)l.style.height=(18+pct*.68)+'%';
+  for(var i=0;i<msgs.length;i++)if(pct>=msgs[i][0]&&m)m.textContent=msgs[i][1];}
+ var iv=setInterval(function(){pct=Math.min(92,pct+(92-pct)*.055+0.6);draw();},160);
+ draw();
+ window.__bootDone=function(){clearInterval(iv);pct=100;draw();
+  var m=document.getElementById('bootMsg');
+  if(m)m.textContent='開店了！';
+  setTimeout(function(){var b=document.getElementById('boot');
+   if(b){b.classList.add('gone');
+    setTimeout(function(){b.remove();},520);}},260);};
+ setTimeout(function(){if(window.__bootDone)window.__bootDone();},14000);
+})();</script>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
 <symbol id="i-cup" viewBox="0 0 24 24"><path d="M5 4h14M6.2 4l1.4 16h8.8L17.8 4M14.6 4L17.2 1.6"/><circle cx="10" cy="16.4" r="1.15" fill="currentColor" stroke="none"/><circle cx="14" cy="16.4" r="1.15" fill="currentColor" stroke="none"/></symbol>
 <symbol id="i-flame" viewBox="0 0 24 24"><path d="M12 2.8c.8 3.2-3.4 5-3.4 8.2a3.4 3.4 0 0 0 6.8 0c0-1.2-.5-2.2-1.1-3.2-.2.9-.8 1.6-1.6 2 .3-2.6-.2-5.2-.7-7z"/><path d="M6.6 13.8A6.2 6.2 0 1 0 17.4 13.8"/></symbol>
@@ -1560,7 +1648,7 @@ catch(e){document.body.className='opt-grid';}</script>
 </div>
 <div id="updateCard" role="alertdialog" aria-label="有新版本">
  <h3>有新版本了！</h3>
- <p>選項改成經典格狀全部攤開，不用一直滑到眼花；想換橫向滑動或直向列表，去設定裡選「選項版面」，選了會記住。重整一下就能用最新版，進度都有存好，不會不見。</p>
+ <p>新玩家第一杯有逐步引導，前三杯不計時、做錯倒掉不扣分；每天有「每日一杯」全員同題挑戰，出杯還能生成分享圖片卡。重整一下就能用最新版，進度都有存好，不會不見。</p>
  <div class="upBtns"><button id="btnUpdateLater">等一下再說</button>
  <button id="btnReloadNow">立即重整</button></div>
 </div>
@@ -5680,7 +5768,22 @@ function loadSnd(name){
  if(SND_DATA[name]){try{decodeSnd(b64ToBuf(SND_DATA[name]),ok,fetchFallback);}
   catch(e){fetchFallback();}}
  else fetchFallback();}
-function loadAllSnd(){Object.keys(SND_FILES).forEach(loadSnd);}
+function loadAllSnd(){
+ /* 首屏先能玩:常用音效先載,其餘等空檔慢慢補;要用到的音效會即時載入 */
+ var prio=['pour','icedrop','lidpop','bell','splash','coins'];
+ prio.forEach(function(n){if(SND_FILES[n])loadSnd(n);});
+ var rest=Object.keys(SND_FILES).filter(function(n){
+  return prio.indexOf(n)<0;});
+ var i=0;
+ function step(){
+  if(i>=rest.length)return;
+  loadSnd(rest[i++]);
+  if(window.requestIdleCallback)
+   requestIdleCallback(step,{timeout:2500});
+  else setTimeout(step,450);}
+ if(window.requestIdleCallback)
+  requestIdleCallback(step,{timeout:3000});
+ else setTimeout(step,1200);}
 function masterOut(){if(!masterGain){masterGain=AC.createGain();
   var comp=AC.createDynamicsCompressor();
   comp.threshold.value=-14;comp.ratio.value=5;comp.attack.value=.004;
@@ -11404,7 +11507,7 @@ function animate(){
    聊天新訊息、朋友上線、活動開始都從螢幕上方彈出,2 秒後縮回去;
    有新版本跳提示卡給按鈕重整;每日登入連續獎勵、尖峰加倍、每日活動、
    本週賽季結算、圖鑑里程碑、離線收益、明日預告,讓人明天還想回來。 */
-var APP_BUILD='20261218-opt-style-1';
+var APP_BUILD='20261218-daily-share-1';
 
 /* ---------- 動態島 ---------- */
 var islQueue=[],islShowing=false,islHideTimer=null,islRetractTimer=null,islAct='';
@@ -12979,6 +13082,565 @@ function fpBindInput(){
   FP.keys[e.code]=false;
   if(e.code==='KeyE')FP.pouring=false;
   if(FP.on&&e.code==='Space'){e.preventDefault();e.stopPropagation();}},true);}
+
+
+/* ================= 新手第一杯 / 每日一杯 / 分享卡 / 錯誤寬容 =================
+   新玩家第一杯逐步亮下一步、30 秒內成功,功能隨杯數漸進解鎖;
+   每日一杯全員同題(日期決定配方),完成可複製 emoji 結果;
+   出杯結算可生成飲料分享圖片卡,一鍵分享或下載;
+   倒掉/拿掉上一份料不扣分,新手前三杯與每日一杯不計時。 */
+var GX_KEY='baconTeaGuideV1',DC_KEY='baconTeaDailyCupV1';
+function gxLoad(){try{return JSON.parse(localStorage.getItem(GX_KEY)||'null')||{};}
+ catch(e){return {};}}
+function gxSave(){try{localStorage.setItem(GX_KEY,JSON.stringify(
+ {done:!!gx.done,prog:!!gx.prog}));}catch(e){}
+ if(typeof G!=='undefined'&&G)G.gx={done:!!gx.done,prog:!!gx.prog};}
+var gx=gxLoad();gx.done=!!gx.done;gx.prog=!!gx.prog;
+function dcLoad(){try{return JSON.parse(localStorage.getItem(DC_KEY)||'null')||{};}
+ catch(e){return {};}}
+function dcSave(){try{localStorage.setItem(DC_KEY,JSON.stringify(dc));}catch(e){}
+ if(typeof G!=='undefined'&&G)G.dc={date:dc.date||'',score:dc.score||0,
+  best:dc.best||0,streak:dc.streak||0,lastDate:dc.lastDate||'',
+  emoji:dc.emoji||''};}
+var dc=dcLoad();
+if(typeof dc.score!=='number')dc.score=0;
+if(typeof dc.best!=='number')dc.best=0;
+if(typeof dc.streak!=='number')dc.streak=0;
+function gxIsNew(){return state.done===0&&!gx.done&&!isAdmin;}
+function gxNoTimer(){return (gx.prog&&state.done<3)||!!state.dcActive;}
+
+/* ---------- 引導列(新手步驟 / 每日清單共用,貼在操作欄上方不遮杯) ---------- */
+var gxBar=document.createElement('div');gxBar.id='gxBar';
+gxBar.innerHTML='<span id="gxStep"></span><span id="gxText"></span>'+
+ '<button id="gxSkip" type="button">跳過</button>';
+document.body.appendChild(gxBar);
+var gxMode='',gxStepIdx=-1,gxTimer=null;
+function gxPlaceBar(){
+ var p=$('panel');if(!p)return;
+ var r=p.getBoundingClientRect();
+ gxBar.style.bottom=Math.max(8,innerHeight-r.top+8)+'px';
+ if(innerWidth>=innerHeight&&r.left>innerWidth*.45)
+  gxBar.style.left=Math.max(120,r.left/2)+'px';
+ else gxBar.style.left='50%';}
+addEventListener('resize',gxPlaceBar);
+function gxShowBar(mode){gxMode=mode;gxBar.classList.add('show');
+ $('gxSkip').style.display=mode==='guide'?'':'none';gxPlaceBar();}
+function gxHideBar(){gxMode='';gxBar.classList.remove('show');gxClearGlow();
+ if(gxTimer){clearInterval(gxTimer);gxTimer=null;}}
+function gxClearGlow(){document.querySelectorAll('.gxGlow').forEach(function(el){
+ el.classList.remove('gxGlow');});}
+function gxGlow(el){if(el)el.classList.add('gxGlow');}
+function gxTab(name){var b=document.querySelector('#tabs button[data-tab="'+name+'"]');
+ if(b&&!b.classList.contains('on'))b.click();
+ gxGlow(b);}
+$('gxSkip').onclick=function(){audio();gx.done=true;gx.prog=false;gxSave();
+ gxHideBar();applyUnlocks();
+ setStatus('好，自由開店！所有功能都解鎖了，慢慢調沒關係');
+ islandNotify('全部解鎖','商店、手作工坊、每日一杯、聊天室都開了，祝開店順利',
+  {icon:'店',act:''});};
+
+/* ---------- 漸進解鎖 ---------- */
+var GX_LOCKS={btnFree:1,btnDexMenu:1,btnDaily:1,btnShop:2,btnTasks:2,
+ btnAch:2,btnCraft:2,btnRewards:2,btnChat:3,btnBoard:3,btnFP:3};
+function applyUnlocks(){
+ Object.keys(GX_LOCKS).forEach(function(id){
+  var b=$(id);if(!b)return;
+  var need=GX_LOCKS[id];
+  var locked=gx.prog&&!isAdmin&&state.done<need;
+  b.classList.toggle('gxLocked',locked);
+  var note=b.querySelector('.gxLockNote');
+  if(locked&&!note){note=document.createElement('small');
+   note.className='gxLockNote';
+   note.textContent='完成 '+need+' 杯後解鎖';b.appendChild(note);}
+  if(!locked&&note)note.remove();});
+ dcRefreshMenu();}
+document.addEventListener('click',function(e){
+ var b=e.target&&e.target.closest?e.target.closest('.gxLocked'):null;
+ if(!b)return;
+ e.preventDefault();e.stopPropagation();
+ var need=GX_LOCKS[b.id]||1;
+ islandNotify('還沒解鎖','先完成 '+need+' 杯飲料就會開，目前完成 '+state.done+
+  ' 杯。第一杯跟著亮起來的按鈕做就好',{icon:'鎖',act:'',ms:2800});
+},true);
+
+/* ---------- 新手第一杯 ---------- */
+var GX_STEPS=[
+ {tab:'top',text:'點亮起來的「珍珠」，加進杯子裡',
+  target:function(){return document.querySelector(
+   '#topGrid button[data-top-id="pearl"]');},
+  done:function(){return (state.toppings.pearl||0)>0;}},
+ {tab:'tea',text:'按住下方橘色「按住倒茶」，倒到八分滿再放開',
+  target:function(){return $('pour');},
+  done:function(){return state.fill>=.8;}},
+ {tab:'fin',text:'按「封膜」把杯子封好（想直接出杯也可以）',
+  target:function(){return $('sealBtn');},
+  done:function(){return state.sealed;}},
+ {tab:null,text:'最後按綠色「出杯」，領你的第一份金幣',
+  target:function(){return $('serve');},
+  done:function(){return false;}}];
+function gxSetStep(i){
+ gxStepIdx=i;gxClearGlow();
+ var s=GX_STEPS[i];if(!s)return;
+ if(s.tab)gxTab(s.tab);
+ gxGlow(s.target());
+ $('gxStep').textContent='第 '+(i+1)+' / '+GX_STEPS.length+' 步';
+ $('gxText').textContent=s.text;
+ setStatus('新手第一杯：'+s.text+'。做錯沒關係，倒掉重做不扣分');}
+function gxPoll(){
+ if(gxMode==='daily'){dcChecklist();return;}
+ if(gxMode!=='guide')return;
+ gxPlaceBar();
+ var s=GX_STEPS[gxStepIdx];if(!s)return;
+ if(gxStepIdx===1&&state.fill>.35&&state.fill<.8)
+  $('gxText').textContent='很好，繼續按住…現在 '+Math.round(state.fill*100)+
+   '% 滿，八分滿就放開';
+ if(gxStepIdx===1&&state.fill>1.02)
+  $('gxText').textContent='太滿了，快放開！溢出來也沒關係，倒掉重做不扣分';
+ if(s.done()&&gxStepIdx<GX_STEPS.length-1)gxSetStep(gxStepIdx+1);}
+function startGuide(){
+ gx.prog=true;gxSave();
+ state.dcActive=false;
+ resetCup();
+ state.free=false;$('modeBtn').textContent='自由調製';
+ var milk=teaById('milk');state.tea=milk;state.mainTeaId='milk';
+ state.sugar='半糖';
+ document.querySelectorAll('#teaGrid button').forEach(function(b){
+  b.classList.toggle('on',b.dataset.teaId==='milk');});
+ document.querySelectorAll('#sugarSeg button').forEach(function(b){
+  b.classList.toggle('on',b.dataset.sugar==='半糖');});
+ document.querySelectorAll('#iceSeg button').forEach(function(b){
+  b.classList.toggle('on',+b.dataset.ice===4);});
+ setSeason('cold');setTemp('ice',true);
+ while(ices.length<4)addIce(true);
+ state.order={tea:milk,tops:['pearl'],sugar:'半糖',ice:4,temp:'ice',
+  guest:'第一位客人',milk:false,special:null};
+ state.patience=1;lastOrderSig='';updateOrderUI();refreshName();
+ gxShowBar('guide');gxSetStep(0);
+ if(gxTimer)clearInterval(gxTimer);
+ gxTimer=setInterval(gxPoll,220);
+ islandNotify('第一杯珍珠奶茶','跟著亮起來的按鈕做就好，前三杯不計時，做錯倒掉重來不扣分',
+  {icon:'茶',act:'',ms:3200});}
+function gxOnServeDone(){
+ if(gxMode==='guide'){
+  gx.done=true;gxSave();gxHideBar();
+  setTimeout(function(){
+   confetti(70);unlockSnd();
+   islandNotify('第一杯完成！','自由調製、飲料圖鑑、每日一杯解鎖了。再完成 2 杯，商店與手作工坊也開',
+    {icon:'讚',act:'',ms:3600});},600);}
+ else if(gx.prog&&state.done===2){
+  setTimeout(function(){islandNotify('新功能解鎖','商店升級、每日任務、成就、手作工坊都開了',
+   {icon:'開',act:'',ms:3200});},600);}
+ else if(gx.prog&&state.done>=3){
+  gx.prog=false;gxSave();
+  setTimeout(function(){islandNotify('全部解鎖','聊天室、排行榜、第一人稱模式都開了，正式開店！',
+   {icon:'店',act:'',ms:3200});},600);}
+ applyUnlocks();}
+
+/* 開始營業:新玩家直接進引導第一杯,不先跳教學頁 */
+var _btnPlayGx=$('btnPlay').onclick;
+$('btnPlay').onclick=function(){
+ var fresh=gxIsNew();
+ if(fresh)G.tutSeen=true;
+ _btnPlayGx.call(this);
+ if(fresh&&!$('menu').classList.contains('show'))startGuide();
+ else applyUnlocks();};
+var _showMenuGx=showMenu;
+showMenu=function(){_showMenuGx();applyUnlocks();};
+
+/* ---------- 錯誤寬容:倒掉不扣分、拿掉上一份料、新手不計時 ---------- */
+var _dumpGx=$('dumpBtn').onclick;
+$('dumpBtn').onclick=function(){
+ var had=state.fill>.02||Object.keys(state.toppings).length>0;
+ _dumpGx.call(this);
+ if(had&&!state.free&&state.order){
+  if(gxNoTimer())state.patience=1;
+  else state.patience=Math.max(state.patience,.85);
+  updateOrderUI();
+  setStatus(gxNoTimer()?'倒掉了，不扣分、客人耐心不變，重新來一杯就好':
+   '倒掉了，不扣分，客人還願意等你重新調');}
+ if(gxMode==='guide')gxSetStep(0);};
+var undoBtn=document.createElement('button');undoBtn.id='undoTopBtn';undoBtn.type='button';
+undoBtn.innerHTML='<span class="chip"><svg class="bIc" aria-hidden="true">'+
+ '<use href="#i-dump"/></svg></span><span class="bTx">拿掉上一份料'+
+ '<small>按錯不用倒整杯</small></span>';
+var finGrid=document.querySelector('#page-fin .grid');
+if(finGrid)finGrid.appendChild(undoBtn);
+undoBtn.onclick=function(){audio();
+ if(state.busy){setStatus('等這杯處理完再調整');return;}
+ if(state.sealed){setStatus('已封膜，料拿不出來了；倒掉重做不扣分');return;}
+ var ids=Object.keys(state.toppings).filter(function(id){
+  return state.toppings[id]>0;});
+ if(!ids.length){setStatus('杯子裡還沒有配料');return;}
+ /* 以最後加入的實體為準,沒有實體(布丁動畫中)就拿最後一份 */
+ var lastItem=topItems[topItems.length-1];
+ var id=lastItem?lastItem.id:ids[ids.length-1];
+ if(lastItem&&lastItem.id===id){
+  topItems.pop();cupGroup.remove(lastItem.g);}
+ state.toppings[id]--;
+ if(state.toppings[id]<=0)delete state.toppings[id];
+ if(id==='pudding')state.puddingMashed=false;
+ refreshTopBadges();refreshName();rebuildLiquid();
+ setStatus('拿掉一份'+topName(id)+'了，不扣分，繼續調就好');};
+/* 耐心倒數:新手前三杯與每日一杯不計時(攔截 updateOrderUI 顯示) */
+setInterval(function(){
+ if(gxNoTimer()&&!state.free&&state.order&&state.patience<1){
+  state.patience=1;updateOrderUI();}
+ var sub=$('wantSub');
+ if(sub&&gxNoTimer()&&!state.free&&state.order&&
+    sub.textContent.indexOf('不計時')<0)
+  sub.textContent+=' · 不計時，慢慢來';},600);
+
+/* ---------- 每日一杯:日期決定配方,全員同題 ---------- */
+function dcSeed(str){var h=2166136261;
+ for(var i=0;i<str.length;i++){h^=str.charCodeAt(i);
+  h=Math.imul(h,16777619)>>>0;}
+ return function(){h=Math.imul(h^h>>>15,2246822507)>>>0;
+  h=Math.imul(h^h>>>13,3266489909)>>>0;
+  return ((h^h>>>16)>>>0)/4294967296;};}
+function dcRecipe(dayStr){
+ var rnd=dcSeed('bacon-daily-'+dayStr);
+ var cold=TEAS.filter(function(t){return !t.hot&&t.id!=='water';});
+ var tea=cold[Math.floor(rnd()*cold.length)];
+ var pool=TOPS.map(function(t){return t.id;}),tops=[];
+ while(tops.length<2){
+  var id=pool[Math.floor(rnd()*pool.length)];
+  if(tops.indexOf(id)<0)tops.push(id);}
+ var sugars=['無糖','微糖','半糖','全糖'];
+ var ices=[0,2,4,4,7];
+ return {tea:tea,tops:tops,sugar:sugars[Math.floor(rnd()*4)],
+  ice:ices[Math.floor(rnd()*ices.length)],temp:'ice'};}
+function dcRecipeText(r){
+ return r.tea.name+'＋'+r.tops.map(topName).join('＋')+' · '+r.sugar+
+  ' · '+iceName(r.ice);}
+function dcDoneToday(){return dc.date===todayStr()&&dc.score>0;}
+function dcRefreshMenu(){
+ var sub=$('dailySub');if(!sub)return;
+ var r=dcRecipe(todayStr());
+ sub.textContent=dcDoneToday()?
+  '今天已完成 '+dc.best+' 分・連續 '+dc.streak+' 天，明天換新題':
+  '今天全員同題：'+dcRecipeText(r);}
+(function buildDailyBtn(){
+ var free=$('btnFree');if(!free||!free.parentNode)return;
+ var b=document.createElement('button');b.id='btnDaily';b.type='button';
+ b.innerHTML='每日一杯<small id="dailySub">今天全員同題</small>';
+ free.parentNode.insertBefore(b,free.nextSibling);
+ b.onclick=function(){audio();showDaily();};})();
+function showDaily(){
+ var r=dcRecipe(todayStr()),done=dcDoneToday();
+ var html='<p>每天一杯，全世界的店長都做同一杯。照著配方調，'+
+  '不計時、做錯可以倒掉重來不扣分。完成後可以複製結果貼到社群，'+
+  '跟朋友比誰分數高。</p>'+
+  '<div class="dcRecipe"><b>今日配方</b><span>'+esc(dcRecipeText(r))+
+  '</span><small>倒滿八分以上，封膜有加分</small></div>'+
+  (done?'<p>今天已完成，最高 <b style="color:#ffd166">'+dc.best+
+   ' 分</b>，連續完成 '+dc.streak+' 天。可以再練習一次，'+
+   '分數更高會更新紀錄，明天換新題。</p>':
+   '<p>第一次完成領金幣獎勵，分數越高領越多。</p>')+
+  '<div class="sheetBtns">'+
+  (done?'<button data-act="dcCopy">複製今日結果</button>':'')+
+  '<button class="btnMain" data-act="dcStart">'+
+  (done?'再練習一次':'開始做今日這杯')+'</button></div>';
+ openSheet('每日一杯 · '+todayStr(),html,'daily');}
+function startDaily(){
+ if(isBanned&&!isAdmin){checkBan();return;}
+ closeSheet();hideMenu();
+ if($('menu').classList.contains('show'))return;
+ var r=dcRecipe(todayStr());
+ resetCup();
+ state.free=false;state.dcActive=true;
+ $('modeBtn').textContent='自由調製';
+ state.tea=r.tea;state.mainTeaId=r.tea.id;
+ document.querySelectorAll('#teaGrid button').forEach(function(b){
+  b.classList.toggle('on',b.dataset.teaId===r.tea.id);});
+ setSeason('cold');setTemp('ice',true);
+ state.order={tea:r.tea,tops:r.tops.slice(),sugar:r.sugar,ice:r.ice,
+  temp:'ice',guest:'每日一杯',milk:false,special:null,daily:true};
+ state.patience=1;lastOrderSig='';updateOrderUI();refreshName();
+ gxShowBar('daily');dcChecklist();
+ if(gxTimer)clearInterval(gxTimer);
+ gxTimer=setInterval(gxPoll,350);
+ setStatus('每日一杯：'+dcRecipeText(r)+'。不計時，慢慢調');}
+function dcEval(snap){
+ var r=dcRecipe(todayStr());
+ var teaOk=!!snap&&snap.teaId===r.tea.id;
+ var topsOk=r.tops.map(function(id){
+  return !!(snap&&snap.toppings[id]);});
+ var extra=snap?Object.keys(snap.toppings).filter(function(id){
+  return r.tops.indexOf(id)<0&&snap.toppings[id]>0;}):[];
+ var sugarOk=!!snap&&snap.sugar===r.sugar;
+ var iceOk=!!snap&&Math.abs(snap.iceCount-r.ice)<=0;
+ var fillOk=!!snap&&snap.fill>=.8&&snap.fill<=1.05;
+ return {r:r,teaOk:teaOk,topsOk:topsOk,extra:extra,sugarOk:sugarOk,
+  iceOk:iceOk,fillOk:fillOk};}
+function dcLiveSnap(){
+ var mt=mainTeaObj();
+ return {teaId:state.fill>.02?(mt.id==='mix'?(mt.from||state.mainTeaId):mt.id):'',
+  toppings:Object.assign({},state.toppings),sugar:state.sugar,
+  iceCount:ices.length,fill:state.fill,sealed:state.sealed};}
+function dcChecklist(){
+ if(gxMode!=='daily')return;
+ gxPlaceBar();
+ var ev=dcEval(dcLiveSnap()),r=ev.r;
+ function mark(ok,label){return (ok?'✓':'○')+label;}
+ $('gxStep').textContent='每日一杯';
+ $('gxText').textContent=[
+  mark(ev.teaOk,r.tea.name),
+  mark(ev.topsOk[0],topName(r.tops[0])),
+  mark(ev.topsOk[1],topName(r.tops[1])),
+  mark(ev.sugarOk,r.sugar),
+  mark(ev.iceOk,iceName(r.ice)),
+  mark(ev.fillOk,'八分滿')].join(' ');}
+function dcEmojiText(score,ev){
+ var stars=score>=90?'★★★★★':score>=75?'★★★★☆':
+  score>=55?'★★★☆☆':score>=35?'★★☆☆☆':'★☆☆☆☆';
+ function sq(ok){return ok?'🟩':'⬜';}
+ var grid=sq(ev.teaOk)+ev.topsOk.map(sq).join('')+sq(ev.sugarOk)+
+  sq(ev.iceOk)+sq(ev.fillOk);
+ return '🧋 培根茶飲・每日一杯 '+todayStr()+'\n'+
+  dcRecipeText(ev.r)+'\n'+grid+' '+score+' 分 '+stars+
+  (dc.streak>1?'\n連續完成 '+dc.streak+' 天':'')+
+  '\n你也來調一杯比比看';}
+function copyText(txt,doneMsg){
+ function fallback(){
+  var ta=document.createElement('textarea');ta.value=txt;
+  ta.style.position='fixed';ta.style.opacity='0';
+  document.body.appendChild(ta);ta.select();
+  try{document.execCommand('copy');}catch(e){}
+  ta.remove();floatText(doneMsg,50,26,22);}
+ if(navigator.clipboard&&navigator.clipboard.writeText)
+  navigator.clipboard.writeText(txt).then(function(){
+   floatText(doneMsg,50,26,22);},fallback);
+ else fallback();}
+
+/* ---------- 分享圖片卡 ---------- */
+var scLast=null,scBlob=null,scUrl='';
+function scDraw(snap,score){
+ var W=1080,H=1350,c=document.createElement('canvas');
+ c.width=W;c.height=H;
+ var g=c.getContext('2d');
+ var bg=g.createLinearGradient(0,0,0,H);
+ bg.addColorStop(0,'#17352c');bg.addColorStop(.55,'#241a12');
+ bg.addColorStop(1,'#1a120c');
+ g.fillStyle=bg;g.fillRect(0,0,W,H);
+ g.fillStyle='rgba(255,209,102,.10)';
+ for(var i=0;i<26;i++){g.beginPath();
+  g.arc((i*173)%W,(i*311)%H,14+(i%5)*9,0,6.29);g.fill();}
+ g.textAlign='center';
+ g.fillStyle='#ffd166';g.font='900 44px "PingFang TC","Microsoft JhengHei",sans-serif';
+ g.fillText(snap.daily?'每日一杯 · '+todayStr():'培根茶飲・調飲大師',W/2,104);
+ /* 杯子 */
+ var cx=W/2,topY=210,botY=900,topW=430,botW=300;
+ g.save();
+ g.beginPath();
+ g.moveTo(cx-topW/2,topY);g.lineTo(cx+topW/2,topY);
+ g.lineTo(cx+botW/2,botY);g.lineTo(cx-botW/2,botY);g.closePath();
+ g.clip();
+ g.fillStyle='rgba(255,255,255,.16)';g.fillRect(cx-topW/2,topY,topW,botY-topY);
+ var fillH=(botY-topY)*Math.min(1,Math.max(.25,snap.fill||.85));
+ var liqY=botY-fillH;
+ g.fillStyle=snap.teaCss||'#cf9a5e';
+ g.fillRect(cx-topW/2,liqY,topW,fillH);
+ g.fillStyle='rgba(255,255,255,.28)';
+ g.fillRect(cx-topW/2,liqY,topW,16);
+ /* 配料 */
+ var tops=Object.keys(snap.toppings||{});
+ var seed=7;function rnd(){seed=(seed*1103515245+12345)%2147483648;
+  return seed/2147483648;}
+ tops.forEach(function(id){
+  var col={pearl:'#2a1408',coconut:'#fff6e6',pudding:'#f2c14e',
+   taroball:'#b08ac8',sweetpotato:'#f0a83c',grassjelly:'#241612',
+   aiyu:'#f7e8a8',lemon:'#f7d94c',orange:'#f59a2e',strawberry:'#c81e3a',
+   cheesecap:'#fdf3dc',oreo:'#2a1c12',redbeans:'#8a2432',
+   mungbean:'#7a9a3c',taropaste:'#c8a8d8',fenguo:'#f2c84a',
+   agar:'#fdf6e3',aloe:'#d8ecc0',mint:'#2e7d32',peanut:'#e8d0a8'}[id]||'#3a2412';
+  var floaty=['lemon','orange','mint','cheesecap','oreo'].indexOf(id)>=0;
+  g.fillStyle=col;
+  for(var k=0;k<16;k++){
+   var x=cx-topW/2+40+rnd()*(topW-80);
+   var y=floaty?liqY+18+rnd()*46:botY-34-rnd()*130;
+   g.beginPath();g.arc(x,y,floaty?17:21,0,6.29);g.fill();}});
+ /* 冰塊 */
+ g.fillStyle='rgba(230,245,255,.75)';
+ for(var n=0;n<Math.min(7,snap.iceCount||0);n++){
+  g.save();g.translate(cx-130+rnd()*260,liqY+60+rnd()*190);
+  g.rotate(rnd()*.8-.4);g.fillRect(-34,-34,68,68);g.restore();}
+ g.restore();
+ g.strokeStyle='rgba(255,243,223,.85)';g.lineWidth=7;
+ g.beginPath();
+ g.moveTo(cx-topW/2,topY);g.lineTo(cx+topW/2,topY);
+ g.lineTo(cx+botW/2,botY);g.lineTo(cx-botW/2,botY);g.closePath();g.stroke();
+ /* 封膜與吸管 */
+ if(snap.sealed){g.fillStyle='#2e7d6b';
+  g.beginPath();g.ellipse(cx,topY,topW/2+8,30,0,0,6.29);g.fill();
+  g.fillStyle='#fff3df';g.font='900 30px "PingFang TC",sans-serif';
+  g.fillText('青馨符泉',cx,topY+11);}
+ g.strokeStyle='#d93a5c';g.lineWidth=30;g.lineCap='round';
+ g.beginPath();g.moveTo(cx+96,topY+8);g.lineTo(cx+196,topY-118);g.stroke();
+ g.strokeStyle='rgba(255,255,255,.85)';g.lineWidth=9;
+ g.beginPath();g.moveTo(cx+118,topY-24);g.lineTo(cx+196,topY-118);g.stroke();
+ /* 文字 */
+ g.fillStyle='#fff3df';
+ var name=snap.name||'特調';
+ g.font='900 '+(name.length>10?58:72)+'px "PingFang TC","Microsoft JhengHei",sans-serif';
+ g.fillText(name,W/2,1015,940);
+ g.font='700 38px "PingFang TC","Microsoft JhengHei",sans-serif';
+ g.fillStyle='#ffe9c9';
+ g.fillText(snap.sugar+' · '+(snap.temp==='hot'?'熱飲':
+  snap.temp==='warm'?'常溫':iceName(snap.iceCount))+
+  (snap.sealed?' · 已封膜':''),W/2,1080);
+ var stars=score>=90?'★★★★★':score>=75?'★★★★☆':
+  score>=55?'★★★☆☆':score>=35?'★★☆☆☆':'★☆☆☆☆';
+ g.fillStyle='#ffd166';g.font='900 64px sans-serif';
+ g.fillText(stars+'  '+score+' 分',W/2,1170);
+ var nick=(typeof nickName==='function'&&nickName())||'';
+ g.fillStyle='rgba(255,243,223,.88)';
+ g.font='700 36px "PingFang TC","Microsoft JhengHei",sans-serif';
+ g.fillText((nick?'店長 '+nick+' 調的 · ':'')+'培根茶飲・調飲大師',W/2,1252);
+ return c;}
+function scPrepare(snap,score){
+ scLast={snap:snap,score:score};scBlob=null;
+ if(scUrl){URL.revokeObjectURL(scUrl);scUrl='';}
+ var c=scDraw(snap,score);
+ var url=c.toDataURL('image/png');
+ if(c.toBlob)c.toBlob(function(b){scBlob=b;
+  if(b)scUrl=URL.createObjectURL(b);},'image/png');
+ return url;}
+function scDownload(){
+ if(!scLast)return;
+ var a=document.createElement('a');
+ a.download='培根茶飲-'+(scLast.snap.name||'特調')+'.png';
+ a.href=scUrl||scDraw(scLast.snap,scLast.score).toDataURL('image/png');
+ document.body.appendChild(a);a.click();a.remove();
+ floatText('圖片已下載，去分享吧',50,26,22);}
+function scShare(){
+ if(!scLast)return;
+ var txt=scLast.snap.daily&&scLast.emoji?scLast.emoji:
+  '我調了一杯「'+scLast.snap.name+'」，'+scLast.score+
+  ' 分！培根茶飲・調飲大師，你也來調一杯';
+ function fallback(){copyText(txt,'分享文字已複製，圖片也下載好了');scDownload();}
+ try{
+  if(scBlob&&navigator.canShare&&navigator.share){
+   var file=new File([scBlob],'bacon-tea-drink.png',{type:'image/png'});
+   if(navigator.canShare({files:[file]})){
+    navigator.share({files:[file],title:'培根茶飲・調飲大師',text:txt})
+     .catch(function(){});return;}}
+  if(navigator.share){
+   navigator.share({title:'培根茶飲・調飲大師',text:txt})
+    .catch(function(){});return;}
+ }catch(e){}
+ fallback();}
+
+/* ---------- 出杯攔截:結算後注入每日結果與分享卡 ---------- */
+var gxSnap=null;
+$('serve').addEventListener('pointerdown',function(){
+ if(state.fill<.15||state.busy){gxSnap=null;return;}
+ var mt=mainTeaObj();
+ gxSnap={name:drinkName(),sugar:state.sugar,temp:state.temp,
+  iceCount:ices.length,fill:state.fill,sealed:state.sealed,
+  toppings:Object.assign({},state.toppings),
+  teaId:mt.id==='mix'?(mt.from||state.mainTeaId):mt.id,
+  teaCss:(teaById(mt.id==='mix'?(mt.from||state.mainTeaId):mt.id)||{}).css,
+  daily:!!state.dcActive,free:state.free};},true);
+$('serve').addEventListener('click',function(){
+ var snap=gxSnap;gxSnap=null;
+ if(!snap)return;
+ setTimeout(function(){
+  if(currentSheet!=='result'||!$('sheet').classList.contains('show'))return;
+  var scoreEl=document.querySelector('#sheetBody .resultScore');
+  var score=scoreEl?parseInt(scoreEl.textContent,10)||0:0;
+  var wasDaily=snap.daily;
+  if(wasDaily){
+   state.dcActive=false;gxHideBar();
+   var ev=dcEval(snap);
+   var first=!dcDoneToday();
+   var prevBest=dc.date===todayStr()?dc.best:0;
+   if(first){
+    var yesterday=new Date();yesterday.setDate(yesterday.getDate()-1);
+    var yKey=yesterday.getFullYear()+'-'+(yesterday.getMonth()+1)+'-'+
+     yesterday.getDate();
+    dc.streak=(dc.lastDate===yKey)?(dc.streak||0)+1:1;
+    dc.lastDate=todayStr();
+    var reward=60+score;
+    addCoins(reward);G.earned+=reward;
+    snap.dcReward=reward;}
+   dc.date=todayStr();dc.score=score;
+   dc.best=Math.max(prevBest,score);
+   snap.emoji=dcEmojiText(dc.best,ev);
+   dc.emoji=snap.emoji;
+   dcSave();refreshHUD();dcRefreshMenu();
+   snap.dcEv=ev;snap.dcFirst=first;}
+  gxOnServeDone();
+  /* 注入分享區 */
+  var body=$('sheetBody');
+  if(body.querySelector('.scBox'))return;
+  var imgUrl=scPrepare(snap,score);
+  var box=document.createElement('div');box.className='scBox';
+  var dailyHtml='';
+  if(wasDaily){
+   dailyHtml='<div class="dcResult"><b>每日一杯完成</b>'+
+    '<pre>'+esc(snap.emoji)+'</pre>'+
+    (snap.dcReward?'<span>每日獎勵 金幣 +'+snap.dcReward+'</span>':
+     '<span>今天獎勵已領過，這次是練習，分數更高會更新紀錄</span>')+
+    '</div>';}
+  box.innerHTML=dailyHtml+
+   '<img class="scImg" alt="飲料分享卡預覽" src="'+imgUrl+'">'+
+   '<div class="sheetBtns scBtns">'+
+   '<button class="btnMain" data-act="scShare">分享這杯</button>'+
+   '<button data-act="scDownload">下載圖片</button>'+
+   (wasDaily?'<button data-act="dcCopy">複製結果</button>':
+    '<button data-act="scCopy">複製文字</button>')+'</div>';
+  var btns=body.querySelector('.sheetBtns');
+  if(btns)body.insertBefore(box,btns);else body.appendChild(box);
+ },60);});
+$('sheetBody').addEventListener('click',function(e){
+ var b=e.target.closest('[data-act]');if(!b)return;
+ var act=b.dataset.act;
+ if(act==='dcStart'){audio();startDaily();}
+ else if(act==='dcCopy'){audio();
+  var ev=dcEval(dcLiveSnap());
+  var txt=(dc.date===todayStr()&&dc.emoji)||
+   (scLast&&scLast.snap.emoji)||
+   dcEmojiText(dc.best||dc.score||0,ev);
+  copyText(txt,'今日結果已複製，貼去社群吧');}
+ else if(act==='scShare'){audio();scShare();}
+ else if(act==='scDownload'){audio();scDownload();}
+ else if(act==='scCopy'){audio();
+  if(scLast)copyText('我調了一杯「'+scLast.snap.name+'」，'+
+   scLast.score+' 分！培根茶飲・調飲大師，你也來調一杯',
+   '分享文字已複製');}});
+/* 離開每日模式(切自由/回選單)就收起清單 */
+$('modeBtn').addEventListener('click',function(){
+ if(state.dcActive){state.dcActive=false;gxHideBar();}});
+$('btnFree').addEventListener('click',function(){
+ if(state.dcActive){state.dcActive=false;gxHideBar();}});
+var _hideMenuGx=hideMenu;
+hideMenu=function(){_hideMenuGx();gxPlaceBar();};
+
+/* 存檔還原引導/每日狀態;重置進度一併清掉 */
+var _applySaveGx=applySaveData;
+applySaveData=function(data){
+ var ok=_applySaveGx(data);
+ if(ok&&data&&data.G){
+  if(data.G.gx){gx.done=!!data.G.gx.done;gx.prog=!!data.G.gx.prog;gxSave();}
+  if(data.G.dc&&data.G.dc.date){
+   dc={date:data.G.dc.date,score:+data.G.dc.score||0,
+    best:+data.G.dc.best||0,streak:+data.G.dc.streak||0,
+    lastDate:data.G.dc.lastDate||'',
+    emoji:String(data.G.dc.emoji||'').slice(0,300)};dcSave();}
+  applyUnlocks();}
+ return ok;};
+var _resetSaveGx=resetSave;
+resetSave=function(btn){
+ var confirmed=btn&&btn.dataset.confirm==='1';
+ _resetSaveGx(btn);
+ if(confirmed){gx={done:false,prog:false};dc={score:0,best:0,streak:0};
+  try{localStorage.removeItem(GX_KEY);
+   localStorage.removeItem(DC_KEY);}catch(e){}
+  gxHideBar();state.dcActive=false;applyUnlocks();}};
+
+/* 啟動完成:收起載入畫面,套用解鎖與每日狀態 */
+applyUnlocks();dcRefreshMenu();
+if(window.__bootDone)window.__bootDone();
 
 animate();
 })();
