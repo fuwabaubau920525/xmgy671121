@@ -6,8 +6,12 @@
 <title>培根茶飲・調飲大師</title>
 <script>
 /* 搬家:新網址 drinkgame.bctech.cc.cd / 舊網址 GitHub Pages。
+   還沒進過新版:每次打開舊網址都跳遷移通知,可進入或先忽略;
    進過新版就記住(這台裝置),之後開舊網址直接導去新版;
-   從新版按「返回舊版」會帶 stay=old,這次先留在舊版不被導走。 */
+   從新版按「返回舊版」會帶 stay=old,這次先留在舊版不被導走。
+   新舊網址的本機資料不互通,所以跳轉時把玩家身分(pid/暱稱)
+   帶過去沿用,進新版不會被當新客人即時生成一組新紀錄。
+   旗標同時存 localStorage 與 cookie,任一邊還在就認得。 */
 (function(){try{
  var h=location.hostname,q=location.search||'';
  var force=/[?&]site=(new|old)(?:&|$)/.exec(q);
@@ -16,24 +20,97 @@
  window.__migSite=site;
  window.__migNewUrl='https://drinkgame.bctech.cc.cd/';
  window.__migOldUrl='https://fuwabaubau920525.github.io/xmgy671121/drink-game/';
+ window.__migBootAt=Date.now();
+ window.__migAuthKnown=false; /* 登入狀態確認完才決定要不要跳提示 */
+ window.__migCloudDone=false; /* 雲端存檔檢查完(帳號可能已記住遷移) */
+ function migGet(k){
+  try{var v=localStorage.getItem(k);if(v)return v;}catch(e){}
+  try{var m=new RegExp('(?:^|; )'+k+'=([^;]*)').exec(document.cookie);
+   if(m)return decodeURIComponent(m[1]);}catch(e){}
+  return '';}
+ function migSet(k,v){
+  try{localStorage.setItem(k,v);}catch(e){}
+  try{document.cookie=k+'='+encodeURIComponent(v)+
+   ';max-age='+(400*24*3600)+';path=/;SameSite=Lax'+
+   (location.protocol==='https:'?';Secure':'');}catch(e){}}
+ window.__migRemember=function(){window.__migFlag=1;
+  migSet('baconTeaMigNew','1');};
+ /* 沿用跳轉帶來的玩家身分,不要在新網址生成新的 */
+ var pidM=/[?&]migpid=([A-Za-z0-9_-]{4,64})(?:&|$)/.exec(q);
+ var nickM=/[?&]mignick=([^&]*)/.exec(q);
+ if(pidM){try{localStorage.setItem('baconTeaPlayerId',pidM[1]);}catch(e){}}
+ if(nickM){try{var nn=decodeURIComponent(nickM[1]).slice(0,16);
+  if(nn)localStorage.setItem('baconTeaNickname',nn);}catch(e){}}
  var stay=false;
  if(/[?&]stay=old(?:&|$)/.test(q)){
   stay=true;
-  try{sessionStorage.setItem('baconTeaMigStay','1');}catch(e){}
-  try{history.replaceState(null,'',location.pathname);}catch(e){}}
+  try{sessionStorage.setItem('baconTeaMigStay','1');}catch(e){}}
  else{try{stay=sessionStorage.getItem('baconTeaMigStay')==='1';}catch(e){}}
  window.__migStay=stay;
- var remembered=false;
- try{remembered=localStorage.getItem('baconTeaMigNew')==='1';}catch(e){}
- if(site==='new'){
-  remembered=true;
-  try{localStorage.setItem('baconTeaMigNew','1');}catch(e){}}
+ if(pidM||nickM||/[?&]stay=old(?:&|$)/.test(q)){
+  /* 用過的身分參數從網址拿掉,複製連結不會帶著別人的身分 */
+  try{var keep=q.replace(/^\?/,'').split('&').filter(function(p){
+   return p&&!/^(migpid|mignick|stay)=/.test(p);});
+   history.replaceState(null,'',location.pathname+
+    (keep.length?'?'+keep.join('&'):''));}catch(e){}}
+ var remembered=migGet('baconTeaMigNew')==='1';
+ if(site==='new'){remembered=true;window.__migRemember();}
  window.__migFlag=remembered?1:0;
  if(site==='old'&&remembered&&!stay){
-  location.replace(window.__migNewUrl);}
+  location.replace(window.__migNewUrl);return;}
+ /* 一次性 authtoken:點「進入新版」時即時生成一組帶過來
+    (#migtok=…&miguid=…),登入憑證加密存在雲端存檔裡,
+    這裡兌換後立刻刪掉那組,同一組再用就失效(防重放),
+    進新版保持登入狀態,不用再登入一次。 */
+ var hash=location.hash||'';
+ var tokM=/[#&]migtok=([A-Za-z0-9_-]{20,128})(?:&|$)/.exec(hash);
+ var uidM=/[#&]miguid=([A-Za-z0-9_-]{4,128})(?:&|$)/.exec(hash);
+ /* 只接受從新/舊版自己跳轉帶來的 token,別人貼的連結不兌換,
+    免得被塞一組別人的登入狀態 */
+ var refHost='';
+ try{refHost=new URL(document.referrer).hostname;}catch(e){}
+ var refOk=refHost==='drinkgame.bctech.cc.cd'||
+  refHost==='fuwabaubau920525.github.io';
+ if(tokM&&uidM&&refOk&&window.crypto&&crypto.subtle){
+  try{history.replaceState(null,'',location.pathname+location.search);}
+  catch(e){}
+  var b64d=function(s){s=s.replace(/-/g,'+').replace(/_/g,'/');
+   while(s.length%4)s+='=';var bin=atob(s),out=new Uint8Array(bin.length);
+   for(var i=0;i<bin.length;i++)out[i]=bin.charCodeAt(i);return out;};
+  var dbUrl='https://bacon-drink-game-default-rtdb.firebaseio.com'+
+   '/saves/'+encodeURIComponent(uidM[1])+'/migTransfer.json';
+  var redeem=fetch(dbUrl,{headers:{'X-Firebase-ETag':'true'}})
+   .then(function(r){if(!r.ok)throw new Error('http');
+    var etag=r.headers.get('ETag');
+    return r.json().then(function(rec){return{rec:rec,etag:etag};});})
+   .then(function(x){
+    if(!x.rec||!x.rec.ct||!x.rec.iv||x.rec.exp<Date.now())
+     throw new Error('expired');
+    /* 先刪再解:刪成功這組就作廢,別人拿同一組來也兌換不到 */
+    var del={method:'DELETE',headers:{}};
+    if(x.etag)del.headers['if-match']=x.etag;
+    return fetch(dbUrl,del).then(function(r){
+     if(r.status===412)throw new Error('used'); /* 已被用過 */
+     return x.rec;});})
+   .then(function(rec){
+    return crypto.subtle.digest('SHA-256',b64d(tokM[1]))
+     .then(function(digest){
+      return crypto.subtle.importKey('raw',digest,
+       {name:'AES-GCM'},false,['decrypt']);})
+     .then(function(key){
+      return crypto.subtle.decrypt(
+       {name:'AES-GCM',iv:b64d(rec.iv)},key,b64d(rec.ct));});})
+   .then(function(buf){
+    var payload=JSON.parse(new TextDecoder().decode(buf));
+    if(payload&&payload.uid===uidM[1]&&payload.refreshToken&&
+       payload.aud===site)
+     window.__migAuthPayload=payload;})
+   .catch(function(){/* 兌換失敗就照常手動登入,不擋遊戲 */});
+  window.__migRedeem=Promise.race([redeem,
+   new Promise(function(res){setTimeout(res,6000);})]);}
 }catch(e){}})();
 </script>
-<meta name="bacon-build" content="20261218-migration-notice-1">
+<meta name="bacon-build" content="20261218-migration-token-1">
 <meta name="description" content="自己搓愛玉、揉芋圓、熬黑糖珍珠，照客人的單慢慢調。手作工坊、每日一杯挑戰、雲端排行榜，倒太滿會溢出來喔。">
 <meta name="theme-color" content="#17352c">
 <meta name="mobile-web-app-capable" content="yes">
@@ -9250,6 +9327,10 @@ function fbPlayerId(){if(fbUid)return fbUid;var id=null;
  if(!id){id='p'+Math.random().toString(36).slice(2,9)+Date.now().toString(36);
   try{localStorage.setItem(FB_PID_KEY,id);}catch(e){}}
  return id;}
+/* 只看現有身分、不生成新的:登入狀態還沒確認前,
+   不要先生成一組訪客身分把自己變成新玩家 */
+function fbPlayerIdPeek(){if(fbUid)return fbUid;
+ try{return localStorage.getItem(FB_PID_KEY)||null;}catch(e){return null;}}
 function fbReady(){return !!(fbEnv&&fbEnv.databaseURL);}
 function fbBase(){return String(fbEnv.databaseURL||'').replace(/\/+$/,'');}
 function nickName(){var n='';try{n=localStorage.getItem(NICK_KEY)||'';}catch(e){}
@@ -9322,7 +9403,9 @@ function fbUpload(manual){
   coins:boardCoins(),cups:state.done,level:G.level,day:G.day,totalStars:G.totalStars,
   dexCount:dexGotCount(),migNew:window.__migFlag?1:undefined};
  var pid=fbPlayerId();
- return fbFetch('saves/'+pid,'PUT',payload).then(function(){
+ /* 用 PATCH 合併不要整包 PUT:整包覆寫會把雲端存檔裡的
+    migNew(已進新版旗標)洗掉,已遷移的人開舊網址就不會自動導去新版 */
+ return fbFetch('saves/'+pid,'PATCH',payload).then(function(){
   /* 沒取暱稱就不上排行榜,順手清掉自己以前的預設名紀錄 */
   if(!hasNick())return fbFetch('leaderboard/'+pid,'DELETE').catch(function(){});
   return fbFetch('leaderboard/'+pid,'PUT',{name:payload.name,
@@ -9338,13 +9421,17 @@ function fbUpload(manual){
   if(manual)floatText('上傳失敗，檢查一下網路',50,26,22,'#ff9d8a');
   return false;});}
 function fbDownload(auto){
- if(!fbReady()){if(!auto)fbSetStatus('雲端尚未連上，暫時無法下載',false);return;}
- if(fbBusy)return;fbBusy=true;
+ if(!fbReady()){window.__migCloudDone=true;
+  if(!auto)fbSetStatus('雲端尚未連上，暫時無法下載',false);return;}
+ if(fbBusy){setTimeout(function(){fbDownload(auto);},900);return;}
+ fbBusy=true;
  fbFetch('saves/'+fbPlayerId(),'GET').then(function(payload){
-  fbBusy=false;fbBootPending=false;
+  fbBusy=false;fbBootPending=false;window.__migCloudDone=true;
   /* 帳號已進過新版:記住,舊網址直接導新版(按返回舊版暫留時除外) */
-  if(payload&&payload.migNew){window.__migFlag=1;
-   try{localStorage.setItem('baconTeaMigNew','1');}catch(e){}
+  if(payload&&payload.migNew){
+   if(window.__migRemember)window.__migRemember();
+   else{window.__migFlag=1;
+    try{localStorage.setItem('baconTeaMigNew','1');}catch(e){}}
    if(window.__migSite==='old'&&!window.__migStay){
     location.replace(window.__migNewUrl);return;}}
   if(!payload||!payload.data){
@@ -9360,6 +9447,7 @@ function fbDownload(auto){
    if(currentSheet==='settings')showSettings();
   }else fbSetStatus('雲端存檔格式不正確',false);
  }).catch(function(e){fbBusy=false;fbBootPending=false;
+  window.__migCloudDone=true;
   fbSetStatus('下載失敗：'+e.message,false);
   if(!auto)floatText('下載失敗，檢查一下網路',50,26,22,'#ff9d8a');});}
 function fbSaveEnv(){
@@ -9672,11 +9760,11 @@ function onlineList(){
   .filter(function(x){return now-x.at<50000;})
   .sort(function(a,b){return (b.admin-a.admin)||(b.at-a.at);});}
 function isOnlinePid(id){
- if(id&&id===fbPlayerId())return true;
+ if(id&&id===fbPlayerIdPeek())return true;
  var r=id&&presenceData?presenceData[id]:null;
  return !!(r&&Date.now()-(+r.at||0)<50000);}
 function renderOnline(){
- var list=onlineList(),mine=fbPlayerId();
+ var list=onlineList(),mine=fbPlayerIdPeek();
  var names=list.map(function(x){
   return '<span class="onDot"></span>'+esc(x.name)+
    (x.id===mine?'（你）':'')+(x.admin?'（管理員）':'');}).join('　');
@@ -9688,8 +9776,16 @@ function renderOnline(){
  if(cn)cn.innerHTML=names;
  var cm=$('chatMode');
  if(cm&&!chatUnread)cm.textContent='現在 '+list.length+' 人在玩・跟其他店長即時聊天';}
+var presenceWaitTimer=null;
 function presenceBeat(){
  if(!fbReady()||(isBanned&&!isAdmin))return;
+ /* 登入狀態還沒確認前先不要報到:免得進新版先生成一組
+    訪客在線紀錄,登入後又變成帳號那一組 */
+ if(!window.__migAuthKnown&&
+    Date.now()-(window.__migBootAt||0)<8000){
+  if(!presenceWaitTimer)presenceWaitTimer=setTimeout(function(){
+   presenceWaitTimer=null;presenceBeat();},1200);
+  return;}
  var body={name:presenceName(),at:Date.now()};
  if(isAdmin)body.admin=true;
  presenceData[fbPlayerId()]=body;renderOnline();
@@ -9698,10 +9794,11 @@ function fetchPresence(){
  if(!fbReady()){renderOnline();return Promise.resolve(presenceData);}
  return fbFetch('presence','GET').then(function(d){
   presenceData=d||{};
-  if(!presenceData[fbPlayerId()]){
+  var mine=fbPlayerIdPeek();
+  if(mine&&!presenceData[mine]){
    var me={name:presenceName(),at:Date.now()};
    if(isAdmin)me.admin=true;
-   presenceData[fbPlayerId()]=me;}
+   presenceData[mine]=me;}
   renderOnline();return presenceData;
  }).catch(function(){renderOnline();return presenceData;});}
 presenceBeat();fetchPresence();
@@ -9710,7 +9807,8 @@ setInterval(fetchPresence,10000);
 document.addEventListener('visibilitychange',function(){
  if(!document.hidden){presenceBeat();fetchPresence();}});
 addEventListener('pagehide',function(){
- try{fetch(fbBase()+'/presence/'+fbPlayerId()+'.json',
+ var mine=fbPlayerIdPeek();if(!mine)return;
+ try{fetch(fbBase()+'/presence/'+mine+'.json',
   {method:'DELETE',keepalive:true});}catch(e){}});
 
 /* ===== 即時聊天室:所有玩家即時同步,手機全螢幕大面板 ===== */
@@ -10091,7 +10189,9 @@ function gUpdateUI(){
   if(h)h.textContent='登入後進度存到雲端存檔，換裝置也能接續；不登入也能玩。';}}
 function gOnUser(user){
  var wasUid=fbUid;
+ window.__migAuthKnown=true;
  fbUid=user?user.uid:null;
+ if(user&&fbUid!==wasUid)window.__migCloudDone=false;
  fbUserName=user?(user.displayName||''):'' ;
  fbEmail=user?String(user.email||'').trim().toLowerCase():'';
  isAdmin=!!(user&&ADMIN_EMAILS.indexOf(fbEmail)>=0);
@@ -10132,8 +10232,47 @@ function gToggle(){
    .catch(function(){floatText('登出失敗，檢查一下網路',50,26,22,'#ff9d8a');});return;}
  gSignIn();}
 var btnG=$('btnGoogle');if(btnG)btnG.onclick=gToggle;
-/* 開遊戲就靜默檢查登入狀態,已登入自動載入雲端存檔 */
-setTimeout(function(){gEnsureAuth().catch(function(){});},1200);
+/* 一次性 authtoken 兌換到的登入憑證:寫回登入儲存區,
+   等下初始化登入時就直接是登入狀態,不用再登入一次 */
+function applyMigAuth(){
+ var p=window.__migAuthPayload;
+ if(!p||!p.refreshToken)return Promise.resolve();
+ window.__migAuthPayload=null;
+ var now=Date.now();
+ var userJson={uid:p.uid,email:p.email||'',emailVerified:true,
+  displayName:p.name||null,isAnonymous:false,photoURL:p.photo||null,
+  providerData:[{providerId:'google.com',uid:p.email||p.uid,
+   displayName:p.name||null,email:p.email||null,phoneNumber:null,
+   photoURL:p.photo||null}],
+  stsTokenManager:{refreshToken:p.refreshToken,
+   accessToken:p.accessToken||'',expirationTime:p.expAt||now},
+  createdAt:String(now),lastLoginAt:String(now),
+  apiKey:p.apiKey||fbEnv.apiKey,appName:'[DEFAULT]'};
+ var key='firebase:authUser:'+userJson.apiKey+':[DEFAULT]';
+ try{localStorage.setItem(key,JSON.stringify(userJson));}catch(e){}
+ return new Promise(function(res){
+  var done=false;var finish=function(){if(!done){done=true;res();}};
+  setTimeout(finish,2500);
+  try{
+   var open=indexedDB.open('firebaseLocalStorageDb',1);
+   open.onupgradeneeded=function(){
+    try{open.result.createObjectStore('firebaseLocalStorage',
+     {keyPath:'fbase_key'});}catch(e){}};
+   open.onerror=finish;
+   open.onsuccess=function(){try{
+    var tx=open.result.transaction('firebaseLocalStorage','readwrite');
+    tx.objectStore('firebaseLocalStorage')
+     .put({fbase_key:key,value:userJson});
+    tx.oncomplete=finish;tx.onerror=finish;
+   }catch(e){finish();}};
+  }catch(e){finish();}});}
+/* 開遊戲就靜默檢查登入狀態,已登入自動載入雲端存檔;
+   有帶一次性 token 過來就先兌換完再初始化登入 */
+(function(){
+ var start=function(){applyMigAuth().then(function(){
+  gEnsureAuth().catch(function(){window.__migAuthKnown=true;});});};
+ if(window.__migRedeem)window.__migRedeem.then(start);
+ else setTimeout(start,1200);})();
 setInterval(function(){
  if(gAuth&&gAuth.currentUser)gAuth.currentUser.getIdToken()
   .then(function(t){fbIdToken=t||'';}).catch(function(){});},20*60*1000);
@@ -10141,7 +10280,13 @@ setInterval(function(){
 setInterval(function(){saveLocalBoard();
  if(cloudDirty&&fbReady()&&!fbBusy&&!fbBootPending)fbUpload(false);},4000);
 if(fbReady()){fbBootPending=true;
- setTimeout(function(){fbDownload(true);},600);}
+ /* 等登入狀態確認再下載:已登入由登入流程下載帳號存檔,
+    未登入才下載訪客存檔,免得先生成一組訪客身分 */
+ (function bootDl(){
+  if(window.__migAuthKnown){
+   if(!fbUid)fbDownload(true);return;}
+  if(Date.now()-(window.__migBootAt||0)>8000){fbDownload(true);return;}
+  setTimeout(bootDl,400);})();}
 
 /* 結算 */
 var lastSnap=null;
@@ -12044,7 +12189,7 @@ function animate(){
    聊天新訊息、朋友上線、活動開始都從螢幕上方彈出,2 秒後縮回去;
    有新版本跳提示卡給按鈕重整;每日登入連續獎勵、尖峰加倍、每日活動、
    本週賽季結算、圖鑑里程碑、離線收益、明日預告,讓人明天還想回來。 */
-var APP_BUILD='20261218-migration-notice-1';
+var APP_BUILD='20261218-migration-token-1';
 
 /* ---------- 動態島 ---------- */
 var islQueue=[],islShowing=false,islHideTimer=null,islRetractTimer=null,islAct='';
@@ -12687,7 +12832,7 @@ function logEvent(type,msg){
   logDedupe[key]=now;logSessionCount++;
   var entry={at:now,type:String(type||'info').slice(0,20),msg:msg,
    name:(typeof nickName==='function'?nickName():'')||fbUserName||'',
-   email:fbEmail||'',pid:fbPlayerId(),build:APP_BUILD};
+   email:fbEmail||'',pid:fbPlayerIdPeek()||'',build:APP_BUILD};
   fbFetch('logs','POST',entry).catch(function(){});
  }catch(e){}}
 window.addEventListener('error',function(e){
@@ -13528,8 +13673,10 @@ $('perfSkip').onclick=function(){
 
 
 /* ---------- 搬家通知 / 返回舊版 ----------
-   舊網址:跳遷移通知,可進入新版或先忽略(忽略後 3 天內不再跳,
-   但左邊留一顆「前往新版」小鈕)。
+   舊網址:每次打開都跳遷移通知,可進入新版或先忽略
+   (忽略只是這次先關掉,左邊留一顆「前往新版」小鈕)。
+   點進入新版:即時生成一組一次性 authtoken 帶過去,
+   進新版保持登入狀態,token 用完就失效、防重放。
    新網址:多一顆「返回舊版」(主選單裡也有),按了暫時留在舊版。
    進入新版後記住:這台裝置 + 登入帳號的雲端存檔,之後開舊網址直接導新版。 */
 (function(){
@@ -13563,17 +13710,69 @@ $('perfSkip').onclick=function(){
   /* 登入中就把「已進新版」寫進帳號存檔,換裝置也直接導新版 */
   if(!fbUid||typeof fbFetch!=='function')return Promise.resolve();
   return fbFetch('saves/'+fbUid,'PATCH',{migNew:1}).catch(function(){});}
- function goNew(){
-  window.__migFlag=1;
-  try{localStorage.setItem('baconTeaMigNew','1');}catch(e){}
-  try{sessionStorage.removeItem('baconTeaMigStay');}catch(e){}
+ function b64u(buf){var bin='',bytes=new Uint8Array(buf);
+  for(var i=0;i<bytes.length;i++)bin+=String.fromCharCode(bytes[i]);
+  return btoa(bin).replace(/\+/g,'-').replace(/\//g,'_')
+   .replace(/=+$/,'');}
+ /* 即時生成一組一次性 authtoken:登入憑證用這組 token 加密後
+    存在雲端存檔,token 本身只放在網址 # 後面帶過去;
+    對面兌換時先刪掉存檔裡那組,同一組再用就失效(防重放),
+    5 分鐘沒用也過期。沒登入就不用生成。 */
+ function makeTransferToken(targetSite){
+  if(!fbUid||!gAuth||!gAuth.currentUser||
+     !window.crypto||!crypto.subtle)return Promise.resolve('');
+  var u=gAuth.currentUser,rt=u.refreshToken;
+  if(!rt)return Promise.resolve('');
+  var tokenBytes=crypto.getRandomValues(new Uint8Array(32));
+  var token=b64u(tokenBytes),iv=crypto.getRandomValues(new Uint8Array(12));
+  return u.getIdToken().catch(function(){return '';})
+   .then(function(idTok){
+    var payload=JSON.stringify({uid:fbUid,email:fbEmail,
+     aud:targetSite,name:fbUserName,photo:u.photoURL||'',refreshToken:rt,
+     accessToken:idTok||'',expAt:Date.now()+50*60*1000,
+     apiKey:fbEnv.apiKey});
+    return crypto.subtle.digest('SHA-256',tokenBytes)
+     .then(function(digest){
+      return crypto.subtle.importKey('raw',digest,
+       {name:'AES-GCM'},false,['encrypt']);})
+     .then(function(key){
+      return crypto.subtle.encrypt({name:'AES-GCM',iv:iv},key,
+       new TextEncoder().encode(payload));});})
+   .then(function(ct){
+    return fbFetch('saves/'+fbUid,'PATCH',{migNew:1,
+     migTransfer:{ct:b64u(ct),iv:b64u(iv),
+      exp:Date.now()+5*60*1000}});})
+   .then(function(){
+    return '#migtok='+token+'&miguid='+encodeURIComponent(fbUid);})
+   .catch(function(){return '';});}
+ /* 跳轉時把玩家身分一起帶過去沿用,不在對面生成新的一組 */
+ function identityQuery(){
+  var parts=[],pid=null;
+  try{pid=localStorage.getItem('baconTeaPlayerId');}catch(e){}
+  if(pid&&/^[A-Za-z0-9_-]{4,64}$/.test(pid))
+   parts.push('migpid='+encodeURIComponent(pid));
+  var nick=(typeof nickName==='function')?nickName():'';
+  if(nick)parts.push('mignick='+encodeURIComponent(nick));
+  return parts;}
+ var jumping=false;
+ function jumpWithToken(url,extraParts,targetSite){
+  if(jumping)return;jumping=true;
+  var parts=identityQuery().concat(extraParts||[]);
+  var target=url+(parts.length?'?'+parts.join('&'):'');
   var done=false;
-  function jump(){if(done)return;done=true;
-   location.href=window.__migNewUrl;}
-  setTimeout(jump,1300);
-  rememberCloud().then(jump);}
+  function jump(hash){if(done)return;done=true;
+   location.href=target+(hash||'');}
+  setTimeout(function(){jump('');},4500); /* 生成失敗就直接過去 */
+  rememberCloud();
+  makeTransferToken(targetSite).then(jump);}
+ function goNew(){
+  if(window.__migRemember)window.__migRemember();
+  else{window.__migFlag=1;
+   try{localStorage.setItem('baconTeaMigNew','1');}catch(e){}}
+  try{sessionStorage.removeItem('baconTeaMigStay');}catch(e){}
+  jumpWithToken(window.__migNewUrl,null,'new');}
  function goOld(){
-  location.href=window.__migOldUrl+'?stay=old';}
+  jumpWithToken(window.__migOldUrl,['stay=old'],'old');}
  /* 小鈕:新版=返回舊版;舊版暫留/忽略後=前往新版 */
  var pill=document.createElement('button');
  pill.id='migPill';pill.type='button';
@@ -13602,11 +13801,8 @@ $('perfSkip').onclick=function(){
   (function mark(){if(fbUid){rememberCloud();return;}
    if(tries++<15)setTimeout(mark,2000);})();
   return;}
- /* 舊網址 */
+ /* 舊網址:每次打開都跳遷移通知(先忽略也一樣下次再跳) */
  if(window.__migStay)return; /* 按返回舊版暫留:不跳通知,只留小鈕 */
- var ignoredAt=0;
- try{ignoredAt=+localStorage.getItem('baconTeaMigIgnore')||0;}catch(e){}
- if(ignoredAt&&Date.now()-ignoredAt<3*24*3600*1000)return;
  pill.style.display='none';
  var wrap=document.createElement('div');
  wrap.id='migWrap';wrap.setAttribute('role','dialog');
@@ -13614,18 +13810,24 @@ $('perfSkip').onclick=function(){
  wrap.innerHTML='<div id="migBox"><span class="migTag">搬家通知</span>'+
   '<h2>培根茶飲搬新家了</h2>'+
   '<p>新家在 <span class="migUrl">drinkgame.bctech.cc.cd</span></p>'+
-  '<p>帳號跟進度都一樣,登入同一個帳號就接得上。'+
+  '<p>帳號跟進度都一樣,點進去就保持登入狀態、直接接著玩。'+
   '進去新版之後,以後開舊網址也會自動帶你去新家。</p>'+
   '<div id="migBtns"><button id="migGo" type="button">進入新版</button>'+
   '<button id="migLater" type="button">先忽略</button></div></div>';
  document.body.appendChild(wrap);
- /* 稍等一下:帳號已記住的人會先被導去新版,不用看到通知 */
- setTimeout(function(){
+ /* 等登入與雲端存檔檢查完再跳:帳號已進過新版的人會先被
+    直接導去新家,不會先閃一下通知;還沒進過的每次都跳 */
+ var promptStart=Date.now();
+ (function showPrompt(){
   if(window.__migFlag&&!window.__migStay)return;
-  wrap.classList.add('show');},3200);
+  var checked=window.__migAuthKnown&&window.__migCloudDone;
+  if((checked&&Date.now()-promptStart>600)||
+     Date.now()-promptStart>12000){
+   wrap.classList.add('show');return;}
+  setTimeout(showPrompt,500);})();
  $('migGo').onclick=function(){try{audio();}catch(e){}goNew();};
  $('migLater').onclick=function(){try{audio();}catch(e){}
-  try{localStorage.setItem('baconTeaMigIgnore',String(Date.now()));}catch(e){}
+  /* 先忽略只是這次關掉,下次打開照樣跳;小鈕隨時能進新版 */
   wrap.classList.remove('show');
   pill.style.display='';};
 })();
