@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>培根茶飲・調飲大師</title>
-<meta name="bacon-build" content="20261217-fp-beta-1">
+<meta name="bacon-build" content="20261218-opt-style-1">
 <style>
 :root{color-scheme:dark;--gold:#e8b45a;--cream:#fff3df;--panel:rgba(24,16,10,.78);--line:rgba(232,180,90,.35)}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -1179,9 +1179,149 @@ body.order-collapsed #order{padding:7px 10px}
 .logRow .logMeta{opacity:.75;font-size:11.5px;word-break:break-all}
 #admLogFilter{width:auto;margin:6px 0}
 
+/* ===== 選項版面樣式自訂(玩家回饋:選項一直滑看了眼花) =====
+   經典格狀(預設):茶底/配料/完成全部攤開,一眼看完不用滑;
+   橫向滑動:一排左右滑;直向列表:一列一個往下選。
+   設定裡可選、操作欄「版面」鈕可快速切,選擇記在 localStorage。
+   杯子取景由 updateFraming() 量操作欄實際高度自動讓位,不遮杯。 */
+#optStyleBtn{flex:0 0 auto;min-height:32px;padding:4px 12px;font-size:12.5px;
+ border-radius:999px;background:rgba(27,19,13,.92);border:1px solid var(--line);
+ color:#ffd9a3;font-weight:900;white-space:nowrap;z-index:3}
+/* --- 經典格狀:格子撐滿操作欄,頁面不捲動 --- */
+body.opt-grid:not(.panel-collapsed) #panel .page.show{display:flex;flex-direction:column;overflow:hidden}
+body.opt-grid #panel .grid{flex:1 1 auto;min-height:0;grid-auto-rows:1fr;align-content:stretch}
+body.opt-grid #panel .grid button{min-height:0;height:100%;max-height:104px;align-self:center}
+body.opt-grid #page-ice .row{flex:1 1 auto}
+body.opt-grid #page-ice .seg{align-self:stretch;align-items:stretch}
+/* --- 橫向滑動:一排(橫式兩排)左右滑,吸附對齊 --- */
+body.opt-hscroll:not(.panel-collapsed) #panel .page.show{display:flex;flex-direction:column;overflow:hidden}
+body.opt-hscroll #panel .grid{flex:1 1 auto;min-height:0;display:grid;grid-auto-flow:column;
+ grid-template-rows:1fr;grid-auto-columns:96px;gap:7px;overflow-x:auto;overflow-y:hidden;
+ padding:2px 2px 6px;scroll-snap-type:x proximity;-webkit-overflow-scrolling:touch;
+ scrollbar-width:thin;scrollbar-color:rgba(232,180,90,.45) transparent}
+body.opt-hscroll #panel .grid button{scroll-snap-align:start;min-height:0;height:100%;
+ max-height:150px;align-self:center;
+ flex-direction:column;justify-content:center;text-align:center;gap:3px;padding:6px 4px}
+body.opt-hscroll #panel .grid button small,
+body.opt-list #panel .grid button small{display:block}
+body.opt-hscroll #hcBar{flex-wrap:nowrap;overflow-x:auto;overflow-y:hidden;
+ -webkit-overflow-scrolling:touch;scrollbar-width:none;padding-bottom:2px}
+body.opt-hscroll #hcBar::-webkit-scrollbar{display:none}
+body.opt-hscroll #hcBar button{flex:0 0 auto;min-height:38px}
+body.opt-hscroll #hcBar .hcStock{flex:0 0 auto;align-self:center;white-space:nowrap}
+body.opt-hscroll #page-ice .row{flex:1 1 auto}
+body.opt-hscroll #page-ice .seg{align-self:stretch;align-items:stretch}
+/* --- 直向列表:一列一個,圖示在左、名稱說明在右 --- */
+body.opt-list #panel .grid{grid-template-columns:1fr;gap:6px}
+body.opt-list #panel .grid button{flex-direction:row;justify-content:flex-start;
+ text-align:left;min-height:48px;padding:7px 12px;font-size:15px;gap:10px}
+body.opt-list #panel .grid button .chip{width:27px;height:27px}
+body.opt-list #panel .grid button .chip .bIc{width:17px;height:17px}
+
+/* --- 直式手機 --- */
+@media (max-aspect-ratio:999/1000){
+ #optStyleBtn{position:absolute;top:-41px;right:2px}
+ /* 經典格狀:5 欄緊湊格,16 款茶/20 款料一次攤完 */
+ body.opt-grid #panel{height:min(350px,50dvh)}
+ body.opt-grid #tabs button{min-height:38px}
+ body.opt-grid .grid{grid-template-columns:repeat(5,1fr);gap:5px}
+ body.opt-grid #panel .grid button{padding:3px 1px;gap:1px;border-radius:12px;
+  font-size:min(12.5px,3.15vw);letter-spacing:-.02em}
+ body.opt-grid #panel .grid button .bTx{white-space:nowrap}
+ body.opt-grid #panel .grid button .chip{width:min(17px,4.4vw);height:min(17px,4.4vw)}
+ body.opt-grid #panel .grid button .chip .bIc{width:12px;height:12px}
+ body.opt-grid #teaSeason{margin-bottom:5px}
+ body.opt-grid #teaSeason button{min-height:28px;font-size:12.5px}
+ body.opt-grid #hcBar{gap:5px;margin-bottom:5px}
+ body.opt-grid #hcBar button{min-height:31px;font-size:12.5px;padding:4px 6px}
+ body.opt-grid #hcBar .hcOpen small{display:none}
+ body.opt-grid #hcBar .hcStock{font-size:11px;white-space:nowrap;overflow:hidden;
+  text-overflow:ellipsis}
+ body.opt-grid #pour,body.opt-grid #serve{min-height:48px}
+ /* 橫向滑動:操作欄矮一點,杯子空間多一點 */
+ body.opt-hscroll #panel{height:min(272px,34dvh)}
+ body.opt-hscroll #panel .grid{grid-auto-columns:88px}
+ body.opt-hscroll #panel .grid button{font-size:13.5px}
+ body.opt-hscroll #panel .grid button small{font-size:10.5px}
+ body.opt-hscroll #teaSeason button{min-height:32px}
+ /* 直向列表:操作欄高一點,一次多看幾列 */
+ body.opt-list #panel{height:min(330px,42dvh)}
+ body.opt-grid.panel-collapsed #panel,body.opt-hscroll.panel-collapsed #panel,
+ body.opt-list.panel-collapsed #panel{height:auto}
+}
+/* 直式矮螢幕:經典格狀再壓縮,全部選項還是攤得開、杯子不被遮 */
+@media (max-aspect-ratio:999/1000) and (max-height:680px){
+ body.opt-grid #panel{height:min(318px,47dvh);padding:7px 8px 6px}
+ body.opt-grid #tabs{margin-bottom:5px}
+ body.opt-grid #tabs button{min-height:34px;font-size:12.5px}
+ body.opt-grid #panel .grid button .chip{display:none}
+ body.opt-grid #pourRow{margin-top:5px}
+ body.opt-grid #pour,body.opt-grid #serve{min-height:44px}
+ body.opt-grid #status{min-height:15px;font-size:11px;margin-top:3px}
+}
+/* --- 橫式(桌面/平板/手機橫放):右側操作欄 --- */
+@media (min-aspect-ratio:1/1){
+ #optStyleBtn{position:absolute;top:12px;right:12px;width:112px;min-height:34px}
+ #collapseBtn{width:calc(100% - 122px)}
+ body.panel-collapsed #optStyleBtn{display:none}
+ body.panel-collapsed #collapseBtn{width:100%}
+ /* 經典格狀:操作欄加寬,4 欄攤開 */
+ body.opt-grid{--sideW:clamp(336px,37vw,424px)}
+ body.opt-grid.panel-collapsed{--sideW:204px}
+ body.opt-grid #tabs{grid-template-columns:repeat(4,1fr);gap:6px}
+ body.opt-grid #tabs button{font-size:12.5px;min-height:40px;padding:5px 1px;gap:3px}
+ body.opt-grid #tabs .bIc{width:13px;height:13px}
+ body.opt-grid .grid{grid-template-columns:repeat(4,1fr);gap:6px}
+ body.opt-grid #panel .grid button{flex-direction:column;justify-content:center;
+  text-align:center;gap:2px;padding:5px 2px;font-size:13.5px}
+ body.opt-grid #panel .grid button small{font-size:10.5px}
+ body.opt-grid #panel .grid button .chip{width:21px;height:21px}
+ body.opt-grid #panel .grid button .chip .bIc{width:14px;height:14px}
+ body.opt-grid #teaSeason button{min-height:32px}
+ body.opt-grid #hcBar button{min-height:36px;font-size:13px}
+ body.opt-grid #hcBar .hcStock{font-size:11.5px}
+ /* 橫向滑動:兩排左右滑 */
+ body.opt-hscroll #panel .grid{grid-template-rows:repeat(2,1fr);grid-auto-columns:112px}
+ body.opt-hscroll #panel .grid button{font-size:14px}
+ body.opt-hscroll #panel .grid button small{font-size:11px}
+ /* 直向列表 */
+ body.opt-list #panel .grid button{min-height:52px}
+}
+@media (min-aspect-ratio:1/1) and (min-height:700px){
+ body.opt-hscroll #panel .grid{grid-template-rows:repeat(3,1fr)}
+}
+/* 橫式矮螢幕(手機橫放):經典格狀壓縮周邊,格子才攤得開不被壓扁 */
+@media (min-aspect-ratio:1/1) and (max-height:520px){
+ #collapseBtn{min-height:30px}
+ body.opt-grid #optStyleBtn{top:8px;right:8px;min-height:30px}
+ body.opt-grid #panel{padding:8px}
+ body.opt-grid #collapseBtn{margin-bottom:6px}
+ body.opt-grid #tabs{margin-bottom:6px}
+ body.opt-grid #tabs button{min-height:32px;font-size:12px}
+ body.opt-grid #drinkName{margin-top:5px;font-size:14px}
+ body.opt-grid #status{display:none}
+ body.opt-grid #pourRow{margin-top:5px}
+ body.opt-grid #pour,body.opt-grid #serve{min-height:44px}
+ body.opt-grid #fillWrap{margin-top:4px}
+ body.opt-grid #teaSeason{margin-bottom:4px}
+ body.opt-grid #teaSeason button{min-height:26px;font-size:12.5px}
+ body.opt-grid #hcBar{margin-bottom:4px;gap:5px}
+ body.opt-grid #hcBar button{min-height:30px;font-size:12.5px}
+ body.opt-grid #hcBar .hcStock,body.opt-grid #hcBar .hcOpen small{display:none}
+ body.opt-grid #panel .grid button{font-size:12.5px;padding:3px 1px;gap:1px}
+ body.opt-grid #panel .grid button small{display:none}
+ body.opt-grid #panel .grid button .chip{width:16px;height:16px}
+ body.opt-grid #panel .grid button .chip .bIc{width:11px;height:11px}
+ body.opt-hscroll #panel .grid button small{display:none}
+ body.opt-hscroll #panel .grid button .chip{width:18px;height:18px}
+}
+
 </style>
 </head>
 <body>
+<script>try{var _os0=localStorage.getItem('baconTeaOptStyle');
+document.body.className='opt-'+(_os0==='hscroll'||_os0==='list'?_os0:'grid');}
+catch(e){document.body.className='opt-grid';}</script>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
 <symbol id="i-cup" viewBox="0 0 24 24"><path d="M5 4h14M6.2 4l1.4 16h8.8L17.8 4M14.6 4L17.2 1.6"/><circle cx="10" cy="16.4" r="1.15" fill="currentColor" stroke="none"/><circle cx="14" cy="16.4" r="1.15" fill="currentColor" stroke="none"/></symbol>
 <symbol id="i-flame" viewBox="0 0 24 24"><path d="M12 2.8c.8 3.2-3.4 5-3.4 8.2a3.4 3.4 0 0 0 6.8 0c0-1.2-.5-2.2-1.1-3.2-.2.9-.8 1.6-1.6 2 .3-2.6-.2-5.2-.7-7z"/><path d="M6.6 13.8A6.2 6.2 0 1 0 17.4 13.8"/></symbol>
@@ -1228,6 +1368,7 @@ body.order-collapsed #order{padding:7px 10px}
 <div class="hud" id="bottom">
   <div id="panel">
     <button id="collapseBtn">收合操作</button>
+    <button id="optStyleBtn" aria-label="切換選項版面樣式">版面・格狀</button>
     <div id="tabs">
       <button data-tab="tea" class="on"><svg class="bIc" aria-hidden="true"><use href="#i-cup"/></svg>茶底熱飲</button>
       <button data-tab="top"><svg class="bIc" aria-hidden="true"><use href="#i-pearl"/></svg>配料</button>
@@ -1419,7 +1560,7 @@ body.order-collapsed #order{padding:7px 10px}
 </div>
 <div id="updateCard" role="alertdialog" aria-label="有新版本">
  <h3>有新版本了！</h3>
- <p>店裡剛更新了新東西，重整一下就能用最新版。進度都有存好，不會不見。</p>
+ <p>選項改成經典格狀全部攤開，不用一直滑到眼花；想換橫向滑動或直向列表，去設定裡選「選項版面」，選了會記住。重整一下就能用最新版，進度都有存好，不會不見。</p>
  <div class="upBtns"><button id="btnUpdateLater">等一下再說</button>
  <button id="btnReloadNow">立即重整</button></div>
 </div>
@@ -7847,8 +7988,10 @@ el.addEventListener('pointerup',function(e){
 var framedOnce=false;
 function baseFocusX(){
  if(innerWidth<innerHeight)return 0;
- var sw=document.body.classList.contains('panel-collapsed')?204:
-  clamp(innerWidth*.30,292,348);
+ var p=$('panel');
+ var sw=p&&p.offsetWidth?p.offsetWidth:
+  (document.body.classList.contains('panel-collapsed')?204:
+  clamp(innerWidth*.30,292,348));
  return 10.1*.384*(sw+20)/innerHeight;}
 function frameLookY(d,centerFrac){
  var camY=2.6+Math.sin(.32)*d*.62;
@@ -7859,9 +8002,18 @@ function updateFraming(){
  var collapsed=document.body.classList.contains('panel-collapsed');
  var aspect=innerWidth/innerHeight;
  if(innerWidth<innerHeight){
-  camDistT=clamp(5.36/aspect-(collapsed?.9:0),collapsed?8.6:9.2,collapsed?10.9:11.8);
-  var center=innerHeight<720?.382:(aspect>.65?.42:.415);
-  viewLookYT=frameLookY(camDistT,center+(collapsed?.035:0));
+  /* 量操作欄實際高度(版面樣式不同高度不同):杯子置中在上方卡片與
+     操作欄之間的空區,空區太矮就把鏡頭拉遠,杯口到杯底都不被遮。 */
+  var pr=$('panel').getBoundingClientRect();
+  var topEl=$('top');
+  var freeTop=(topEl?topEl.getBoundingClientRect().bottom:90)+6;
+  var freeBot=pr.top-(collapsed?8:46);
+  var freeH=Math.max(120,freeBot-freeTop);
+  var center=(freeTop+freeBot)/2/innerHeight;
+  camDistT=clamp(5.36/aspect-(collapsed?.9:0),collapsed?8.6:9.2,collapsed?10.9:12.4);
+  var need=4.26/Math.max(.18,(freeH/innerHeight)*.97);
+  if(need>camDistT)camDistT=Math.min(need,15.2);
+  viewLookYT=frameLookY(camDistT,center);
   camFocusXT=0;}
  else{
   camDistT=collapsed?9.4:10.1;
@@ -7875,7 +8027,30 @@ function resize(){var w=innerWidth,h=innerHeight;
 $('collapseBtn').onclick=function(){
  var c=document.body.classList.toggle('panel-collapsed');
  $('collapseBtn').textContent=c?'展開操作':'收合操作';
- updateFraming();};
+ updateFraming();setTimeout(updateFraming,300);};
+/* 選項版面樣式:經典格狀(預設,全部攤開)/橫向滑動/直向列表,記住選擇 */
+var OPT_STYLES={grid:'經典格狀',hscroll:'橫向滑動',list:'直向列表'};
+var OPT_SHORT={grid:'格狀',hscroll:'橫滑',list:'列表'};
+var optStyle='grid';
+try{var _os=localStorage.getItem('baconTeaOptStyle');
+ if(OPT_STYLES[_os])optStyle=_os;}catch(e){}
+function applyOptStyle(s,announce){
+ if(!OPT_STYLES[s])s='grid';
+ optStyle=s;
+ document.body.classList.remove('opt-grid','opt-hscroll','opt-list');
+ document.body.classList.add('opt-'+s);
+ try{localStorage.setItem('baconTeaOptStyle',s);}catch(e){}
+ var b=$('optStyleBtn');
+ if(b)b.textContent='版面・'+OPT_SHORT[s];
+ var sel=$('optStyleSel');
+ if(sel)sel.value=s;
+ updateFraming();setTimeout(updateFraming,300);
+ if(announce)setStatus('選項版面：'+OPT_STYLES[s]+
+  (s==='grid'?'，全部攤開不用滑':s==='hscroll'?'，左右滑動選':'，一列一列往下選'));}
+$('optStyleBtn').onclick=function(){audio();
+ var order=['grid','hscroll','list'];
+ applyOptStyle(order[(order.indexOf(optStyle)+1)%order.length],true);};
+applyOptStyle(optStyle,false);
 addEventListener('resize',resize);resize();
 for(var i0=0;i0<4;i0++)addIce(true);
 newOrder();rebuildLiquid();refreshName();
@@ -8270,6 +8445,9 @@ function showSettings(){
   '<div class="setRow"><span>畫質<small>手機卡頓就選省電順暢</small></span>'+
   '<select id="qualitySel"><option value="high">高畫質</option>'+
   '<option value="mid" selected>平衡</option><option value="low">省電順暢</option></select></div>'+
+  '<div class="setRow"><span>選項版面<small>經典格狀全部攤開不用滑；也可以選橫向滑動或直向列表，選了會記住。操作欄的「版面」鈕也能快速切換</small></span>'+
+  '<select id="optStyleSel"><option value="grid">經典格狀</option>'+
+  '<option value="hscroll">橫向滑動</option><option value="list">直向列表</option></select></div>'+
   '<div class="setRow"><span>音效<small>真實錄音取樣：倒水、冰塊、搖杯、蒸氣、封膜、收銀、鈴聲</small></span>'+
   '<span style="display:flex;gap:8px;align-items:center"><select id="soundSel">'+
   '<option value="on">開</option><option value="off">關</option></select>'+
@@ -8307,7 +8485,10 @@ function showSettings(){
   else if(v==='mid'){maxPR=Math.min(devicePixelRatio||1,isMobile?1.35:1.75);key.castShadow=true;}
   else{maxPR=1;key.castShadow=false;}
   curPR=maxPR;renderer.setPixelRatio(curPR);renderer.setSize(innerWidth,innerHeight);
-  setStatus('畫質已調整');};}
+  setStatus('畫質已調整');};
+ var osSel=$('optStyleSel');
+ if(osSel){osSel.value=optStyle;
+  osSel.onchange=function(e){applyOptStyle(e.target.value,true);};}}
 function saveData(){
  return {v:1,coins:boardCoins(),done:state.done,streak:state.streak,G:G,
   dex:dex.map(function(e){return {tea:e.tea,tops:e.tops,rarity:e.rarity,
@@ -11223,7 +11404,7 @@ function animate(){
    聊天新訊息、朋友上線、活動開始都從螢幕上方彈出,2 秒後縮回去;
    有新版本跳提示卡給按鈕重整;每日登入連續獎勵、尖峰加倍、每日活動、
    本週賽季結算、圖鑑里程碑、離線收益、明日預告,讓人明天還想回來。 */
-var APP_BUILD='20261217-fp-beta-1';
+var APP_BUILD='20261218-opt-style-1';
 
 /* ---------- 動態島 ---------- */
 var islQueue=[],islShowing=false,islHideTimer=null,islRetractTimer=null,islAct='';
