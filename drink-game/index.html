@@ -6,9 +6,11 @@
 <title>培根茶飲・調飲大師</title>
 <script>
 /* 搬家:新網址 drinkgame.bctech.cc.cd / 舊網址 GitHub Pages。
-   還沒進過新版:每次打開舊網址都跳遷移通知,可進入或先忽略;
-   進過新版就記住(這台裝置),之後開舊網址直接導去新版;
-   從新版按「返回舊版」會帶 stay=old,這次先留在舊版不被導走。
+   不自動導向新版(新網址登入還沒開通前,自動跳會讓人回不來):
+   每次打開舊網址都跳遷移通知,可進入新版或先忽略留在舊版;
+   從新版按「返回舊版」就真的停在舊版,不會被自動導回去,
+   只會照樣跳一次遷移通知,按先忽略就能繼續玩。
+   進過新版的旗標照樣記住(這台裝置),但只記錄、不觸發跳轉。
    新舊網址的本機資料不互通,所以跳轉時把玩家身分(pid/暱稱)
    帶過去沿用,進新版不會被當新客人即時生成一組新紀錄。
    旗標同時存 localStorage 與 cookie,任一邊還在就認得。 */
@@ -56,8 +58,7 @@
  var remembered=migGet('baconTeaMigNew')==='1';
  if(site==='new'){remembered=true;window.__migRemember();}
  window.__migFlag=remembered?1:0;
- if(site==='old'&&remembered&&!stay){
-  location.replace(window.__migNewUrl);return;}
+ /* 不自動導去新版:留在舊版,進頁後每次都跳遷移通知自己選 */
  /* 一次性 authtoken:點「進入新版」時即時生成一組帶過來
     (#migtok=…&miguid=…),登入憑證加密存在雲端存檔裡,
     這裡兌換後立刻刪掉那組,同一組再用就失效(防重放),
@@ -110,7 +111,7 @@
    new Promise(function(res){setTimeout(res,6000);})]);}
 }catch(e){}})();
 </script>
-<meta name="bacon-build" content="20261219-banner-svg-1">
+<meta name="bacon-build" content="20261219-no-auto-mig-1">
 <meta name="description" content="自己搓愛玉、揉芋圓、熬黑糖珍珠，照客人的單慢慢調。手作工坊、每日一杯挑戰、雲端排行榜，倒太滿會溢出來喔。">
 <meta name="theme-color" content="#17352c">
 <meta name="mobile-web-app-capable" content="yes">
@@ -9405,7 +9406,7 @@ function fbUpload(manual){
   dexCount:dexGotCount(),migNew:window.__migFlag?1:undefined};
  var pid=fbPlayerId();
  /* 用 PATCH 合併不要整包 PUT:整包覆寫會把雲端存檔裡的
-    migNew(已進新版旗標)洗掉,已遷移的人開舊網址就不會自動導去新版 */
+    migNew(已進新版旗標)等欄位洗掉 */
  return fbFetch('saves/'+pid,'PATCH',payload).then(function(){
   /* 沒取暱稱就不上排行榜,順手清掉自己以前的預設名紀錄 */
   if(!hasNick())return fbFetch('leaderboard/'+pid,'DELETE').catch(function(){});
@@ -9428,13 +9429,12 @@ function fbDownload(auto){
  fbBusy=true;
  fbFetch('saves/'+fbPlayerId(),'GET').then(function(payload){
   fbBusy=false;fbBootPending=false;window.__migCloudDone=true;
-  /* 帳號已進過新版:記住,舊網址直接導新版(按返回舊版暫留時除外) */
+  /* 帳號已進過新版:只記住旗標,不自動導去新版,
+     留在舊版照常載入存檔玩,遷移通知每次進頁都會跳 */
   if(payload&&payload.migNew){
    if(window.__migRemember)window.__migRemember();
    else{window.__migFlag=1;
-    try{localStorage.setItem('baconTeaMigNew','1');}catch(e){}}
-   if(window.__migSite==='old'&&!window.__migStay){
-    location.replace(window.__migNewUrl);return;}}
+    try{localStorage.setItem('baconTeaMigNew','1');}catch(e){}}}
   if(!payload||!payload.data){
    if(fbUid){fbSetStatus('雲端還沒有你的存檔，正在建立雲端存檔…',null);fbUpload(false);return;}
    fbSetStatus('雲端還沒有你的存檔，按「上傳紀錄」建立',null);
@@ -12190,7 +12190,7 @@ function animate(){
    聊天新訊息、朋友上線、活動開始都從螢幕上方彈出,2 秒後縮回去;
    有新版本跳提示卡給按鈕重整;每日登入連續獎勵、尖峰加倍、每日活動、
    本週賽季結算、圖鑑里程碑、離線收益、明日預告,讓人明天還想回來。 */
-var APP_BUILD='20261219-banner-svg-1';
+var APP_BUILD='20261219-no-auto-mig-1';
 
 /* ---------- 動態島 ---------- */
 var islQueue=[],islShowing=false,islHideTimer=null,islRetractTimer=null,islAct='';
@@ -13678,8 +13678,9 @@ $('perfSkip').onclick=function(){
    (忽略只是這次先關掉,左邊留一顆「前往新版」小鈕)。
    點進入新版:即時生成一組一次性 authtoken 帶過去,
    進新版保持登入狀態,token 用完就失效、防重放。
-   新網址:多一顆「返回舊版」(主選單裡也有),按了暫時留在舊版。
-   進入新版後記住:這台裝置 + 登入帳號的雲端存檔,之後開舊網址直接導新版。 */
+   新網址:多一顆「返回舊版」(主選單裡也有),按了就停在舊版。
+   不自動導向:進過新版也一樣,每次進舊版都跳通知自己選,
+   先忽略就留在舊版玩,下次打開再提醒一次。 */
 (function(){
  var site=window.__migSite;
  if(site!=='old'&&site!=='new')return;
@@ -13708,7 +13709,7 @@ $('perfSkip').onclick=function(){
   '#migLater{flex:1;border-radius:14px;font-size:15.5px}';
  document.head.appendChild(st);
  function rememberCloud(){
-  /* 登入中就把「已進新版」寫進帳號存檔,換裝置也直接導新版 */
+  /* 登入中就把「已進新版」寫進帳號存檔,只記錄、不自動導向 */
   if(!fbUid||typeof fbFetch!=='function')return Promise.resolve();
   return fbFetch('saves/'+fbUid,'PATCH',{migNew:1}).catch(function(){});}
  function b64u(buf){var bin='',bytes=new Uint8Array(buf);
@@ -13794,7 +13795,7 @@ $('perfSkip').onclick=function(){
   var grid=document.querySelector('.menuGrid');
   if(grid){var mb=document.createElement('button');
    mb.type='button';mb.style.gridColumn='1/-1';
-   mb.innerHTML='返回舊版<small>回到舊網址玩,這次不會被自動導回來</small>';
+   mb.innerHTML='返回舊版<small>回到舊網址玩,不會自動導回新版</small>';
    mb.onclick=function(){try{audio();}catch(e){}goOld();};
    grid.appendChild(mb);}
   /* 已登入就把帳號記住(等登入狀態回來,最多等約 30 秒) */
@@ -13802,8 +13803,8 @@ $('perfSkip').onclick=function(){
   (function mark(){if(fbUid){rememberCloud();return;}
    if(tries++<15)setTimeout(mark,2000);})();
   return;}
- /* 舊網址:每次打開都跳遷移通知(先忽略也一樣下次再跳) */
- if(window.__migStay)return; /* 按返回舊版暫留:不跳通知,只留小鈕 */
+ /* 舊網址:每次打開都跳遷移通知(進過新版、從新版返回也一樣;
+    先忽略只是這次關掉,下次打開照樣跳,不會自動跳去新版) */
  pill.style.display='none';
  var wrap=document.createElement('div');
  wrap.id='migWrap';wrap.setAttribute('role','dialog');
@@ -13812,20 +13813,13 @@ $('perfSkip').onclick=function(){
   '<h2>培根茶飲搬新家了</h2>'+
   '<p>新家在 <span class="migUrl">drinkgame.bctech.cc.cd</span></p>'+
   '<p>帳號跟進度都一樣,點進去就保持登入狀態、直接接著玩。'+
-  '進去新版之後,以後開舊網址也會自動帶你去新家。</p>'+
+  '不想過去就先忽略、留在舊版玩,不會自動跳走;'+
+  '下次打開舊網址還會再提醒一次。</p>'+
   '<div id="migBtns"><button id="migGo" type="button">進入新版</button>'+
   '<button id="migLater" type="button">先忽略</button></div></div>';
  document.body.appendChild(wrap);
- /* 等登入與雲端存檔檢查完再跳:帳號已進過新版的人會先被
-    直接導去新家,不會先閃一下通知;還沒進過的每次都跳 */
- var promptStart=Date.now();
- (function showPrompt(){
-  if(window.__migFlag&&!window.__migStay)return;
-  var checked=window.__migAuthKnown&&window.__migCloudDone;
-  if((checked&&Date.now()-promptStart>600)||
-     Date.now()-promptStart>12000){
-   wrap.classList.add('show');return;}
-  setTimeout(showPrompt,500);})();
+ /* 每次進舊版都跳,不等登入/雲端檢查,也不看進過新版的旗標 */
+ setTimeout(function(){wrap.classList.add('show');},600);
  $('migGo').onclick=function(){try{audio();}catch(e){}goNew();};
  $('migLater').onclick=function(){try{audio();}catch(e){}
   /* 先忽略只是這次關掉,下次打開照樣跳;小鈕隨時能進新版 */
